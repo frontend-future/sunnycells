@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { Resend } from "resend";
 import { addLead } from "@/lib/loops";
 import { sendAlert } from "@/lib/alert";
+import { attributionLines } from "@/lib/attribution";
 import { chunkLines, escapeHtml, FROM_NAME, NOTIFY_TO_EMAIL, postToSlack, type Result } from "@/lib/notify";
 
 type NotifyPayload = {
@@ -17,7 +18,7 @@ function quizLabel(quizId: string) {
   return `New quiz lead (${quizId})`;
 }
 
-async function sendEmail(payload: NotifyPayload): Promise<Result> {
+async function sendEmail(payload: NotifyPayload, attribution: string[]): Promise<Result> {
   const apiKey = process.env.RESEND_API_KEY;
   const domain = process.env.RESEND_EMAIL_DOMAIN;
   if (!apiKey || !domain) {
@@ -37,6 +38,7 @@ async function sendEmail(payload: NotifyPayload): Promise<Result> {
       <h2 style="margin: 0 0 12px;">${escapeHtml(quizLabel(payload.quizId))}</h2>
       <p><strong>Email:</strong> ${escapeHtml(email)}<br>
       <strong>Phone:</strong> ${escapeHtml(phone || "—")}</p>
+      ${attribution.length ? `<p style="color: #6B6B60; font-size: 13px;">${attribution.map(escapeHtml).join("<br>")}</p>` : ""}
       <table style="margin-top: 16px; border-collapse: collapse; font-size: 13px;">${rows}</table>
     </div>
   `;
@@ -142,6 +144,11 @@ export async function POST(request: Request) {
   }
 
   /* All four go at once and none is allowed to fail the others. */
-  const [email, slack, sheet, loops] = await Promise.all([sendEmail(payload), sendSlack(payload), sendSheet(payload), sendLoops(payload)]);
+  const [email, slack, sheet, loops] = await Promise.all([
+    sendEmail(payload, attributionLines(request.headers.get("cookie"))),
+    sendSlack(payload),
+    sendSheet(payload),
+    sendLoops(payload),
+  ]);
   return NextResponse.json({ email, slack, sheet, loops });
 }

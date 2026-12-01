@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { Resend } from "resend";
 import { escapeHtml, FROM_NAME, NOTIFY_TO_EMAIL, postToSlack, type Result } from "@/lib/notify";
+import { attributionLines } from "@/lib/attribution";
 import { landerLabel, landerTag } from "@/lib/notify-lander";
 import { stageFor, type Stage } from "@/lib/notify-stage";
 
@@ -30,7 +31,7 @@ type NotifyPayload = {
   product?: string;
 };
 
-async function sendEmail(p: NotifyPayload, name: string): Promise<Result> {
+async function sendEmail(p: NotifyPayload, name: string, attribution: string[]): Promise<Result> {
   const stage = stageFor(p.stage);
   const apiKey = process.env.RESEND_API_KEY;
   const domain = process.env.RESEND_EMAIL_DOMAIN;
@@ -55,6 +56,7 @@ async function sendEmail(p: NotifyPayload, name: string): Promise<Result> {
       <strong>Email:</strong> ${escapeHtml(shipping.email)}<br>
       <strong>Phone:</strong> ${escapeHtml(shipping.phone || "—")}</p>
       <p><strong>Shipping address:</strong><br>${address}</p>
+      ${attribution.length ? `<p><strong>Attribution:</strong><br>${attribution.map(escapeHtml).join("<br>")}</p>` : ""}
       <p style="color: #6B6B60; font-size: 12px; margin-top: 24px;">
         ${stage.note}
       </p>
@@ -110,6 +112,9 @@ export async function POST(request: Request) {
   }
 
   const name = `${shipping.firstName ?? ""} ${shipping.lastName ?? ""}`.trim();
-  const [email, slack] = await Promise.all([sendEmail(payload, name), sendSlack(payload, name)]);
+  const [email, slack] = await Promise.all([
+    sendEmail(payload, name, attributionLines(request.headers.get("cookie"))),
+    sendSlack(payload, name),
+  ]);
   return NextResponse.json({ email, slack });
 }

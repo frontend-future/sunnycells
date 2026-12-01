@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Outfit, Figtree } from "next/font/google";
+import { Attribution } from "@/components/analytics/Attribution";
 import { Chargeblast } from "@/components/analytics/Chargeblast";
 import { MetaPixel } from "@/components/analytics/MetaPixel";
 import { PostHogAnalytics } from "@/components/analytics/PostHog";
@@ -33,6 +34,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={`${outfit.variable} ${figtree.variable} h-full`}>
       <body className="min-h-full flex flex-col">
+        <Attribution />
         <MetaPixel />
         <PostHogAnalytics />
         <Chargeblast />
