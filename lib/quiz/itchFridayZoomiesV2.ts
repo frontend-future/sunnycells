@@ -1,5 +1,5 @@
 import { itchFridayZoomiesQuiz } from "./itchFridayZoomies.ts";
-import { OIL_SAVE } from "./fzPlans.ts";
+import { OIL_SAVE_PCT } from "./fzPlans.ts";
 import type { QuizConfig } from "./types.ts";
 
 /**
@@ -24,7 +24,7 @@ Salmon oil contains EPA and DHA, the omega-3s skin cells use to keep the skin ba
 {pumps} with meal time will:`,
         }
       : s.slug === "email" && s.kind === "email"
-        ? { ...s, badge: `Save $${OIL_SAVE} + free shipping` }
+        ? { ...s, badge: `Save ${OIL_SAVE_PCT}% + free shipping` }
         : s,
   ),
   basePath: "/quiz/itch/v2",
