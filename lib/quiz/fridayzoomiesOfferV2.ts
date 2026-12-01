@@ -9,7 +9,7 @@
  */
 import type { PlansContent } from "./plansContent";
 import { FZ_PLANS_CONTENT } from "./fridayzoomiesOffer";
-import { OIL_SAVE } from "./fzPlans";
+import { OIL_SAVE_PCT } from "./fzPlans";
 
 export const FZ_OIL_NAME = "Pure Omega Salmon Oil";
 const PLANS_DIR = "/quiz/fridayzoomies/plans";
@@ -17,8 +17,8 @@ const PLANS_DIR = "/quiz/fridayzoomies/plans";
 export const FZ_PLANS_CONTENT_V2: PlansContent = {
   ...FZ_PLANS_CONTENT,
   productName: FZ_OIL_NAME,
-  /* $25 today against the $58 rebill price, so the saving is the $33 difference, in dollars. */
-  offer: { ...FZ_PLANS_CONTENT.offer, badge: `save $${OIL_SAVE}` },
+  /* $25 today against the $58 rebill price: 57% off, rounded to a whole percent. */
+  offer: { ...FZ_PLANS_CONTENT.offer, badge: `save ${OIL_SAVE_PCT}%` },
   hero: {
     ...FZ_PLANS_CONTENT.hero,
     points: [

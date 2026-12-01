@@ -12,6 +12,8 @@ export const OIL_RECUR_KEY = "fz_oil_recur_4w";
 export const OIL_PRICE = 58;
 export const OIL_FIRST = 25;
 export const OIL_SAVE = OIL_PRICE - OIL_FIRST;
+/** The saving as a whole percent of the $58 price: 33 / 58 is 56.9, shown as 57. */
+export const OIL_SAVE_PCT = Math.round((OIL_SAVE / OIL_PRICE) * 100);
 export const OIL_PRICE_KEY = "fz_oil_recur_4w_58";
 export const OIL_FIRST_COUPON = "fz_oil_first_33";
 
