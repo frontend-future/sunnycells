@@ -6,7 +6,7 @@ import { Button } from "@/components/core/Button";
 import { Icon } from "@/components/core/Icon";
 import { FridayZoomiesLabelDrawerV2 } from "@/components/itch-quiz/FridayZoomiesLabelDrawerV2";
 import { RATING } from "@/lib/products/dog-itch";
-import { FZ_PLANS } from "@/lib/quiz/fridayzoomiesOffer";
+import { OIL_FIRST, OIL_PRICE, OIL_SAVE } from "@/lib/quiz/fzPlans";
 import { FZ_OIL_NAME } from "@/lib/quiz/fridayzoomiesOfferV2";
 import { itchFridayZoomiesQuiz } from "@/lib/quiz/itchFridayZoomies";
 import { useAnswers } from "@/lib/quiz/store";
@@ -15,7 +15,7 @@ import styles from "./fz-pdp-v2.module.css";
 const DIR = "/quiz/fridayzoomies";
 
 const IMAGES = [
-  { src: `${DIR}/pdp-v2/guarantee.webp`, alt: "Save 50% plus free shipping on the Friday Zoomies salmon oil, backed by a 90-day Friday Zoomies Guarantee" },
+  { src: `${DIR}/pdp-v2/guarantee-save33.webp`, alt: `Save $${OIL_SAVE} plus free shipping on the Friday Zoomies salmon oil, backed by a 90-day Friday Zoomies Guarantee` },
   { src: `${DIR}/pdp-v2/day-1-day-90.webp`, alt: "Day 1 raw and red paw next to a day 90 soft and shiny paw, with the salmon oil bottle between them" },
   { src: `${DIR}/pdp-v2/targeted-relief.webp`, alt: "Gentle, targeted relief in every pump: salmon oil, DHA and EPA, and mixed tocopherols" },
   { src: `${DIR}/pdp-v2/reviews.webp`, alt: "Three dog parent reviews and a 4.8 out of 5 rating from 662 reviews" },
@@ -43,8 +43,6 @@ const sizeLabel = (s: string) => s.replace(/(\d)-(\d)/g, "$1–$2");
 
 /* Each word capitalised, so "max" reads "Max" in the card title. */
 const titleCase = (s: string) => s.replace(/(^|\s)(\S)/g, (_, sp: string, c: string) => sp + c.toUpperCase());
-
-const plan = FZ_PLANS[0];
 
 /* "October 2nd": today's date with its ordinal, read on the client so the server's
    clock and timezone never disagree with the shopper's. */
@@ -199,7 +197,7 @@ export function FridayZoomiesPdpV2({ onStart }: { onStart: () => Promise<boolean
                 <path d="M12 8v13M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7" />
                 <path d="M7.5 8a2.5 2.5 0 0 1 0-5C11 3 12 8 12 8s1-5 4.5-5a2.5 2.5 0 0 1 0 5" />
               </svg>
-              <span>Order by {todayLabel()} for 50% Off With Free Shipping!</span>
+              <span>Order by {todayLabel()} to Save ${OIL_SAVE} With Free Shipping!</span>
             </div>
           ) : null}
           <div className={styles.rating}>
@@ -208,9 +206,9 @@ export function FridayZoomiesPdpV2({ onStart }: { onStart: () => Promise<boolean
           </div>
           <h2 className={styles.title}>{FZ_OIL_NAME}</h2>
           <div className={styles.priceRow}>
-            <span className={styles.price}>${plan.price}</span>
-            <span className={styles.was}>${plan.compareAt}</span>
-            <span className={styles.off}>50% OFF TODAY</span>
+            <span className={styles.price}>${OIL_FIRST}</span>
+            <span className={styles.was}>${OIL_PRICE}</span>
+            <span className={styles.off}>SAVE ${OIL_SAVE} TODAY</span>
           </div>
           <p className={styles.lede}>
             Stop the itching for good. Omega-3 rich salmon oil that calms the irritation behind the scratching, licking and dry skin.
@@ -262,8 +260,8 @@ export function FridayZoomiesPdpV2({ onStart }: { onStart: () => Promise<boolean
               {ready && name ? `Start ${titleCase(name)}'s Routine` : "Start Now"}
             </Button>
             <div className={styles.ctaNote}>
-              <span className={styles.ctaOff}>50% off auto-applied today</span>
-              <span className={styles.ctaTerms}>Free shipping on first order · Ships every 4 weeks · Cancel anytime</span>
+              <span className={styles.ctaOff}>${OIL_SAVE} off auto-applied today</span>
+              <span className={styles.ctaTerms}>Free shipping on first order · Then ${OIL_PRICE} every 4 weeks · Cancel anytime</span>
             </div>
           </div>
 

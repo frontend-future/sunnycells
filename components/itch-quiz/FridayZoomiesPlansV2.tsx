@@ -8,6 +8,7 @@ import { FridayZoomiesPdpV2 } from "@/components/itch-quiz/FridayZoomiesPdpV2";
 import { FZ_PLANS_CONTENT_V2 } from "@/lib/quiz/fridayzoomiesOfferV2";
 import { itchFridayZoomiesQuiz } from "@/lib/quiz/itchFridayZoomies";
 import { FIRST, OIL_NAME } from "@/lib/quiz/fzOrder";
+import { OIL_SAVE } from "@/lib/quiz/fzPlans";
 import { pumpsPerDay } from "@/lib/quiz/itchAssessment";
 import { readAnswers, useAnswers } from "@/lib/quiz/store";
 import { trackMetaEvent } from "@/lib/meta";
@@ -75,7 +76,7 @@ export function FridayZoomiesPlansV2() {
       destinationHref={destination}
       planCtaLabel="Try now"
       heroTitleClassName={`${styles.sentence} ${styles.heroTitle}`}
-      heroCtaLabel="Save 50% + Free Shipping"
+      heroCtaLabel={`Save $${OIL_SAVE} + Free Shipping`}
       heroCtaStyle={HERO_CTA}
       stickyBuyButton
       plansSection={<FridayZoomiesPdpV2 key="pdp" onStart={startCheckout} />}

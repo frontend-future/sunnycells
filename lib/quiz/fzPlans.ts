@@ -7,6 +7,14 @@ export type OilPlan = "1" | "3" | "once" | "m1" | "m2" | "m3";
 /** Every rebill, 28 days apart. */
 export const OIL_RECUR = 49.99;
 export const OIL_RECUR_KEY = "fz_oil_recur_4w";
+/* The v2 oil order is $25 today, then $58 every 4 weeks. The first order is a fixed $25 (a $33 coupon, OIL_FIRST_COUPON),
+   not half of the rebill: 50% of $58 would be $29. The server checks the Stripe price (fz_oil_recur_4w_58) against OIL_PRICE. */
+export const OIL_PRICE = 58;
+export const OIL_FIRST = 25;
+export const OIL_SAVE = OIL_PRICE - OIL_FIRST;
+export const OIL_PRICE_KEY = "fz_oil_recur_4w_58";
+export const OIL_FIRST_COUPON = "fz_oil_first_33";
+
 /** What a one time buyer pays to ship. Subscribers ship free. */
 export const OIL_SHIPPING = 5;
 export const OIL_SHIPPING_KEY = "fz_oil_once_ship";

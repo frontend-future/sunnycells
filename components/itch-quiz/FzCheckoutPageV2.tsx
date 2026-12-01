@@ -8,7 +8,7 @@ import { Icon } from "@/components/core/Icon";
 import { RATING } from "@/lib/products/dog-itch";
 import { formatPrice } from "@/lib/price";
 import { FZ_BRAND, FZ_PRODUCT_NAME } from "@/lib/quiz/fridayzoomiesOffer";
-import { OIL_PLANS, OIL_SHIPPING, type OilPlan } from "@/lib/quiz/fzPlans";
+import { OIL_FIRST, OIL_PLANS, OIL_PRICE, OIL_SAVE, OIL_SHIPPING, type OilPlan } from "@/lib/quiz/fzPlans";
 import { FIRST, IMG, LINES as BUNDLE_LINES, OIL_LINES, OIL_NAME, PRICE } from "@/lib/quiz/fzOrder";
 import { formatPhone, phoneOk } from "@/lib/quiz/phone";
 import { itchFridayZoomiesQuiz } from "@/lib/quiz/itchFridayZoomies";
@@ -169,8 +169,10 @@ function Checkout({ oil, plan }: { oil: boolean; plan?: OilPlan }) {
   useEffect(() => { if (quizEmail) setEmail((cur) => cur || quizEmail); }, [quizEmail]);
   const [promo, setPromo] = useState<{ code: string; total: number; discount: number } | null>(null);
   const [promoMsg, setPromoMsg] = useState<string | null>(null);
-  const first = promo ? promo.total / 100 : P ? P.entry + ship : FIRST;
-  const off = PRICE - first;
+  /* The oil order without a plan is $25 today then $58; the bundle keeps its own price and FIRST50. */
+  const BASE = oil ? OIL_PRICE : PRICE;
+  const first = promo ? promo.total / 100 : P ? P.entry + ship : oil ? OIL_FIRST : FIRST;
+  const off = BASE - first;
 
   /* The summary and the payment sheet follow the code, so what they see is what they pay. */
   useEffect(() => { elements?.update({ amount: Math.round(first * 100) }); }, [elements, first]);
@@ -178,7 +180,7 @@ function Checkout({ oil, plan }: { oil: boolean; plan?: OilPlan }) {
   const applyCode = async () => {
     if (!code.trim()) return;
     setPromoMsg(null);
-    const res = await fetch("/api/fz/promo", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ code, ...(plan ? { plan } : {}) }) });
+    const res = await fetch("/api/fz/promo", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ code, ...(plan ? { plan } : {}), ...(oil ? { product: "oil" } : {}) }) });
     const data = await res.json();
     if (!res.ok) { setPromoMsg(data.error || "That code is not valid."); return; }
     setPromo(data);
@@ -421,17 +423,17 @@ function Checkout({ oil, plan }: { oil: boolean; plan?: OilPlan }) {
               <Button type="submit" variant="outline" size="md">Apply</Button>
             </form>
             {promoMsg ? <p role="alert" className={s.err} style={{ margin: "0 0 12px" }}>{promoMsg}</p> : null}
-            {P && !promo ? null : <span className={s.applied}>{promo ? `${promo.code} applied` : "FIRST50 · 50% off your first order"}</span>}
+            {P && !promo ? null : <span className={s.applied}>{promo ? `${promo.code} applied` : oil ? `Save ${money(OIL_SAVE)} on your first order` : "FIRST50 · 50% off your first order"}</span>}
             <div className={s.guarantee}><img src={`${CHECKOUT}/icon-guarantee.webp`} alt="" />90 day guarantee</div>
 
             <div className={s.totals}>
-              <div><span>Subtotal · {P ? P.bottles : LINES.length} {(P ? P.bottles : LINES.length) === 1 ? "item" : "items"}</span><span>{P ? money(P.entry) : formatPrice(PRICE)}</span></div>
+              <div><span>Subtotal · {P ? P.bottles : LINES.length} {(P ? P.bottles : LINES.length) === 1 ? "item" : "items"}</span><span>{P ? money(P.entry) : formatPrice(BASE)}</span></div>
               {P ? (promo ? <div><span>Discount</span><span>−{money(promo.discount / 100)}</span></div> : null) : <div><span>First order discount</span><span>−{formatPrice(off)}</span></div>}
               <div><span>Shipping</span>{ship ? <span>{money(ship)}</span> : <span className={s.free}>FREE</span>}</div>
               <div className={s.grand}><span>Total</span><span>{P ? money(first) : formatPrice(first)}</span></div>
               {plan === "once" ? null : (
                 <div className={s.recurring}>
-                  <span>{P ? `${money(first)} today, then ${money(P.recur)} every ${P.weeks} weeks starting in ${P.days} days` : `${formatPrice(first)} first month, then ${formatPrice(PRICE)} every 4 weeks`}</span>
+                  <span>{P ? `${money(first)} today, then ${money(P.recur)} every ${P.weeks} weeks starting in ${P.days} days` : `${formatPrice(first)} first month, then ${formatPrice(BASE)} every 4 weeks`}</span>
                 </div>
               )}
             </div>
@@ -446,7 +448,7 @@ function Checkout({ oil, plan }: { oil: boolean; plan?: OilPlan }) {
 /* `oil` is the Pure Omega Salmon Oil order: its own price and Shopify variant on the server, no gifts. */
 export function FzCheckoutPageV2({ oil = false, plan }: { oil?: boolean; plan?: OilPlan } = {}) {
   if (!stripePromise) return <p style={{ padding: 40 }}>Checkout is not available right now.</p>;
-  const amount = plan ? Math.round((OIL_PLANS[plan].entry + (plan === "once" ? OIL_SHIPPING : 0)) * 100) : FIRST * 100;
+  const amount = plan ? Math.round((OIL_PLANS[plan].entry + (plan === "once" ? OIL_SHIPPING : 0)) * 100) : (oil ? OIL_FIRST : FIRST) * 100;
   return (
     <Elements stripe={stripePromise} options={{
         mode: plan === "once" ? "payment" : "subscription",

@@ -1,10 +1,10 @@
 import { NextResponse } from "next/server";
 import { quotePromo } from "@/lib/stripe/promo";
-import { OIL_TEST_CODE, isOilPlan, isTestCode, testOff } from "@/lib/quiz/fzPlans";
+import { OIL_PRICE, OIL_TEST_CODE, isOilPlan, isTestCode, testOff } from "@/lib/quiz/fzPlans";
 
 /* The checkout's discount code box. Prices the first invoice with a typed code. */
 export async function POST(req: Request) {
-  const { code, plan } = (await req.json().catch(() => ({}))) as { code?: string; plan?: string };
+  const { code, plan, product } = (await req.json().catch(() => ({}))) as { code?: string; plan?: string; product?: string };
   /* The v3 plans take the test code and nothing else. */
   if (isOilPlan(plan)) {
     return isTestCode(code)
@@ -12,7 +12,7 @@ export async function POST(req: Request) {
       : NextResponse.json({ error: "That code is not valid." }, { status: 404 });
   }
   try {
-    const q = typeof code === "string" ? await quotePromo(code, 5000) : null;
+    const q = typeof code === "string" ? await quotePromo(code, product === "oil" ? OIL_PRICE * 100 : 5000) : null;
     if (!q) return NextResponse.json({ error: "That code is not valid." }, { status: 404 });
     return NextResponse.json({ code: q.code, total: q.total, discount: q.discount });
   } catch (e) {

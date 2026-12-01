@@ -3,7 +3,7 @@ import { stripe } from "@/lib/stripe/server";
 import { quotePromo } from "@/lib/stripe/promo";
 import { markCheckoutStarted } from "@/lib/loops";
 import { attributionMetadata } from "@/lib/attribution";
-import { OIL_PLANS, OIL_SHIPPING, OIL_SHIPPING_KEY, isOilPlan, isTestCode, testOff } from "@/lib/quiz/fzPlans";
+import { OIL_FIRST_COUPON, OIL_PLANS, OIL_PRICE, OIL_PRICE_KEY, OIL_SHIPPING, OIL_SHIPPING_KEY, isOilPlan, isTestCode, testOff } from "@/lib/quiz/fzPlans";
 
 /* Friday Zoomies checkout. Creates the customer and the Inside-Out Itch Bundle subscription
    (STRIPE_FZ_PRICE_ID, every 4 weeks) with the FIRST50 promotion code attached, left
@@ -27,7 +27,8 @@ export async function POST(req: Request) {
   /* Only the product name comes from the page; the price is env. "oil" is Pure Omega Salmon Oil. */
   const oil = b.product === "oil";
   const plan = oil && isOilPlan(b.plan) ? b.plan : null;
-  const priceId = oil ? process.env.STRIPE_FZ_OIL_PRICE_ID : process.env.STRIPE_FZ_PRICE_ID;
+  /* The v2 oil order (no plan) is $25 today, then $58: its price is looked up below by key and checked, not read from env. */
+  const priceId = oil ? "lookup" : process.env.STRIPE_FZ_PRICE_ID;
   const promoId = process.env.STRIPE_FZ_PROMO_ID;
   if (!priceId && !plan) return NextResponse.json({ error: "Checkout is not configured." }, { status: 500 });
 
@@ -56,9 +57,9 @@ export async function POST(req: Request) {
 
     const st = stripe();
     /* A typed code replaces the standing FIRST50; an unknown one stops the order. */
-    let promotion = promoId;
+    let promotion = oil ? undefined : promoId;
     if (text(b.promoCode) && !plan) {
-      const q = await quotePromo(text(b.promoCode), 5000);
+      const q = await quotePromo(text(b.promoCode), oil ? OIL_PRICE * 100 : 5000);
       if (!q) return NextResponse.json({ error: "That discount code is not valid." }, { status: 400 });
       promotion = q.id;
     }
@@ -130,13 +131,22 @@ export async function POST(req: Request) {
       return NextResponse.json({ clientSecret: secret, subscriptionId: ref });
     }
 
+    /* The oil order: the $58 every 4 weeks price by key, its amount checked so a mistyped dashboard price stops the order, and
+       the standing first order coupon ($33 off once, so $25 today) unless a typed code replaced it. */
+    let itemPrice = priceId!;
+    if (oil) {
+      const p = (await st.prices.list({ lookup_keys: [OIL_PRICE_KEY], active: true, limit: 1 })).data[0];
+      if (!p || p.unit_amount !== OIL_PRICE * 100) throw new Error(`Stripe price ${OIL_PRICE_KEY} is missing or not $${OIL_PRICE}`);
+      itemPrice = p.id;
+    }
+    const discounts = promotion ? [{ promotion_code: promotion }] : oil ? [{ coupon: OIL_FIRST_COUPON }] : [];
     const sub = await st.subscriptions.create({
       customer: customer.id,
-      items: [{ price: priceId! }],
-      ...(promotion ? { discounts: [{ promotion_code: promotion }] } : {}),
+      items: [{ price: itemPrice }],
+      ...(discounts.length ? { discounts } : {}),
       payment_behavior: "default_incomplete",
       payment_settings: { save_default_payment_method: "on_subscription" },
-      metadata: { ...(oil ? { funnel: "fridayzoomies", product: "oil" } : { funnel: "fridayzoomies", gifts: "itch-spray,usa-doggie-bandana,mystery-gift,fast-usa-shipping" }), ...attr },
+      metadata: { ...(oil ? { funnel: "fridayzoomies", product: "oil", rebill_price: String(OIL_PRICE) } : { funnel: "fridayzoomies", gifts: "itch-spray,usa-doggie-bandana,mystery-gift,fast-usa-shipping" }), ...attr },
       expand: ["latest_invoice.confirmation_secret"],
     });
 
