@@ -81,3 +81,27 @@ export function attributionLines(cookieHeader: string | null | undefined): strin
   if (last && (!first || JSON.stringify(last.p) !== JSON.stringify(first.p))) lines.push(`Last touch: ${describe(last)}`);
   return lines;
 }
+
+/**
+ * The same touches as flat Stripe metadata (ft_* for first touch, lt_* for last), ready to
+ * spread onto a customer, subscription or payment. Short keys and values capped at 100 chars,
+ * so it stays well inside Stripe's 50 keys and 500 characters. Empty when nothing was captured.
+ */
+export function attributionMetadata(cookieHeader: string | null | undefined): Record<string, string> {
+  const out: Record<string, string> = {};
+  const add = (prefix: string, t: Touch | null) => {
+    if (!t) return;
+    const set = (k: string, v?: string) => v && (out[`${prefix}_${k}`] = String(v).slice(0, VALUE_MAX));
+    set("page", t.page);
+    set("source", t.p.utm_source);
+    set("campaign", t.p.utm_campaign);
+    set("adset", t.p.utm_term);
+    set("ad", t.p.utm_content);
+    set("aid", t.p.aid);
+    set("ref", t.ref);
+    set("date", t.t);
+  };
+  add("ft", readTouch(cookieHeader, FIRST_TOUCH));
+  add("lt", readTouch(cookieHeader, LAST_TOUCH));
+  return out;
+}

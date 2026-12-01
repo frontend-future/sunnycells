@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { stripe } from "@/lib/stripe/server";
 import { quotePromo } from "@/lib/stripe/promo";
 import { markCheckoutStarted } from "@/lib/loops";
+import { attributionMetadata } from "@/lib/attribution";
 import { OIL_PLANS, OIL_SHIPPING, OIL_SHIPPING_KEY, isOilPlan, isTestCode, testOff } from "@/lib/quiz/fzPlans";
 
 /* Friday Zoomies checkout. Creates the customer and the Inside-Out Itch Bundle subscription
@@ -63,9 +64,13 @@ export async function POST(req: Request) {
     }
     /* A returning email reuses its customer so one dog parent is not three records. */
     const existing = (await st.customers.list({ email, limit: 1 })).data[0];
+    /* Which ad and lander brought them (ft_* first touch, lt_* last touch, from the cookies lib/attribution.ts
+       reads). A returning customer keeps the first touch they already have; the last touch always updates. */
+    const attr = attributionMetadata(req.headers.get("cookie"));
+    const customerAttr = Object.fromEntries(Object.entries(attr).filter(([k]) => !(existing?.metadata?.ft_page && k.startsWith("ft_"))));
     const customer = existing
-      ? await st.customers.update(existing.id, { name, phone, shipping: { name, phone, address } })
-      : await st.customers.create({ email, name, phone, shipping: { name, phone, address } });
+      ? await st.customers.update(existing.id, { name, phone, shipping: { name, phone, address }, metadata: customerAttr })
+      : await st.customers.create({ email, name, phone, shipping: { name, phone, address }, metadata: attr });
 
     /* The v3 plans. Prices are looked up in Stripe by key and their amounts checked against fzPlans, so
        the page cannot choose a price and a mistyped one in the dashboard stops the order. The entry
@@ -101,7 +106,7 @@ export async function POST(req: Request) {
           automatic_payment_methods: { enabled: true },
           shipping: { name, phone, address },
           description: "Pure Omega Salmon Oil, one time purchase",
-          metadata: { funnel: "fridayzoomies", product: "oil", plan, ...(off ? { discount_cents: String(off) } : {}) },
+          metadata: { funnel: "fridayzoomies", product: "oil", plan, ...(off ? { discount_cents: String(off) } : {}), ...attr },
         });
         secret = pi.client_secret ?? undefined;
         ref = pi.id;
@@ -113,7 +118,7 @@ export async function POST(req: Request) {
           trial_end: Math.floor(Date.now() / 1000) + P.days * 86400,
           payment_behavior: "default_incomplete",
           payment_settings: { save_default_payment_method: "on_subscription" },
-          metadata: { funnel: "fridayzoomies", product: "oil", plan },
+          metadata: { funnel: "fridayzoomies", product: "oil", plan, ...attr },
           expand: ["latest_invoice.confirmation_secret"],
         });
         const inv = s.latest_invoice;
@@ -131,7 +136,7 @@ export async function POST(req: Request) {
       ...(promotion ? { discounts: [{ promotion_code: promotion }] } : {}),
       payment_behavior: "default_incomplete",
       payment_settings: { save_default_payment_method: "on_subscription" },
-      metadata: oil ? { funnel: "fridayzoomies", product: "oil" } : { funnel: "fridayzoomies", gifts: "itch-spray,usa-doggie-bandana,mystery-gift,fast-usa-shipping" },
+      metadata: { ...(oil ? { funnel: "fridayzoomies", product: "oil" } : { funnel: "fridayzoomies", gifts: "itch-spray,usa-doggie-bandana,mystery-gift,fast-usa-shipping" }), ...attr },
       expand: ["latest_invoice.confirmation_secret"],
     });
 

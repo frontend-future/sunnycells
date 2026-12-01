@@ -43,3 +43,16 @@ test("no cookie or a malformed one adds nothing and never throws", () => {
   assert.equal(readTouch(`${FIRST_TOUCH}=%7Bnot-json`, FIRST_TOUCH), null);
   assert.equal(readTouch(`${FIRST_TOUCH}=${encodeURIComponent('"string"')}`, FIRST_TOUCH), null);
 });
+
+test("stripe metadata is flat, short keys, empties skipped, first and last kept apart", async () => {
+  const { attributionMetadata } = await import("./attribution.ts");
+  const a = makeTouch("?utm_source=meta&utm_campaign=c1&utm_term=set1&utm_content=ad1&aid=9", "/dih-quiz", "https://l.facebook.com/", "x.com", new Date("2026-12-01"));
+  const b = makeTouch("?utm_content=ad2", "/plc-quiz", "", "x.com", new Date("2026-12-03"));
+  const m = attributionMetadata(`${cookie(FIRST_TOUCH, a)}; ${cookie(LAST_TOUCH, b)}`);
+  assert.deepEqual(m, {
+    ft_page: "/dih-quiz", ft_source: "meta", ft_campaign: "c1", ft_adset: "set1", ft_ad: "ad1", ft_aid: "9", ft_ref: "l.facebook.com", ft_date: "2026-12-01",
+    lt_page: "/plc-quiz", lt_ad: "ad2", lt_date: "2026-12-03",
+  });
+  assert.deepEqual(attributionMetadata(null), {});
+  assert.ok(Object.keys(m).length <= 16);
+});
