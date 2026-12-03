@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { CheckinPing } from "@/components/fz-pages/CheckinPing";
 import styles from "./page.module.css";
 
 export const metadata: Metadata = { title: "Stick with it | Friday Zoomies" };
@@ -15,6 +16,7 @@ export default function StickWithItPage() {
       </p>
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img className={styles.dog} src="/illustrations/stick-with-it-dog.jpg" alt="A golden retriever sitting and looking up" width={816} height={816} />
+      <CheckinPing />
     </main>
   );
 }

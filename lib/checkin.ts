@@ -1,6 +1,6 @@
 /**
- * "Not really. Not seeing it." in the Quick check-in email links to /good-to-know?e={email}, where Loops fills
- * the contact's address into the link. The page posts it here and Jake gets a Resend email to check in with them.
+ * Every answer button in the Quick question and Quick check-in emails links to its page with ?e={email}&r=<key>. Loops fills
+ * in the address, the page posts both here and Jake gets a Resend email with the answer.
  *
  * Loops' email.clicked webhook does not say which link was clicked, so the address rides on the link itself.
  */
@@ -28,7 +28,18 @@ async function findContact(email: string): Promise<Contact | null | undefined> {
   }
 }
 
-export async function notifyNotSeeingResults(email: string): Promise<Result> {
+/** Which answer button was clicked, keyed by the r= value on each link. */
+export const REPLIES: Record<string, string> = {
+  "qq-daily": "Quick question: Every day. No exceptions.",
+  "qq-missed": "Quick question: Honestly? Might have missed a day or two.",
+  "chk-yes": "Quick check-in: Yes. They're itching less.",
+  "chk-unsure": "Quick check-in: Not sure yet",
+  "chk-no": "Quick check-in: Not really. Not seeing it.",
+};
+
+export async function notifyReply(email: string, reply: unknown): Promise<Result> {
+  const answer = typeof reply === "string" ? REPLIES[reply] : undefined;
+  if (!answer) return { ok: false, error: "unknown reply" };
   const apiKey = process.env.RESEND_API_KEY;
   const domain = process.env.RESEND_EMAIL_DOMAIN;
   if (!apiKey || !domain) return { ok: false, error: "RESEND_API_KEY or RESEND_EMAIL_DOMAIN not configured" };
@@ -43,13 +54,13 @@ export async function notifyNotSeeingResults(email: string): Promise<Result> {
     {
       from: `${FROM_NAME} <notifications@${domain}>`,
       to: CHECKIN_TO,
-      subject: `Check in with ${email}: not seeing results`,
+      subject: `Reply from ${email}: ${answer}`,
       html: `<div style="font-family: sans-serif; font-size: 14px; line-height: 1.6;">
-        <p><strong>${escapeHtml(email)}</strong>${who ? ` (${escapeHtml(who)})` : ""} answered "Not really. Not seeing it." on the Quick check-in email.</p>
-        <p>Reach out to them: ask how much they give and how often, and offer help.</p>
+        <p><strong>${escapeHtml(email)}</strong>${who ? ` (${escapeHtml(who)})` : ""} answered "${escapeHtml(answer)}"</p>
+        ${reply === "chk-no" ? "<p>Reach out to them: ask how much they give and how often, and offer help.</p>" : ""}
       </div>`,
     },
-    { idempotencyKey: `checkin-${email}-${day}` }, // the same person clicking twice in a day sends one alert
+    { idempotencyKey: `checkin-${email}-${reply}-${day}` }, // the same answer clicked twice in a day sends one alert
   );
   return error ? { ok: false, error: error.message } : { ok: true };
 }

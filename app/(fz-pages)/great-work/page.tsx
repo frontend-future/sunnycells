@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { CheckinPing } from "@/components/fz-pages/CheckinPing";
 import styles from "./page.module.css";
 
 export const metadata: Metadata = { title: "Great work | Friday Zoomies" };
@@ -15,6 +16,7 @@ export default function GreatWorkPage() {
       </p>
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img className={styles.dog} src="/illustrations/watch-it-work-dog.jpg" alt="A golden retriever trotting toward you" width={816} height={816} />
+      <CheckinPing />
     </main>
   );
 }
