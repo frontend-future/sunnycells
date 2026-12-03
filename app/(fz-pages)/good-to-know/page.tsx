@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { CheckinPing } from "@/components/fz-pages/CheckinPing";
 import styles from "./page.module.css";
 
 export const metadata: Metadata = { title: "Good to know | Friday Zoomies" };
@@ -16,6 +17,7 @@ export default function GoodToKnowPage() {
       </p>
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img className={styles.dog} src="/illustrations/good-to-know-dog.jpg" alt="A golden retriever leaping up on its hind legs" width={768} height={1024} />
+      <CheckinPing />
     </main>
   );
 }
