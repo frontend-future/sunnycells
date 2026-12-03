@@ -8,6 +8,6 @@ export async function POST(request: Request) {
   if (!email) return NextResponse.json({ ok: false, error: "bad email" }, { status: 400 });
   const result = await notifyNotSeeingResults(email);
   /* The response is 200 either way, so the log is where a skipped or failed alert shows up. */
-  console.log("notify-checkin", result.ok ? "sent" : `not sent: ${result.error}`);
+  console.log("notify-checkin", email, result.ok ? "sent" : `not sent: ${result.error}`);
   return NextResponse.json(result);
 }
