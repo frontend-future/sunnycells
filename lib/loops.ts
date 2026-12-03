@@ -5,7 +5,7 @@
 const BASE = "https://app.loops.so/api/v1";
 
 /** Throws on any non-2xx, with the status on the error so callers can tell a 409 (already on the list). */
-async function loops(path: string, body: object, headers: Record<string, string> = {}) {
+export async function loops(path: string, body: object, headers: Record<string, string> = {}) {
   const res = await fetch(`${BASE}${path}`, {
     method: "POST",
     headers: { Authorization: `Bearer ${process.env.LOOPS_API_KEY}`, "Content-Type": "application/json", ...headers },
