@@ -32,7 +32,7 @@ export default async function ThanksPage({ searchParams }: { searchParams: Promi
         {
           name: plan === "once" ? "Pure Omega Salmon Oil (1 Bottle)" : `Pure Omega Salmon Oil (${P.label}, ${P.bottles} ${P.bottles === 1 ? "Bottle" : "Bottles"})`,
           image: `${IMG}/oil-bottle.webp`,
-          ...(plan === "once" ? { now: money(P.entry) } : { price: money(P.compare ?? P.bottles * was), now: money(P.entry) }),
+          ...(plan === "once" ? { now: money(P.entry) } : { price: money(P.bottles * was), now: money(P.entry) }),
         },
         ...(plan === "once" ? [{ name: "Shipping", image: `${IMG}/checkout/icon-shipping.webp`, now: money(OIL_SHIPPING) }] : []),
       ]

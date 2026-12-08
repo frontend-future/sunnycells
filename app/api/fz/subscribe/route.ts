@@ -76,7 +76,7 @@ export async function POST(req: Request) {
     /* The v3 plans. Prices are looked up in Stripe by key and their amounts checked against fzPlans, so
        the page cannot choose a price and a mistyped one in the dashboard stops the order. The entry
        price is a one time charge on the first invoice, and a trial holds the first rebill back:
-       28 days for the trial, 84 for the v3 3 month supply, and the v4 plans wait their own cadence (28, 56 or 84). The one time buy is an invoice with no
+       28 days for the trial, 84 for the v3 3 month supply. The one time buy is an invoice with no
        subscription. No discount code applies: the plan prices are already the offer. */
     if (plan) {
       const P = OIL_PLANS[plan];

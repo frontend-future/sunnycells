@@ -96,8 +96,6 @@ export async function POST(req: Request) {
       shipping: once ? OIL_SHIPPING : 0,
       /* The v3 3 month supply ships 3 bottles on its first order; every rebill, and every other v3 plan, is 1. */
       bottles: isFirst && meta.plan === "3" ? OIL_PLANS["3"].bottles : 1,
-      /* The v4 plans are the 1, 2 or 3 month supply variant, on the first order and every rebill alike. */
-      supply: meta.plan === "m1" || meta.plan === "m2" || meta.plan === "m3" ? OIL_PLANS[meta.plan].variant : undefined,
       paid: paidDollars,
       discount,
       discountLabel: label,
