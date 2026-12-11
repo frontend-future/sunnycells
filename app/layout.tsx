@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Outfit, Figtree } from "next/font/google";
 import { Attribution } from "@/components/analytics/Attribution";
 import { Chargeblast } from "@/components/analytics/Chargeblast";
+import { Hyros } from "@/components/analytics/Hyros";
 import { MetaPixel } from "@/components/analytics/MetaPixel";
 import { PostHogAnalytics } from "@/components/analytics/PostHog";
 import "./globals.css";
@@ -38,6 +39,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <MetaPixel />
         <PostHogAnalytics />
         <Chargeblast />
+        <Hyros />
         {children}
       </body>
     </html>
