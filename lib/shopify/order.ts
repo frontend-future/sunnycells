@@ -81,7 +81,7 @@ export async function createOrder(o: OrderInput): Promise<{ id: string; name: st
     shippingLines: [{ title: "Standard shipping", code: o.shipping ? "STANDARD" : "FREE", priceSet: money(o.shipping ?? 0) }],
     ...(o.discount > 0 ? { discountCode: { itemFixedDiscountCode: { code: o.discountLabel, amountSet: money(o.discount) } } } : {}),
     transactions: [{ kind: "SALE", status: "SUCCESS", gateway: "stripe", amountSet: money(o.paid), test: o.test }],
-    tags: ["stripe", "fridayzoomies", o.first ? "first-order" : "renewal", ...(o.subscriptionId ? [] : ["one-time"]), tagFor(o.invoiceId)],
+    tags: ["stripe", "fridayzoomies", ...(o.first ? ["first-order"] : ["renewal", "rebill"]),...(o.subscriptionId ? [] : ["one-time"]), tagFor(o.invoiceId)],
     sourceName: "stripe-checkout",
     sourceIdentifier: o.invoiceId,
     note: `Stripe invoice ${o.invoiceId}, ${o.subscriptionId ? `subscription ${o.subscriptionId}` : "one time purchase"}, customer ${o.customerId}`,
