@@ -12,6 +12,10 @@ export const GIFTS = [
   "gid://shopify/ProductVariant/50538818535494", // Fast USA Shipping
 ];
 
+/** Welcome Card Itch (SKU FZ-INS-ITCH-OMEGA), a $0 insert in every first order, oil or bundle. Every checkout that reaches
+ *  this code is the itch funnel; the joint funnel needs its own card when it gets a checkout. */
+export const WELCOME_CARD_ITCH = "gid://shopify/ProductVariant/51311889219654";
+
 export type OrderInput = {
   invoiceId: string;
   customerId: string;
@@ -76,12 +80,13 @@ export async function createOrder(o: OrderInput): Promise<{ id: string; name: st
     billingAddress: address,
     lineItems: [
       ...bottleLines(o.price, o.bottles ?? 1).map((l) => ({ variantId: o.oil ? OIL : BUNDLE, quantity: l.qty, requiresShipping: true, priceSet: money(l.price) })),
+      ...(o.first ? [{ variantId: WELCOME_CARD_ITCH, quantity: 1, requiresShipping: true, priceSet: money(0) }] : []),
       ...(o.first && !o.oil ? GIFTS.map((variantId) => ({ variantId, quantity: 1, requiresShipping: true, priceSet: money(0) })) : []),
     ],
     shippingLines: [{ title: "Standard shipping", code: o.shipping ? "STANDARD" : "FREE", priceSet: money(o.shipping ?? 0) }],
     ...(o.discount > 0 ? { discountCode: { itemFixedDiscountCode: { code: o.discountLabel, amountSet: money(o.discount) } } } : {}),
     transactions: [{ kind: "SALE", status: "SUCCESS", gateway: "stripe", amountSet: money(o.paid), test: o.test }],
-    tags: ["stripe", "fridayzoomies", ...(o.first ? ["first-order"] : ["renewal", "rebill"]),...(o.subscriptionId ? [] : ["one-time"]), tagFor(o.invoiceId)],
+    tags: ["stripe", "fridayzoomies", ...(o.first ? ["first-order"] : ["renewal", "rebill"]), ...(o.subscriptionId ? [] : ["one-time"]), tagFor(o.invoiceId)],
     sourceName: "stripe-checkout",
     sourceIdentifier: o.invoiceId,
     note: `Stripe invoice ${o.invoiceId}, ${o.subscriptionId ? `subscription ${o.subscriptionId}` : "one time purchase"}, customer ${o.customerId}`,
