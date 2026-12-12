@@ -32,7 +32,7 @@ export function First90() {
           </li>
         ))}
       </ol>
-      <p className={s.f90P}><b>What to look for</b></p>
+      <p className={s.f90Look}>What to look for</p>
       <ul className={s.f90Aims}>
         {ASPIRATIONS.map((a) => <li key={a}>{a}</li>)}
       </ul>
