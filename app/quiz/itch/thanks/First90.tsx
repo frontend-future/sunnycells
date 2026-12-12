@@ -32,11 +32,6 @@ export function First90() {
           </li>
         ))}
       </ol>
-      <p className={s.f90Note}>
-        <b>Start with half for 7 days.</b> Give half a dose with food for 7 days, then the full dose from day 8. Softer stools or fishy
-        breath can happen early on and usually settle within a few days. If loose stools continue, go back to half a dose for a few more
-        days. If they still don&apos;t settle, check with your vet.
-      </p>
       <p className={s.f90P}><b>What to look for</b></p>
       <ul className={s.f90Aims}>
         {ASPIRATIONS.map((a) => <li key={a}>{a}</li>)}
