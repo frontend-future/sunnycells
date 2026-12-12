@@ -57,3 +57,4 @@
 .f90Aims li::before { content: ""; width: 22px; height: 22px; border: 3px solid var(--cobalt); border-radius: 50%; flex: none; }
 .f90Foot { font-size: 20px; font-weight: 500; line-height: 1.4; color: var(--ink-60); margin: 16px 0 0; }
 .f90 b { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; }
+.refs { font-size: 13px; line-height: 1.4; color: var(--ink-60); margin: 24px 0 0; }

@@ -3,7 +3,7 @@ import { FZ_BRAND } from "@/lib/quiz/fridayzoomiesOffer";
 import { IMG, LINES, OIL_LINES } from "@/lib/quiz/fzOrder";
 import { OIL_PLANS, OIL_SHIPPING, isOilPlan } from "@/lib/quiz/fzPlans";
 import { Confetti } from "./Confetti";
-import { First90 } from "./First90";
+import { First90, Refs } from "./First90";
 import { PurchaseTracker } from "./PurchaseTracker";
 import s from "./thanks.module.css";
 
@@ -92,6 +92,8 @@ export default async function ThanksPage({ searchParams }: { searchParams: Promi
             </p>
           </div>
         </section>
+
+        {oil && <Refs />}
       </main>
     </div>
   );

@@ -39,12 +39,18 @@ export function First90() {
       <p className={s.f90Note}>
         <b>Keep going:</b> in one study, 80% of dogs lost the progress they had made when omega-3s were taken away.<sup>5</sup>
       </p>
-      <p className={s.f90Foot}>
-        <sup>1</sup> Stoeckel et al., Acta Vet Scand, 2011. <sup>2</sup> Scott et al., Can J Vet Res, 1997. <sup>3</sup> de Santiago et al.,
-        BMC Vet Res, 2021. Omega-3-enriched diet, dogs with allergic skin; vet-scored skin lesions and owner-scored itch at 60 days.{" "}
-        <sup>4</sup> Müller et al., Vet J, 2016. Dogs with allergic skin; reduction in medication needed vs. placebo over 12 weeks.{" "}
-        <sup>5</sup> Bond &amp; Lloyd, Vet Rec, 1992.
-      </p>
     </section>
+  );
+}
+
+/* Study citations for the timeline above, shown at the bottom of the page in small print. */
+export function Refs() {
+  return (
+  <p className={s.refs}>
+    <sup>1</sup> Stoeckel et al., Acta Vet Scand, 2011. <sup>2</sup> Scott et al., Can J Vet Res, 1997. <sup>3</sup> de Santiago et al.,
+    BMC Vet Res, 2021. Omega-3-enriched diet, dogs with allergic skin; vet-scored skin lesions and owner-scored itch at 60 days.{" "}
+    <sup>4</sup> Müller et al., Vet J, 2016. Dogs with allergic skin; reduction in medication needed vs. placebo over 12 weeks.{" "}
+    <sup>5</sup> Bond &amp; Lloyd, Vet Rec, 1992.
+  </p>
   );
 }
