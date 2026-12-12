@@ -11,6 +11,8 @@ export async function POST(req: Request) {
       ? NextResponse.json({ code: OIL_TEST_CODE, total: 100, discount: testOff(plan) })
       : NextResponse.json({ error: "That code is not valid." }, { status: 404 });
   }
+  /* The v2 oil order takes the test code too: first invoice $1. */
+  if (product === "oil" && isTestCode(code)) return NextResponse.json({ code: OIL_TEST_CODE, total: 100, discount: OIL_PRICE * 100 - 100 });
   try {
     const q = typeof code === "string" ? await quotePromo(code, product === "oil" ? OIL_PRICE * 100 : 5000) : null;
     if (!q) return NextResponse.json({ error: "That code is not valid." }, { status: 404 });

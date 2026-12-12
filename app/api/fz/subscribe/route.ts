@@ -58,7 +58,11 @@ export async function POST(req: Request) {
     const st = stripe();
     /* A typed code replaces the standing FIRST50; an unknown one stops the order. */
     let promotion = oil ? undefined : promoId;
-    if (text(b.promoCode) && !plan) {
+    /* The test code on the v2 oil order: a one use coupon that leaves $1 on the first invoice, so a real order
+       can be run through Stripe and Shopify. It replaces the standing first order coupon like any typed code. */
+    const testing = oil && !plan && isTestCode(b.promoCode);
+    const testCoupon = testing ? (await st.coupons.create({ amount_off: OIL_PRICE * 100 - 100, currency: "usd", duration: "once", max_redemptions: 1, name: "TESTV3 $1 test order" })).id : null;
+    if (text(b.promoCode) && !plan && !testing) {
       const q = await quotePromo(text(b.promoCode), oil ? OIL_PRICE * 100 : 5000);
       if (!q) return NextResponse.json({ error: "That discount code is not valid." }, { status: 400 });
       promotion = q.id;
@@ -139,7 +143,7 @@ export async function POST(req: Request) {
       if (!p || p.unit_amount !== OIL_PRICE * 100) throw new Error(`Stripe price ${OIL_PRICE_KEY} is missing or not $${OIL_PRICE}`);
       itemPrice = p.id;
     }
-    const discounts = promotion ? [{ promotion_code: promotion }] : oil ? [{ coupon: OIL_FIRST_COUPON }] : [];
+    const discounts = testCoupon ? [{ coupon: testCoupon }] : promotion ? [{ promotion_code: promotion }] : oil ? [{ coupon: OIL_FIRST_COUPON }] : [];
     const sub = await st.subscriptions.create({
       customer: customer.id,
       items: [{ price: itemPrice }],
