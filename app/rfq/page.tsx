@@ -36,6 +36,8 @@ export default function RfqPage() {
           <a href="mailto:jake@fridayzoomies.com">jake@fridayzoomies.com</a>
           <span className={s.dot} aria-hidden="true">·</span>
           <a href="https://wa.me/16787358452">WhatsApp +1 678-735-8452</a>
+          <span className={s.dot} aria-hidden="true">·</span>
+          <a href="https://www.linkedin.com/in/jakelundkovsky/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
         </p>
         <p className={s.lede}>
           Friday Zoomies is a pet supplement brand already selling omega oil for dogs in the USA. We are planning to
