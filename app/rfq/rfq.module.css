@@ -13,16 +13,13 @@
 .block { margin-top: 48px; }
 .h2 { margin: 0 0 16px; font-family: var(--font-outfit), system-ui, sans-serif; font-weight: 800; font-size: 28px; }
 .h3 { margin: 24px 0 12px; font-family: var(--font-outfit), system-ui, sans-serif; font-weight: 700; font-size: 20px; }
+.list { margin: 0; padding-left: 22px; font-size: 18px; display: grid; gap: 6px; }
 .p { margin: 0 0 16px; max-width: 680px; font-size: 18px; }
 .target { font-weight: 800; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; }
 .spec { margin: 0; border-top: 1px solid #d6deea; }
 .row { display: grid; grid-template-columns: 160px 1fr; gap: 16px; padding: 14px 0; border-bottom: 1px solid #d6deea; font-size: 18px; }
 .row dt { font-weight: 700; }
 .row dd { margin: 0; }
-.cards { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
-.card { display: flex; flex-direction: column; gap: 6px; padding: 16px; border: 1px solid #d6deea; border-radius: 12px; font-size: 16px; }
-.card strong { font-size: 18px; }
 @media (max-width: 720px) {
-  .pics, .cards { grid-template-columns: 1fr; }
-  .row { grid-template-columns: 1fr; gap: 2px; }
+  .pics,   .row { grid-template-columns: 1fr; gap: 2px; }
 }

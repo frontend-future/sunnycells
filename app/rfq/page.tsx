@@ -18,11 +18,7 @@ const SPEC: [string, string][] = [
   ["Carton", "Printed folding carton, 28 sachets per box"],
 ];
 
-const OILS: [string, string][] = [
-  ["Anchovy", "Typically the highest EPA and DHA per ml, so the smallest sachet."],
-  ["Salmon", "Our current oil. Lower concentration, so a larger fill."],
-  ["EPAX", "Concentrated omega-3 oils. High EPA and DHA per ml, so a smaller sachet."],
-];
+const OILS = ["Anchovy", "Salmon", "EPAX", "If you have other ideas, please share them"];
 
 export default function RfqPage() {
   return (
@@ -82,12 +78,9 @@ export default function RfqPage() {
           for all dog sizes.
         </p>
         <h3 className={s.h3}>Some ideas, but not limited to:</h3>
-        <ul className={s.cards}>
-          {OILS.map(([name, note]) => (
-            <li key={name} className={s.card}>
-              <strong>{name}</strong>
-              <span>{note}</span>
-            </li>
+        <ul className={s.list}>
+          {OILS.map((name) => (
+            <li key={name}>{name}</li>
           ))}
         </ul>
       </section>
