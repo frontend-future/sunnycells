@@ -18,7 +18,7 @@ export const FZ_PLANS_CONTENT_V2: PlansContent = {
   ...FZ_PLANS_CONTENT,
   productName: FZ_OIL_NAME,
   /* $25 today against the $58 rebill price: 57% off, rounded to a whole percent. */
-  offer: { ...FZ_PLANS_CONTENT.offer, badge: `save ${OIL_SAVE_PCT}%` },
+  offer: { ...FZ_PLANS_CONTENT.offer, badge: `Save ${OIL_SAVE_PCT}%`, seasonal: true },
   hero: {
     ...FZ_PLANS_CONTENT.hero,
     points: [

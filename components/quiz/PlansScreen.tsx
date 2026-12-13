@@ -15,6 +15,7 @@ import { DIET_PLANS_CONTENT, type PlansContent } from "@/lib/quiz/plansContent";
 import { AnnouncementMarquee } from "./AnnouncementMarquee";
 import { HeroCarousel } from "./HeroCarousel";
 import { OfferCountdown } from "./OfferCountdown";
+import { SaleName } from "./SaleName";
 import { CardBrandMark } from "./CardBrandMark";
 import { UsaFlag } from "./UsaFlag";
 import { PlanCards } from "./PlanCards";
@@ -160,7 +161,7 @@ function PlansOfferBar({ content }: { content: PlansContent }) {
         }}
       >
         <span style={{ display: "inline-flex", alignItems: "center", gap: "var(--space-3)" }}>
-          {content.offer.label} <Badge tone="ink">{content.offer.badge}</Badge>
+          {content.offer.seasonal ? <SaleName /> : content.offer.label} <Badge tone="ink">{content.offer.badge}</Badge>
           {content.offer.countdown ? <OfferCountdown /> : null}
         </span>
       </div>

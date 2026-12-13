@@ -51,7 +51,7 @@ export const FZ_PLANS_CONTENT: PlansContent = {
   ...ITCH_PLANS_CONTENT,
   productName: FZ_PRODUCT_NAME,
   /* One standing 50% offer and a 90 day guarantee, matching the plans block below. */
-  offer: { ...ITCH_PLANS_CONTENT.offer, badge: "up to 50% off", countdown: false },
+  offer: { ...ITCH_PLANS_CONTENT.offer, badge: "up to 50% off", countdown: false, seasonal: true },
   shippingTerm: "on your first order",
   guaranteeLength: "90 day",
   heroAssurance: { text: "Try It Risk-Free For 90 Days", underlined: "Risk-Free For 90 Days" },
