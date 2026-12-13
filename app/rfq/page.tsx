@@ -31,7 +31,7 @@ export default function RfqPage() {
         <p className={s.eyebrow}>Request for quote</p>
         <h1 className={s.h1}>Daily Omegas for Dogs</h1>
         <p className={s.contact}>
-          <strong>Jake</strong>, Friday Zoomies
+          <span><strong>Jake Lundkovsky</strong>, Friday Zoomies</span>
           <span className={s.dot} aria-hidden="true">·</span>
           <a href="mailto:jake@fridayzoomies.com">jake@fridayzoomies.com</a>
           <span className={s.dot} aria-hidden="true">·</span>
