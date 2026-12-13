@@ -2,9 +2,8 @@
 .head { margin-bottom: 32px; }
 .eyebrow { margin: 0 0 8px; font-size: 14px; font-weight: 700; letter-spacing: 0.04em; color: #1f7be0; }
 .h1 { margin: 0 0 16px; font-family: var(--font-outfit), system-ui, sans-serif; font-weight: 800; font-size: clamp(32px, 6vw, 52px); line-height: 1.05; }
-.contact { display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: baseline; margin: 0 0 20px; font-size: 18px; }
+.contact { display: flex; flex-direction: column; gap: 4px; align-items: flex-start; margin: 0 0 20px; font-size: 18px; }
 .contact a { color: #1f7be0; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
-.dot { color: #8a98ad; }
 .lede { margin: 0; max-width: 640px; font-size: 20px; }
 .pics { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 0; }
 .pics figure { margin: 0; }

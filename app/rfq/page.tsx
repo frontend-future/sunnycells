@@ -30,15 +30,12 @@ export default function RfqPage() {
       <header className={s.head}>
         <p className={s.eyebrow}>Request for quote</p>
         <h1 className={s.h1}>Daily Omegas for Dogs</h1>
-        <p className={s.contact}>
+        <div className={s.contact}>
           <span><strong>Jake Lundkovsky</strong>, Friday Zoomies</span>
-          <span className={s.dot} aria-hidden="true">·</span>
           <a href="mailto:jake@fridayzoomies.com">jake@fridayzoomies.com</a>
-          <span className={s.dot} aria-hidden="true">·</span>
           <a href="https://wa.me/16787358452">WhatsApp +1 678-735-8452</a>
-          <span className={s.dot} aria-hidden="true">·</span>
           <a href="https://www.linkedin.com/in/jakelundkovsky/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-        </p>
+        </div>
         <p className={s.lede}>
           Friday Zoomies is a pet supplement brand already selling omega oil for dogs in the USA. We are planning to
           scale in 2027 by launching our own single serving line. Below is the mockup and spec for what we would like
