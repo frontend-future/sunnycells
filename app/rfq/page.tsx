@@ -78,6 +78,8 @@ export default function RfqPage() {
         <p className={s.p}>
           <strong className={s.target}>The target is 70–140 mg EPA + DHA per kg per day.</strong> We are not particular
           about which oil is used, as long as we hit that target and the flavor is palatable to dogs.
+          Once we understand what strength oils you can provide, we can share a better sizing plan that is suitable
+          for all dog sizes.
         </p>
         <ul className={s.cards}>
           {OILS.map(([name, note]) => (
