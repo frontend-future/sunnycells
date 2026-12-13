@@ -67,8 +67,8 @@ export default function RfqPage() {
         <h2 className={s.h2}>Oil options</h2>
         <p className={s.p}>
           <strong className={s.target}>The target is 70–140 mg EPA + DHA per kg per day.</strong> We are not particular
-          about which oil is used, as long as it hits that target and the flavor is palatable to dogs. Fill size runs
-          from 2.5 ml (concentrated oil) to 20 ml (lower strength), and since we serve dogs from under 5 kg to over 50
+          about which oil is used, as long as it hits that target and the flavor is palatable to dogs. Fill sizes might be
+          anywhere from 2.5 ml to 20 ml depending on oil strength, and since we serve dogs from under 5 kg to over 50
           kg, we may need a couple of sachet sizes or quantities per box for a proper month&apos;s supply. Please quote
           each oil you can supply with its EPA and DHA per ml, and we will share a sizing plan for all dog sizes.
         </p>
