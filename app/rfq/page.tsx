@@ -24,24 +24,12 @@ const OILS: [string, string][] = [
   ["Generic fish oil", "Any food grade fish oil that meets the EPA and DHA target."],
 ];
 
-const ASK: string[] = [
-  "Minimum order quantity, in cartons and in sachets",
-  "Price per carton at 5,000, 10,000 and 25,000 cartons",
-  "Smallest and largest fill your line runs, and whether one line covers 2.5 ml to 20 ml",
-  "Nitrogen flushing: residual oxygen target and how you verify it",
-  "Film structure and oxygen barrier, and shelf life you can support",
-  "Whether you source the oil, or we supply it",
-  "Lead time from approved artwork to shipment",
-  "Where the product is made, and your food or feed safety certifications",
-  "Whether you can export to the US and support FDA registration",
-];
-
 export default function RfqPage() {
   return (
     <main className={s.page}>
       <header className={s.head}>
         <p className={s.eyebrow}>Request for quote</p>
-        <h1 className={s.h1}>Omega Oil sachets for dogs</h1>
+        <h1 className={s.h1}>Daily Omegas for Dogs</h1>
         <p className={s.lede}>
           Friday Zoomies is a US pet supplement brand. We are looking for a manufacturer to fill and pack a box of 28
           nitrogen flushed fish oil sachets. This page is the spec and the artwork.
@@ -85,15 +73,6 @@ export default function RfqPage() {
               <strong>{name}</strong>
               <span>{note}</span>
             </li>
-          ))}
-        </ul>
-      </section>
-
-      <section className={s.block}>
-        <h2 className={s.h2}>What we need in your quote</h2>
-        <ul className={s.list}>
-          {ASK.map((a) => (
-            <li key={a}>{a}</li>
           ))}
         </ul>
       </section>
