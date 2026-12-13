@@ -21,7 +21,7 @@ const SPEC: [string, string][] = [
 const OILS: [string, string][] = [
   ["Anchovy", "Typically the highest EPA and DHA per ml, so the smallest sachet."],
   ["Salmon", "Our current oil. Lower concentration, so a larger fill."],
-  ["Generic fish oil", "Any food grade fish oil that meets the EPA and DHA target."],
+  ["EPAX", "Concentrated omega-3 oils. High EPA and DHA per ml, so a smaller sachet."],
 ];
 
 export default function RfqPage() {
@@ -84,6 +84,7 @@ export default function RfqPage() {
           in a box, so that every dog gets a proper month&apos;s supply for their weight. Once we understand what strength oils you can provide, we can share a better sizing plan that is suitable
           for all dog sizes.
         </p>
+        <h3 className={s.h3}>Some ideas, but not limited to:</h3>
         <ul className={s.cards}>
           {OILS.map(([name, note]) => (
             <li key={name} className={s.card}>
