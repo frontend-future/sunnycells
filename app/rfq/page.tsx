@@ -66,16 +66,11 @@ export default function RfqPage() {
       <section className={s.block}>
         <h2 className={s.h2}>Oil options</h2>
         <p className={s.p}>
-          What we care about is EPA and DHA per sachet. The fill size changes with the oil: a stronger oil needs fewer
-          ml to deliver the same dose, so the sachet runs from 2.5 ml (concentrated) up to 20 ml (lower strength).
-          Please quote each option you can supply, with the EPA and DHA content per ml.
-        </p>
-        <p className={s.p}>
           <strong className={s.target}>The target is 70–140 mg EPA + DHA per kg per day.</strong> We are not particular
-          about which oil is used, as long as we hit that target and the flavor is palatable to dogs.
-          Since we serve dogs from under 5 kg to over 50 kg, we may need a couple of sachet sizes (or sachet quantities)
-          in a box, so that every dog gets a proper month&apos;s supply for their weight. Once we understand what strength oils you can provide, we can share a better sizing plan that is suitable
-          for all dog sizes.
+          about which oil is used, as long as it hits that target and the flavor is palatable to dogs. Fill size runs
+          from 2.5 ml (concentrated oil) to 20 ml (lower strength), and since we serve dogs from under 5 kg to over 50
+          kg, we may need a couple of sachet sizes or quantities per box for a proper month&apos;s supply. Please quote
+          each oil you can supply with its EPA and DHA per ml, and we will share a sizing plan for all dog sizes.
         </p>
         <h3 className={s.h3}>Some ideas, but not limited to:</h3>
         <ul className={s.list}>
