@@ -31,8 +31,9 @@ export default function RfqPage() {
         <p className={s.eyebrow}>Request for quote</p>
         <h1 className={s.h1}>Daily Omegas for Dogs</h1>
         <p className={s.lede}>
-          Friday Zoomies is a US pet supplement brand. We are looking for a manufacturer to fill and pack a box of 28
-          nitrogen flushed fish oil sachets. This page is the spec and the artwork.
+          Friday Zoomies is a pet supplement brand already selling omega oil for dogs in the USA. We are looking to
+          scale in 2027 by launching our own single serving line. Below is the mockup and spec for what we would like
+          to produce.
         </p>
       </header>
 
