@@ -75,6 +75,10 @@ export default function RfqPage() {
           ml to deliver the same dose, so the sachet runs from 2.5 ml (concentrated) up to 20 ml (lower strength).
           Please quote each option you can supply, with the EPA and DHA content per ml.
         </p>
+        <p className={s.p}>
+          <strong className={s.target}>The target is 70–140 mg EPA + DHA per kg per day.</strong> We are not particular
+          about which oil is used, as long as we hit that target and the flavor is palatable to dogs.
+        </p>
         <ul className={s.cards}>
           {OILS.map(([name, note]) => (
             <li key={name} className={s.card}>
