@@ -105,7 +105,7 @@ export default function Portal({ token, m, nowSec, firstName, dog }: { token: st
   async function send(payload: Record<string, unknown>, ask: string, then: "close" | "received" = "close") {
     setBusy(true);
     setError("");
-    const res = await fetch("/api/fz/membership/action", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ t: token, ...payload }) }).catch(() => null);
+    const res = token === "sandbox" ? new Response("{}") : await fetch("/api/fz/membership/action", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ t: token, ...payload }) }).catch(() => null);
     const data = res ? await res.json().catch(() => ({})) : {};
     setBusy(false);
     if (!res?.ok) return setError(data.error ?? "Something went wrong. Try again, or email support@fridayzoomies.com.");

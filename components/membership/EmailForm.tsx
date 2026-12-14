@@ -3,6 +3,9 @@ import { useState } from "react";
 import Shell from "./Shell";
 import styles from "./membership.module.css";
 
+/* Skips the login link and opens the fake-data sandbox. */
+const SANDBOX_EMAIL = "jake.lundkovsky@gmail.com";
+
 export default function EmailForm({ expired }: { expired: boolean }) {
   const [email, setEmail] = useState("");
   const [error, setError] = useState("");
@@ -10,6 +13,7 @@ export default function EmailForm({ expired }: { expired: boolean }) {
 
   async function submit(e: React.FormEvent) {
     e.preventDefault();
+    if (email.trim().toLowerCase() === SANDBOX_EMAIL) return window.location.assign("/membership?t=sandbox");
     setState("busy");
     const res = await fetch("/api/fz/membership/lookup", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ email }) }).catch(() => null);
     const data = res ? await res.json().catch(() => ({})) : {};
