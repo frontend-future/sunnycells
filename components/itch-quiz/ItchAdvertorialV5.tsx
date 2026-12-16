@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { useRouter } from "next/navigation";
+import posthog from "posthog-js";
 import { useEffect, useRef, useState } from "react";
 import { Wordmark } from "@/components/core/Wordmark";
 import { RATING } from "@/lib/products/dog-itch";
@@ -42,6 +43,20 @@ const WEIGHTS = [
   ["Large, over 40 lbs", "Large (50-90 lbs)"],
 ];
 
+/* One URL, so the screens report themselves: the same quiz_step event the routed funnels send, read
+   the same way in PostHog. Order matters, one slug per screen with the two questions last. */
+const STEPS = ["landing", "why-omega-3s", "signs", "product", "compare", "vet", "reviews", "weight", "itchy"];
+const counted = new Set<number>();
+function track(event: string, index: number) {
+  const step = { quiz: "itch/v5", index, slug: STEPS[index], stage: index > 6 ? "question" : "landing" };
+  if (posthog.__loaded) posthog.capture(event, step);
+}
+function seenStep(index: number) {
+  if (counted.has(index)) return;
+  counted.add(index);
+  track("quiz_step", index);
+}
+
 /* The looping cartoons from the v2 education slides. */
 function Loop({ video }: { video: string }) {
   return <video src={`${ART}/edu/${video}.mp4`} poster={`${ART}/edu/${video}.webp`} autoPlay loop muted playsInline aria-hidden="true" className={s.art} />;
@@ -59,7 +74,12 @@ export function ItchAdvertorialV5() {
     router.prefetch(OFFER);
     const seen = new IntersectionObserver(([e]) => setOnQuiz(e.isIntersecting), { root: scroller.current, threshold: 0.6 });
     seen.observe(quiz.current!);
-    return () => seen.disconnect();
+    const screens = [...scroller.current!.children];
+    const steps = new IntersectionObserver((entries) => {
+      for (const e of entries) if (e.isIntersecting) seenStep(screens.indexOf(e.target));
+    }, { root: scroller.current, threshold: 0.5 });
+    screens.forEach((el) => steps.observe(el));
+    return () => { seen.disconnect(); steps.disconnect(); };
   }, [router]);
 
   const next = () => {
@@ -67,10 +87,16 @@ export function ItchAdvertorialV5() {
     const screens = [...box.children] as HTMLElement[];
     screens.find((el) => el.offsetTop > box.scrollTop + box.clientHeight / 2)?.scrollIntoView({ behavior: "smooth" });
   };
-  const skip = () => scroller.current!.scrollTo({ top: quiz.current!.offsetTop, behavior: "instant" });
+  const skip = () => {
+    const box = scroller.current!;
+    const from = [...box.children].findLastIndex((el) => (el as HTMLElement).offsetTop <= box.scrollTop + box.clientHeight / 2);
+    track("quiz_skip", Math.max(from, 0));
+    box.scrollTo({ top: quiz.current!.offsetTop, behavior: "instant" });
+  };
   const weigh = (value: string) => {
     writeAnswer(itchFridayZoomiesQuiz.id, "dog-size", value);
     setWeighed(true);
+    seenStep(STEPS.indexOf("itchy"));
   };
   /* Keeps the ad's tracking parameters on the way to the offer. */
   const finish = () => router.push(OFFER + window.location.search);
@@ -89,7 +115,7 @@ export function ItchAdvertorialV5() {
             <span className={s.stars} aria-hidden="true">★★★★★</span>
             <span>{RATING.score} out of 5 from {RATING.count} reviews</span>
           </p>
-          <h1 className={s.headline}>Does Your Dog Scratch, Lick Their Paws, Or Shake Their Head? Try The Omega Oil You Pump Over Dinner</h1>
+          <h1 className={s.headline}>Does Your Dog Scratch, Lick Their Paws, Or Shake Their Head? Try This Omega Oil You Pump Over Dinner</h1>
         </section>
 
         <section className={`${s.screen} ${s.fit}`}>
