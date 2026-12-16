@@ -28,11 +28,11 @@ const SIGNS = [
 ];
 
 const COMPARE = [
-  ["EPA", "An omega-3 that supports a healthy inflammatory response."],
-  ["DHA", "An omega-3 that supports healthy cells."],
-  ["Works from the inside", "Reaches skin through the food bowl."],
-  ["Goes on their food", "Pumped over a meal they already eat."],
-  ["No bath or wrestling", "Nothing to rub in or rinse off."],
+  ["The #1 clinically studied nutrient for dogs", "37 Published Studies!"],
+  ["Fast & Easy", "Just one pump a day over dinner."],
+  ["Fixes the root cause", "Supports the barrier that keeps moisture in and irritants out."],
+  ["Over 250mg of Omega-3s per serving", "Natural EPA and DHA to support healthy inflammatory response and skin cell repair."],
+  ["Zero toxic ingredients", ""],
 ];
 
 /* The plans page reads dog-size to pick the pump count: "Large" means two pumps, over 40 lbs. */
@@ -95,7 +95,7 @@ export function ItchAdvertorialV5() {
         <section className={`${s.screen} ${s.fit}`}>
           <Loop video="what-to-expect" />
           <h2>Why Omega-3s Are Important For Seasonal Allergies &amp; Itching</h2>
-          <p>Most owners are surprised to hear their dog&apos;s itching, paw licking, and head shaking habit can trace back to their food bowl: an imbalance of omegas. Most kibble is heavy in omega-6s and light in omega-3s, the fats that help skin repair and fortify itself.</p>
+          <p>Most owners are surprised to hear their dog&apos;s itching, paw licking, and head shaking habit can trace back to their diet: <strong><u>a deficiency in omega-3s</u></strong>. Most kibble is heavy in omega-6s but light in <strong>omega-3s, the fats that your dog&apos;s skin barrier needs to repair itself</strong>.</p>
           <p>But these are just 3 of many signs your dog may be running low. Here are some others!</p>
         </section>
 
@@ -107,11 +107,10 @@ export function ItchAdvertorialV5() {
           </ul>
         </section>
 
-        <section className={`${s.screen} ${s.sunk}`}>
+        <section className={`${s.screen} ${s.sunk} ${s.fit}`}>
           <h2>Feed Your Dog&apos;s Skin From The Inside With Friday Zoomies Pure Omega Salmon Oil</h2>
           <Loop video="omega-3" />
-          <p>Our salmon oil has two ingredients: salmon oil and natural vitamin E. About 20% of the oil is EPA and DHA. Pump it over their food once a day: 1 pump up to 40 lbs, 2 pumps over 40 lbs.</p>
-          <p>It supports the skin barrier and a healthy inflammatory response, for calmer skin and a softer coat.</p>
+          <p>The good news is that you don&apos;t need to change their food. <strong>One pump a day</strong> over dinner adds the omega-3s most kibble is missing, to give their skin the support it needs. Zero junk fillers, ever.</p>
         </section>
 
         <section className={s.screen}>
@@ -136,7 +135,7 @@ export function ItchAdvertorialV5() {
           </table>
           <ul className={`${s.checks} ${s.box}`}>
             <li>One serving a day</li>
-            <li>Supports skin and coat</li>
+            <li>Relief they can feel</li>
             <li>Dosed by your dog&apos;s weight</li>
           </ul>
         </section>

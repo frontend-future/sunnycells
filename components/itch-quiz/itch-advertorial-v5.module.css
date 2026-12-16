@@ -47,6 +47,7 @@ video.art { aspect-ratio: 1 / 1; object-fit: cover; }
 
 /* Screen 2 carries the most copy, so its video gives up height to fit a phone. */
 .screen.fit { gap: 10px; }
-.screen.fit video { aspect-ratio: auto; height: max(190px, calc(100dvh - 530px)); max-height: 440px; object-fit: contain; background: #0245bd; }
-.screen.fit h2 { font-size: 23px; }
-.screen.fit p { font-size: 18px; line-height: 1.42; }
+.screen.fit video { aspect-ratio: auto; height: max(132px, calc(100dvh - 630px)); max-height: 440px; object-fit: contain; background: #0245bd; }
+.screen.fit h2 { font-size: 26px; }
+.screen.fit p { font-size: 20px; line-height: 1.4; }
+.screen.fit.sunk video { height: max(150px, calc(100dvh - 570px)); }
