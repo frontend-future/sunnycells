@@ -14,7 +14,7 @@
 /* Three bands set the screen apart: yellow sale, photo, navy trust, then the headline on cream. */
 .screen .sale { background: var(--sun); color: var(--midnight); text-align: center; padding: 12px 8px; font-size: clamp(15px, 4.3vw, 19px); font-weight: 800; }
 /* The crop is set to the dog: ears, raised paw and feet stay in at every width. */
-.heroArt { display: block; flex: none; width: 100%; height: auto; aspect-ratio: 10 / 7; object-fit: cover; object-position: 50% 82%; }
+.heroArt { display: block; flex: none; width: 100%; height: auto; aspect-ratio: 31 / 20; object-fit: cover; object-position: 50% 68%; }
 /* Social proof is deliberately quiet so the headline leads. */
 .screen .trust { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; column-gap: 8px; background: #fff; color: var(--ink-80); font-size: 17px; font-weight: 600; line-height: 1.45; text-align: center; padding: 11px 16px; border-bottom: 1px solid var(--ink-20); }
 .stars { color: var(--sun-press); font-size: 20px; letter-spacing: 1.5px; }
