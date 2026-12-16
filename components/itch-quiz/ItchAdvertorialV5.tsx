@@ -89,13 +89,14 @@ export function ItchAdvertorialV5() {
             <span className={s.stars} aria-hidden="true">★★★★★</span>
             <span>{RATING.score} out of 5 from {RATING.count} reviews</span>
           </p>
-          <h1 className={s.headline}>Does Your Dog Scratch, Lick Their Paws, Or Shake Their Head? Try The Salmon Oil You Pump Over Dinner</h1>
+          <h1 className={s.headline}>Does Your Dog Scratch, Lick Their Paws, Or Shake Their Head? Try The Omega Oil You Pump Over Dinner</h1>
         </section>
 
-        <section className={s.screen}>
+        <section className={`${s.screen} ${s.fit}`}>
           <Loop video="what-to-expect" />
-          <p>Many owners reach for a shampoo first. But dry, irritated skin also needs support from the inside. The omega-3s in salmon oil help skin cells keep their barrier strong.</p>
-          <p>And scratching is only one sign. Here are some others.</p>
+          <h2>Why Omega-3s Are Important For Seasonal Allergies &amp; Itching</h2>
+          <p>Most owners are surprised to hear their dog&apos;s itching, paw licking, and head shaking habit can trace back to their food bowl: an imbalance of omegas. Most kibble is heavy in omega-6s and light in omega-3s, the fats that help skin repair and fortify itself.</p>
+          <p>But these are just 3 of many signs your dog may be running low. Here are some others!</p>
         </section>
 
         <section className={s.screen}>
