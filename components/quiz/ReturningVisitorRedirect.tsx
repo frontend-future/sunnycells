@@ -1,3 +1,5 @@
+"use client";
+
 import { answersKey, completedKey } from "@/lib/quiz/completed";
 
 /* Sends someone who already finished the quiz from its landing page to their results.
@@ -8,5 +10,7 @@ import { answersKey, completedKey } from "@/lib/quiz/completed";
    address to see the landing page anyway. */
 export function ReturningVisitorRedirect({ quizId, to }: { quizId: string; to: string }) {
   const code = `(function(){try{if(location.search.indexOf("retake")>-1)return;var d=localStorage.getItem(${JSON.stringify(completedKey(quizId))});if(!d)return;var k=${JSON.stringify(answersKey(quizId))};if(!sessionStorage.getItem(k))sessionStorage.setItem(k,d);location.replace(${JSON.stringify(to)});}catch(e){}})();`;
-  return <script dangerouslySetInnerHTML={{ __html: code }} />;
+  /* Runs from the server HTML. In the browser it is inert, so React does not warn about it on a client side
+     navigation. See the Next guide "preventing flash before hydration". */
+  return <script type={typeof window === "undefined" ? "text/javascript" : "text/plain"} suppressHydrationWarning dangerouslySetInnerHTML={{ __html: code }} />;
 }

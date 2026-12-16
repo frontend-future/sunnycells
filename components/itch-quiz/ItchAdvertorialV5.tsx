@@ -1,0 +1,169 @@
+"use client";
+
+import Image from "next/image";
+import { useRouter } from "next/navigation";
+import { useEffect, useRef, useState } from "react";
+import { Wordmark } from "@/components/core/Wordmark";
+import { RATING } from "@/lib/products/dog-itch";
+import { itchFridayZoomiesQuiz } from "@/lib/quiz/itchFridayZoomies";
+import { OIL_SAVE_PCT } from "@/lib/quiz/fzPlans";
+import { writeAnswer } from "@/lib/quiz/store";
+import s from "./itch-advertorial-v5.module.css";
+
+/* Educational advertorial for the salmon oil: seven full screens, then two questions, then the v2
+   plans page. Continue moves one screen, Skip jumps to the weight question. */
+
+const ART = "/quiz/fridayzoomies";
+const OFFER = "/quiz/itch/v2/results/plans";
+
+const SIGNS = [
+  "Itching and scratching",
+  "Paw licking",
+  "Head shaking or ear scratching",
+  "Paws or ears that smell yeasty",
+  "Dry, flaky skin",
+  "Red patches",
+  "Heavy shedding",
+  "A dull coat",
+];
+
+const COMPARE = [
+  ["EPA", "An omega-3 that supports a healthy inflammatory response."],
+  ["DHA", "An omega-3 that supports healthy cells."],
+  ["Works from the inside", "Reaches skin through the food bowl."],
+  ["Goes on their food", "Pumped over a meal they already eat."],
+  ["No bath or wrestling", "Nothing to rub in or rinse off."],
+];
+
+/* The plans page reads dog-size to pick the pump count: "Large" means two pumps, over 40 lbs. */
+const WEIGHTS = [
+  ["Small, under 20 lbs", "Small (under 20 lbs)"],
+  ["Medium, 20 to 40 lbs", "Medium (20-50 lbs)"],
+  ["Large, over 40 lbs", "Large (50-90 lbs)"],
+];
+
+/* The looping cartoons from the v2 education slides. */
+function Loop({ video }: { video: string }) {
+  return <video src={`${ART}/edu/${video}.mp4`} poster={`${ART}/edu/${video}.webp`} autoPlay loop muted playsInline aria-hidden="true" className={s.art} />;
+}
+
+export function ItchAdvertorialV5() {
+  const router = useRouter();
+  const scroller = useRef<HTMLDivElement>(null);
+  const quiz = useRef<HTMLElement>(null);
+  const [onQuiz, setOnQuiz] = useState(false);
+  const [atStart, setAtStart] = useState(true);
+  const [weighed, setWeighed] = useState(false);
+
+  useEffect(() => {
+    router.prefetch(OFFER);
+    const seen = new IntersectionObserver(([e]) => setOnQuiz(e.isIntersecting), { root: scroller.current, threshold: 0.6 });
+    seen.observe(quiz.current!);
+    return () => seen.disconnect();
+  }, [router]);
+
+  const next = () => {
+    const box = scroller.current!;
+    const screens = [...box.children] as HTMLElement[];
+    screens.find((el) => el.offsetTop > box.scrollTop + box.clientHeight / 2)?.scrollIntoView({ behavior: "smooth" });
+  };
+  const skip = () => scroller.current!.scrollTo({ top: quiz.current!.offsetTop, behavior: "instant" });
+  const weigh = (value: string) => {
+    writeAnswer(itchFridayZoomiesQuiz.id, "dog-size", value);
+    setWeighed(true);
+  };
+  /* Keeps the ad's tracking parameters on the way to the offer. */
+  const finish = () => router.push(OFFER + window.location.search);
+
+  return (
+    <div className={s.page}>
+      <header className={s.header}>
+        <Wordmark size={24} />
+      </header>
+
+      <div ref={scroller} className={s.scroller} onScroll={(e) => setAtStart(e.currentTarget.scrollTop < 40)}>
+        <section className={`${s.screen} ${s.top}`}>
+          <p className={s.sale}>Christmas sale | Save {OIL_SAVE_PCT}% on your first month</p>
+          <Image src="/quiz/itch/hero-before.webp" alt="A golden retriever scratching behind its ear on a living room rug" width={1024} height={1024} priority className={s.heroArt} />
+          <p className={s.trust}>
+            <span className={s.stars} aria-hidden="true">★★★★★</span>
+            <span>{RATING.score} out of 5 from {RATING.count} reviews</span>
+          </p>
+          <h1 className={s.headline}>Does Your Dog Scratch, Lick Their Paws, Or Shake Their Head? Try The Salmon Oil You Pump Over Dinner</h1>
+        </section>
+
+        <section className={s.screen}>
+          <Loop video="what-to-expect" />
+          <p>Many owners reach for a shampoo first. But dry, irritated skin also needs support from the inside. The omega-3s in salmon oil help skin cells keep their barrier strong.</p>
+          <p>And scratching is only one sign. Here are some others.</p>
+        </section>
+
+        <section className={s.screen}>
+          <h2>What Are The Signs Your Dog&apos;s Skin Needs Help?</h2>
+          <p>Here is what to look for:</p>
+          <ul className={s.checks}>
+            {SIGNS.map((sign) => <li key={sign}>{sign}</li>)}
+          </ul>
+        </section>
+
+        <section className={`${s.screen} ${s.sunk}`}>
+          <h2>Feed Your Dog&apos;s Skin From The Inside With Friday Zoomies Pure Omega Salmon Oil</h2>
+          <Loop video="omega-3" />
+          <p>Our salmon oil has two ingredients: salmon oil and natural vitamin E. About 20% of the oil is EPA and DHA. Pump it over their food once a day: 1 pump up to 40 lbs, 2 pumps over 40 lbs.</p>
+          <p>It supports the skin barrier and a healthy inflammatory response, for calmer skin and a softer coat.</p>
+        </section>
+
+        <section className={s.screen}>
+          <h2>Be Consistent: Omega-3s Proven <u>6x More Effective</u> Than Placebo For Itching Relief</h2>
+          <table className={s.table}>
+            <thead>
+              <tr>
+                <td />
+                <th scope="col">Friday Zoomies</th>
+                <th scope="col">Shampoos and sprays</th>
+              </tr>
+            </thead>
+            <tbody>
+              {COMPARE.map(([title, body]) => (
+                <tr key={title}>
+                  <th scope="row">{title}<span>{body}</span></th>
+                  <td className={s.yes} aria-label="Yes">✓</td>
+                  <td className={s.no} aria-label="No">✕</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+          <ul className={`${s.checks} ${s.box}`}>
+            <li>One serving a day</li>
+            <li>Supports skin and coat</li>
+            <li>Dosed by your dog&apos;s weight</li>
+          </ul>
+        </section>
+
+        <section className={`${s.screen} ${s.sunk}`}>
+          <h2>Vet-reviewed...</h2>
+          <Image src={`${ART}/pdp-v2/vet-quote.webp`} alt="Dr. Marcus Reed, DVM: Salmon oil gives your dog EPA and DHA, the omega-3s skin cells use to settle their own inflammatory response. With daily use, itching improves greatly over the first weeks. As a bonus, the natural omega-3s support joints and healthy aging." width={1098} height={1106} className={s.art} />
+        </section>
+
+        <section className={s.screen}>
+          <h2>Join The Dog Owners Choosing Friday Zoomies</h2>
+          <Image src={`${ART}/pdp-v2/reviews.webp`} alt={`Three dog parent reviews and a ${RATING.score} out of 5 rating from ${RATING.count} reviews`} width={1024} height={1024} className={s.art} />
+        </section>
+
+        <section ref={quiz} className={`${s.screen} ${s.sunk} ${s.quiz}`}>
+          <h2>{weighed ? "Is your dog scratching, licking their paws, shaking their head or showing dry skin?" : "How much does your dog weigh?"}</h2>
+          {weighed
+            ? ["Yes", "No"].map((label) => <button key={label} type="button" className={s.choice} onClick={finish}>{label}</button>)
+            : WEIGHTS.map(([label, value]) => <button key={label} type="button" className={s.choice} onClick={() => weigh(value)}>{label}</button>)}
+        </section>
+      </div>
+
+      {!onQuiz && (
+        <nav className={s.bar}>
+          <button type="button" className={s.skip} onClick={skip}>Skip</button>
+          <button type="button" className={s.go} onClick={next}>{atStart ? "Learn More" : "Continue"}</button>
+        </nav>
+      )}
+    </div>
+  );
+}

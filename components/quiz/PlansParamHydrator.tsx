@@ -1,3 +1,5 @@
+"use client";
+
 import { answersKey } from "@/lib/quiz/completed";
 
 /* Lets a link from an email open the plans page already personalised: ?dog-name=Canela
@@ -9,5 +11,7 @@ import { answersKey } from "@/lib/quiz/completed";
    logs the page URL. */
 export function PlansParamHydrator({ quizId }: { quizId: string }) {
   const code = `(function(){try{var p=new URLSearchParams(location.search),k=${JSON.stringify(answersKey(quizId))},a={},n=0,f={"dog-name":30,"dog-size":40,"gender":6};for(var x in f){var v=p.get(x);if(v===null)continue;v=v.replace(/[\\u0000-\\u001f<>]/g,"").trim().slice(0,f[x]);if(x==="gender"&&v!=="Male"&&v!=="Female")continue;if(v){a[x]=v;n++}}if(!n)return;var o={};try{o=JSON.parse(sessionStorage.getItem(k)||"{}")||{}}catch(e){}for(var y in a)o[y]=a[y];sessionStorage.setItem(k,JSON.stringify(o));for(var z in f)p.delete(z);var q=p.toString();history.replaceState(null,"",location.pathname+(q?"?"+q:"")+location.hash)}catch(e){}})();`;
-  return <script dangerouslySetInnerHTML={{ __html: code }} />;
+  /* Runs from the server HTML. In the browser it is inert, so React does not warn about it on a client side
+     navigation. See the Next guide "preventing flash before hydration". */
+  return <script type={typeof window === "undefined" ? "text/javascript" : "text/plain"} suppressHydrationWarning dangerouslySetInnerHTML={{ __html: code }} />;
 }
