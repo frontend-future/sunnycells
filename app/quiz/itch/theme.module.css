@@ -151,6 +151,13 @@
     white-space: nowrap;
     line-height: 1.05 !important;
   }
+  /* The joint headline is longer, so it wraps to two lines. */
+  .heroTitle.jointTitle {
+    font-size: calc((100vw - 32px) / 10.4) !important;
+    white-space: normal;
+    text-wrap: balance;
+    letter-spacing: -0.02em !important;
+  }
   .theme :global(.sc-hero-lede) {
     display: none;
   }

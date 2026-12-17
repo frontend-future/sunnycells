@@ -191,7 +191,7 @@ export type PlansContent = {
       customers leaves it out and the section does not render, rather than being made
       to invent one to satisfy the type. Same for an empty `reviews`. */
   headlineReview?: { name: string; title: string; body: string; photo?: string };
-  reviews: { name: string; photo: string; title: string; body: string }[];
+  reviews: { name: string; photo: string; title: string; body: string; /** false hides the "Verified buyer" badge. */ verified?: boolean }[];
   ingredientsTitle: string;
   ingredients: { slug: string; title: string; image?: string; points: [string, string][] }[];
   /** Same "contain" escape hatch as pillars: a square product shot needs a taller

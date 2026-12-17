@@ -191,6 +191,7 @@ export function PlansScreen({
   content = DIET_PLANS_CONTENT,
   plansSlot,
   plansSection,
+  comparisonSection,
   heroMedia,
 }: {
   destinationHref?: string;
@@ -212,6 +213,8 @@ export function PlansScreen({
   plansSlot?: React.ReactNode;
   /** Replaces the whole plans section (title, note, cards, trust row) with the funnel's own block. It should carry id="plans" so the sticky bar can find it. */
   plansSection?: React.ReactNode;
+  /** Replaces the whole comparison section with the funnel's own. */
+  comparisonSection?: React.ReactNode;
   /** The hero's right hand column. */
   heroMedia?: React.ReactNode;
 }) {
@@ -652,6 +655,7 @@ export function PlansScreen({
                     {r.title}
                   </h3>
                   <div style={{ fontSize: "var(--size-meta)", fontWeight: 700 }}>{r.name}</div>
+                  {r.verified === false ? null : (
                   <span
                     style={{
                       display: "inline-flex",
@@ -670,6 +674,7 @@ export function PlansScreen({
                     <Icon name="check" size={14} strokeWidth={3} />
                     Verified buyer
                   </span>
+                  )}
                 </div>
                 <Image
                   src={r.photo}
@@ -758,6 +763,7 @@ export function PlansScreen({
       </Section>
 
       {/* Comparison */}
+      {comparisonSection ?? (
       <Section tone="shell">
         <div
           style={{
@@ -872,6 +878,7 @@ export function PlansScreen({
           </div>
         </div>
       </Section>
+      )}
 
       {/* Testing */}
       <Section title="Pioneering world leading quality standards and testing">
