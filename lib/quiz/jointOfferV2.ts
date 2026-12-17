@@ -24,7 +24,7 @@ export const FZ_PLANS_CONTENT_V2: PlansContent = {
     title: "Fight stiff hips and joint pain!",
     underline: "stiff hips",
     points: [
-      "Most Owners Notice A Change In 30 Days",
+      "82% Of Arthritic Dogs Improved Within 90 Days",
       "Over 250mg Omega-3s In Every Serving",
       "Backed By The #1 Studied Nutrient",
     ],

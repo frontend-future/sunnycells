@@ -130,7 +130,7 @@ export function JointPdpV2({ onStart }: { onStart: () => Promise<boolean> | void
     },
     {
       id: "shipping",
-      title: "Shipping & membership",
+      title: "Shipping",
       body: (
         <>
           <p>
