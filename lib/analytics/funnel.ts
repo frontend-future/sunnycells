@@ -121,6 +121,9 @@ export async function funnelStepFor(pathname: string): Promise<FunnelStep | null
     if (index < 0) return null;
     return { quiz: "plc-quiz", index, slug: rest || "landing", stage: index === 0 ? "landing" : rest === "complete" ? "results" : "question" };
   }
+  /* The joint v2 advertorial is one URL and sends its own steps, 0 to 8. These two pages carry on from it. */
+  const joint = ["/quiz/joint/v2/results/plans", "/quiz/joint/v2/checkout"].indexOf(pathname.replace(/\/$/, ""));
+  if (joint >= 0) return { quiz: "joint/v2", index: 9 + joint, slug: ["results/plans", "results/checkout"][joint], stage: "results" };
   /* The two step checkout (checkout split test) is the same funnel step as the current checkout. Which one
      a person saw is told apart by the checkout-split flag PostHog adds to every event. */
   if (pathname.replace(/\/$/, "") === "/quiz/itch/v2/checkout") pathname = "/quiz/itch/checkout";
