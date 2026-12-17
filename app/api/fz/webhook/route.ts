@@ -101,6 +101,7 @@ export async function POST(req: Request) {
       discountLabel: label,
       first: isFirst,
       oil: meta.product === "oil",
+      joint: meta.concern === "joint",
       test: !event.livemode,
     });
 

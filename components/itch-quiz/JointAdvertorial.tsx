@@ -15,7 +15,7 @@ import s from "./itch-advertorial-v5.module.css";
    plans page. Continue moves one screen, Skip jumps to the weight question. */
 
 const ART = "/quiz/fridayzoomies";
-const OFFER = "/quiz/itch/v2/results/plans";
+const OFFER = "/quiz/joint/v2/results/plans";
 
 const SIGNS = [
   "Takes a few tries to stand up",

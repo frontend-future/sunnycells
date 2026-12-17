@@ -63,14 +63,14 @@ function invalidFields(fd: FormData, billing: boolean): string[] {
 const labelOf = (name: string) => (name.startsWith("bill-") ? "billing " : "") + LABEL[name.replace(/^(ship|bill)-/, "")];
 
 /* `paidShipping` drops the free shipping claim for the one time buy, which pays to ship. */
-function TrustBlocks({ className, paidShipping }: { className: string; paidShipping?: boolean }) {
+function TrustBlocks({ className, paidShipping, joint }: { className: string; paidShipping?: boolean; joint?: boolean }) {
   return (
     <div className={`${s.trust} ${className}`}>
       {TRUST.filter((t) => !(paidShipping && t.icon === "icon-shipping")).map((t) => (
         <div className={s.trustItem} key={t.title}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={`${CHECKOUT}/${t.icon}.webp`} alt="" />
-          <div><h3 className={s.trustTitle}>{t.title}</h3><p className={s.trustDesc}>{t.body}</p></div>
+          <div><h3 className={s.trustTitle}>{t.title}</h3><p className={s.trustDesc}>{joint && t.icon === "icon-guarantee" ? "Joints not moving better within 90 days? Full refund." : t.body}</p></div>
         </div>
       ))}
     </div>
@@ -138,7 +138,7 @@ function useHold() {
   return `${Math.floor(left / 60)}:${String(left % 60).padStart(2, "0")}`;
 }
 
-function Checkout({ oil, plan }: { oil: boolean; plan?: OilPlan }) {
+function Checkout({ oil, plan, joint }: { oil: boolean; plan?: OilPlan; joint: boolean }) {
   /* A v3 plan has its own price and bottle count; without one this is the v2 checkout, unchanged. */
   const P = plan ? OIL_PLANS[plan] : null;
   const ship = plan === "once" ? OIL_SHIPPING : 0;
@@ -260,7 +260,7 @@ function Checkout({ oil, plan }: { oil: boolean; plan?: OilPlan }) {
       const res = await fetch("/api/fz/subscribe", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email: who.email, name: who.name, phone: who.phone, shipping: who.shipping, promoCode: promo?.code, ...(oil ? { product: "oil" } : {}), ...(plan ? { plan } : {}) }),
+        body: JSON.stringify({ email: who.email, name: who.name, phone: who.phone, shipping: who.shipping, promoCode: promo?.code, ...(oil ? { product: "oil" } : {}), ...(plan ? { plan } : {}), ...(joint ? { concern: "joint" } : {}) }),
       });
       const data = await res.json();
       if (!res.ok) throw new Error(data.error || "We could not start your order. Try again.");
@@ -280,7 +280,7 @@ function Checkout({ oil, plan }: { oil: boolean; plan?: OilPlan }) {
         elements,
         clientSecret: data.clientSecret,
         confirmParams: {
-          return_url: `${window.location.origin}/quiz/itch/thanks${oil ? "?product=oil" : ""}${plan ? `&plan=${plan}` : ""}`,
+          return_url: `${window.location.origin}/quiz/itch/thanks${oil ? "?product=oil" : ""}${plan ? `&plan=${plan}` : ""}${joint ? "&concern=joint" : ""}`,
           payment_method_data: wallet ? undefined : { billing_details: { name: who.name, email: who.email, phone: who.phone, address: { ...who.billing, line2: who.billing.line2 ?? "" } } },
         },
       });
@@ -395,7 +395,7 @@ function Checkout({ oil, plan }: { oil: boolean; plan?: OilPlan }) {
               </p>
             </>
           )}
-          <TrustBlocks className={s.trustBottom} paidShipping={plan === "once"} />
+          <TrustBlocks className={s.trustBottom} paidShipping={plan === "once"} joint={joint} />
         </form>
 
         <aside className={s.aside} aria-label="Order summary">
@@ -438,7 +438,7 @@ function Checkout({ oil, plan }: { oil: boolean; plan?: OilPlan }) {
               )}
             </div>
           </div>
-          <TrustBlocks className={s.trustSide} paidShipping={plan === "once"} />
+          <TrustBlocks className={s.trustSide} paidShipping={plan === "once"} joint={joint} />
         </aside>
       </div>
     </div>
@@ -446,7 +446,8 @@ function Checkout({ oil, plan }: { oil: boolean; plan?: OilPlan }) {
 }
 
 /* `oil` is the Pure Omega Salmon Oil order: its own price and Shopify variant on the server, no gifts. */
-export function FzCheckoutPageV2({ oil = false, plan }: { oil?: boolean; plan?: OilPlan } = {}) {
+/* joint: the joint funnel's oil order. Same price; it tags the subscription so Shopify gets the joint insert card. */
+export function FzCheckoutPageV2({ oil = false, plan, joint = false }: { oil?: boolean; plan?: OilPlan; joint?: boolean } = {}) {
   if (!stripePromise) return <p style={{ padding: 40 }}>Checkout is not available right now.</p>;
   const amount = plan ? Math.round((OIL_PLANS[plan].entry + (plan === "once" ? OIL_SHIPPING : 0)) * 100) : (oil ? OIL_FIRST : FIRST) * 100;
   return (
@@ -456,7 +457,7 @@ export function FzCheckoutPageV2({ oil = false, plan }: { oil?: boolean; plan?: 
         currency: "usd",
         appearance: APPEARANCE,
       }}>
-      <Checkout oil={oil} plan={plan} />
+      <Checkout oil={oil} plan={plan} joint={joint} />
     </Elements>
   );
 }

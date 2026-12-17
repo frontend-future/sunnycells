@@ -13,8 +13,10 @@ export const GIFTS = [
 ];
 
 /** Welcome Card Itch (SKU FZ-INS-ITCH-OMEGA), a $0 insert in every first order, oil or bundle. Every checkout that reaches
- *  this code is the itch funnel; the joint funnel needs its own card when it gets a checkout. */
+ *  this code without `joint` set is the itch funnel. */
 export const WELCOME_CARD_ITCH = "gid://shopify/ProductVariant/51311889219654";
+/** Welcome Card Joint (SKU FZ-INS-JOINT-OMEGA), in place of the itch card on joint funnel orders. */
+export const WELCOME_CARD_JOINT = "gid://shopify/ProductVariant/51312061874246";
 
 export type OrderInput = {
   invoiceId: string;
@@ -32,6 +34,8 @@ export type OrderInput = {
   discountLabel: string;
   first: boolean;
   oil?: boolean;
+  /** Bought through the joint funnel. */
+  joint?: boolean;
   /** Bottles on the first line. The v3 3 month supply is 3. */
   bottles?: number;
   /** Dollars charged for shipping, 0 when free. */
@@ -80,7 +84,7 @@ export async function createOrder(o: OrderInput): Promise<{ id: string; name: st
     billingAddress: address,
     lineItems: [
       ...bottleLines(o.price, o.bottles ?? 1).map((l) => ({ variantId: o.oil ? OIL : BUNDLE, quantity: l.qty, requiresShipping: true, priceSet: money(l.price) })),
-      ...(o.first ? [{ variantId: WELCOME_CARD_ITCH, quantity: 1, requiresShipping: true, priceSet: money(0) }] : []),
+      ...(o.first ? [{ variantId: o.joint ? WELCOME_CARD_JOINT : WELCOME_CARD_ITCH, quantity: 1, requiresShipping: true, priceSet: money(0) }] : []),
       ...(o.first && !o.oil ? GIFTS.map((variantId) => ({ variantId, quantity: 1, requiresShipping: true, priceSet: money(0) })) : []),
     ],
     shippingLines: [{ title: "Standard shipping", code: o.shipping ? "STANDARD" : "FREE", priceSet: money(o.shipping ?? 0) }],

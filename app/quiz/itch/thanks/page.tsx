@@ -21,9 +21,11 @@ const money = (n: number) => (Number.isInteger(n) ? `$${n}` : `$${n.toFixed(2)}`
 
 /* ?plan= comes from the v3 checkout: what they bought, at the price they paid, with the cents. The struck price is
    the one time price, the same one the plans page strikes. */
-export default async function ThanksPage({ searchParams }: { searchParams: Promise<{ product?: string; plan?: string }> }) {
+export default async function ThanksPage({ searchParams }: { searchParams: Promise<{ product?: string; plan?: string; concern?: string }> }) {
   const sp = await searchParams;
   const oil = sp.product === "oil";
+  /* The First90 block and its footnotes are the itch insert, about skin, so joint orders skip them. */
+  const joint = sp.concern === "joint";
   const plan = oil && isOilPlan(sp.plan) ? sp.plan : null;
   const P = plan ? OIL_PLANS[plan] : null;
   const was = OIL_PLANS.once.entry;
@@ -53,7 +55,7 @@ export default async function ThanksPage({ searchParams }: { searchParams: Promi
         <h1 className={s.h1}>Thank you, your order is in</h1>
         <p className={s.lead}>Here is what happens next.</p>
 
-        {oil && <First90 />}
+        {oil && !joint && <First90 />}
 
         <ol className={s.steps}>
           {steps.map((st, i) => (
@@ -85,7 +87,7 @@ export default async function ThanksPage({ searchParams }: { searchParams: Promi
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src="/quiz/fridayzoomies/checkout/badge-90.webp" alt="" />
           <div>
-            <h2 className={s.h2}>90-Day Itch-Free Guarantee</h2>
+            <h2 className={s.h2}>{joint ? "90-Day Money Back Guarantee" : "90-Day Itch-Free Guarantee"}</h2>
             <p className={s.body}>
               Not seeing results after 90 days? Contact us at <a href="mailto:support@fridayzoomies.com">support@fridayzoomies.com</a> and
               we&apos;ll take care of you.
@@ -93,7 +95,7 @@ export default async function ThanksPage({ searchParams }: { searchParams: Promi
           </div>
         </section>
 
-        {oil && <Refs />}
+        {oil && !joint && <Refs />}
       </main>
     </div>
   );

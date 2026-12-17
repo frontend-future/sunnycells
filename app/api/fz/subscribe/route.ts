@@ -17,6 +17,7 @@ type Body = {
   promoCode?: string;
   product?: string;
   plan?: string;
+  concern?: string;
   shipping?: { line1?: string; line2?: string; city?: string; state?: string; postal_code?: string; country?: string };
 };
 
@@ -150,7 +151,7 @@ export async function POST(req: Request) {
       ...(discounts.length ? { discounts } : {}),
       payment_behavior: "default_incomplete",
       payment_settings: { save_default_payment_method: "on_subscription" },
-      metadata: { ...(oil ? { funnel: "fridayzoomies", product: "oil", rebill_price: String(OIL_PRICE) } : { funnel: "fridayzoomies", gifts: "itch-spray,usa-doggie-bandana,mystery-gift,fast-usa-shipping" }), ...attr },
+      metadata: { ...(oil ? { funnel: "fridayzoomies", product: "oil", rebill_price: String(OIL_PRICE), ...(b.concern === "joint" ? { concern: "joint" } : {}) } : { funnel: "fridayzoomies", gifts: "itch-spray,usa-doggie-bandana,mystery-gift,fast-usa-shipping" }), ...attr },
       expand: ["latest_invoice.confirmation_secret"],
     });
 
