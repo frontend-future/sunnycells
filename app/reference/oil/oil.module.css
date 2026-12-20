@@ -1,0 +1,13 @@
+.page { max-width: 1200px; margin: 0 auto; padding: 48px 24px 96px; font-family: var(--font-figtree), system-ui, sans-serif; font-weight: 500; font-size: 20px; line-height: 1.45; color: #111; background: #fff; }
+.page h1 { font-family: var(--font-outfit), system-ui, sans-serif; font-size: 40px; line-height: 1.1; margin: 0 0 8px; font-weight: 800; }
+.page h2 { font-family: var(--font-outfit), system-ui, sans-serif; font-size: 28px; margin: 48px 0 4px; font-weight: 700; }
+.lead, .note { margin: 0 0 20px; color: #444; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 24px; }
+.card { margin: 0; display: flex; flex-direction: column; gap: 12px; }
+.plain, .checker { border-radius: 12px; overflow: hidden; border: 1px solid #ddd; aspect-ratio: 1 / 1; display: flex; }
+.plain { background: #fff; }
+.checker { background-color: #fff; background-image: conic-gradient(#e6e6e6 25%, #fff 0 50%, #e6e6e6 0 75%, #fff 0); background-size: 24px 24px; }
+.card img { width: 100%; height: 100%; object-fit: contain; display: block; }
+.card figcaption { display: flex; flex-direction: column; }
+.card figcaption span { color: #444; }
+.btn { display: flex; align-items: center; justify-content: center; min-height: 48px; border-radius: 12px; background: #14213d; color: #fff; font-weight: 700; text-decoration: none; }
