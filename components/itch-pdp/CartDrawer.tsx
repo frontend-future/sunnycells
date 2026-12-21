@@ -124,7 +124,7 @@ export function CartDrawer({ open, inCart, card, upgrade, image, name, onClose, 
                   <div className={styles.tagRow}>
                     <span className={styles.coupon2}>
                       <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M3 12V4h8l10 10-8 8z" /><circle cx="7.5" cy="8.5" r="1.4" fill="#E3F0FB" /></svg>
-                      Saving with auto-delivery
+                      First Order Discount
                     </span>
                   </div>
                   <div><dt>Shipping</dt><dd className={styles.save}>Free</dd></div>
