@@ -112,7 +112,7 @@ export function CartDrawer({ open, inCart, card, upgrade, image, name, onClose, 
                   <span className={styles.boostTag}>Save ${upgrade.was - upgrade.total}</span>
                   <h3>Get more for less</h3>
                   <p>Get <b>3 bottles for ${upgrade.total}</b> <s>${upgrade.was}</s>, just {upgrade.perDay} / day.</p>
-                  <button type="button" className={styles.switch} onClick={() => onSwitch(upgrade.plan)}>Switch to Buy 2 Get 1 Free</button>
+                  <button type="button" className={styles.switch} onClick={() => onSwitch(upgrade.plan)}>Switch to Buy 2 + Get 1 FREE</button>
                 </div>
               )}
 

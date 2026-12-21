@@ -42,7 +42,7 @@ const BULLETS: [string, string][] = [
    $159 every 12 weeks (the $49 product price plus shipping). Strikethrough is $49 a bottle. perDay is the card header price (set by hand, not computed). */
 const CARDS: CartCard[] = [
   { plan: "p1", label: "Buy 1", total: 34, perDay: "$1.13", was: 49, bottles: 1, recur: 58, weeks: 4 },
-  { plan: "p3", label: "Buy 2 Get 1 Free", total: 68, perDay: "$0.75", was: 147, bottles: 3, recur: 159, weeks: 12 },
+  { plan: "p3", label: "Buy 2 + Get 1 FREE", total: 68, perDay: "$0.75", was: 147, bottles: 3, recur: 159, weeks: 12 },
 ];
 
 const FAQS: [string, string][] = [
@@ -200,13 +200,16 @@ export function ItchPdpV1() {
           <div className={styles.rule}><span>FINAL SUPERSAVINGS</span></div>
           <div className={styles.cards}>
             {CARDS.map((c) => (
-              <button key={c.plan} className={plan === c.plan ? styles.cardOn : styles.card} onClick={() => setPlan(c.plan)}>
-                <span className={styles.cardHead}>{c.perDay} / day</span>
-                <span className={styles.radio}>{plan === c.plan ? <i /> : null}</span>
-                <b className={styles.cardLabel}>{c.label}</b>
-                <b className={styles.cardPrice}>${c.total}</b>
-                <s className={styles.was}>${c.was}</s>
-              </button>
+              <div key={c.plan} className={styles.cardWrap}>
+                {c.bottles === 3 && <span className={styles.popular}>Most popular</span>}
+                <button className={plan === c.plan ? styles.cardOn : styles.card} onClick={() => setPlan(c.plan)}>
+                  <span className={styles.cardHead}>{c.perDay} / day</span>
+                  <span className={styles.radio}>{plan === c.plan ? <i /> : null}</span>
+                  <b className={styles.cardLabel}>{c.label}</b>
+                  <b className={styles.cardPrice}>${c.total}</b>
+                  <s className={styles.was}>${c.was}</s>
+                </button>
+              </div>
             ))}
           </div>
 
