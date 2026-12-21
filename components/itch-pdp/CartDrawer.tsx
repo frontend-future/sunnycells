@@ -103,7 +103,7 @@ export function CartDrawer({ open, inCart, card, upgrade, image, name, onClose, 
                 </div>
                 <span className={styles.coupon}>
                   <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M3 12V4h8l10 10-8 8z" /><circle cx="7.5" cy="8.5" r="1.4" fill="#fff" /></svg>
-                  Christmas deal applied
+                  First Order Discount
                 </span>
               </div>
 
