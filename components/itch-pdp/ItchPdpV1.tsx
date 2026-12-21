@@ -16,7 +16,6 @@ const NAME = "TriPure™ Omega-3 Oil";
 const usd = (n: number) => `$${n.toFixed(2)}`;
 
 const GALLERY_REST = [
-  { src: `${DIR}/pdp-v2/guarantee-save57-tripure.webp`, alt: `Save 57% plus free shipping on the Friday Zoomies TriPure Omega-3 Oil, backed by a 90-day Friday Zoomies Guarantee` },
   { src: `${DIR}/pdp-v2/say-goodbye-itch.webp`, alt: "Say goodbye to obsessive paw licking, head shaking, 3AM scratching, raw red patches and stiff slow mornings" },
   { src: `${DIR}/pdp-v2/targeted-relief-tripure.webp`, alt: "Gentle, targeted relief in every pump: salmon oil, DHA and EPA, and mixed tocopherols" },
   { src: `${DIR}/pdp-v2/day-1-day-90-tripure.webp`, alt: "Day 1 raw and red paw next to a day 90 soft and shiny paw, with the TriPure Omega-3 Oil bottle between them" },
