@@ -92,7 +92,9 @@ export async function POST(req: Request) {
       name: customer.shipping?.name || customer.name || customer.email,
       phone: customer.shipping?.phone || customer.phone || undefined,
       address: { line1: ship.line1 ?? "", line2: ship.line2 ?? undefined, city: ship.city ?? "", state: ship.state ?? "", postal_code: ship.postal_code ?? "", country: ship.country ?? "US" },
-      price: once ? OIL_PLANS.once.entry : (invoice!.subtotal ?? 0) / 100,
+      /* Gross price: the lines before any discount. invoice.subtotal is already net of a discount attached to a line (the
+         test code on the itch v1 plans is one), which made the order $1 with a second $1 discount and a refund owed. */
+      price: once ? OIL_PLANS.once.entry : (invoice!.lines?.data?.length ? invoice!.lines.data.reduce((n, l) => n + l.amount, 0) : invoice!.subtotal ?? 0) / 100,
       shipping: once ? OIL_SHIPPING : 0,
       /* The v3 3 month supply ships 3 bottles on its first order only. The p3 plan (itch v1) ships 3 on every order, renewals too. */
       bottles: meta.plan === "p3" ? OIL_PLANS.p3.bottles : isFirst && meta.plan === "3" ? OIL_PLANS["3"].bottles : 1,
