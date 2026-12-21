@@ -55,7 +55,7 @@ const FAQS: [string, string][] = [
 ];
 
 const STEPS: [string, string][] = [
-  ["Find the Gap", "Most dog food is heavy in omega-6 fats and short on omega-3s, so once your dog starts itching, the skin barrier has nothing to repair itself with."],
+  ["Understand the Gap", "Most dog food is heavy in omega-6 fats and short on omega-3s, so once your dog starts itching, the skin barrier has nothing to repair itself with."],
   ["Fill the Gap", "One pump of TriPure\u2122 Omega-3 Oil over dinner gives the skin barrier the omega-3s it needs to repair itself."],
   ["Watch the Itch Fade", "Most owners see less scratching in 2 to 3 weeks, then a softer, calmer coat over the first 90 days."],
 ];
