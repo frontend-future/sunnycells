@@ -13,7 +13,9 @@
 
 .main { max-width: 1240px; margin: 0 auto; padding: 8px 20px 40px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 36px; align-items: start; }
 .gallery { position: sticky; top: 12px; }
-.heroImg { touch-action: pan-y; position: relative; border-radius: 14px; overflow: hidden; background: var(--tint); aspect-ratio: 1; }
+.heroTrack { display: flex; gap: 10px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; }
+.heroTrack::-webkit-scrollbar { display: none; }
+.heroImg { flex: 0 0 100%; scroll-snap-align: start; position: relative; border-radius: 14px; overflow: hidden; background: var(--tint); aspect-ratio: 1; }
 .heroImg img { width: 100%; height: 100%; object-fit: cover; }
 .deal { position: absolute; left: 0; bottom: 0; background: #000; color: #fff; font-size: 20px; font-weight: 700; padding: 10px 18px; }
 .thumbs { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 12px; }
@@ -129,6 +131,10 @@
 @media (max-width: 800px) {
   .main { grid-template-columns: 1fr; gap: 16px; padding: 0 16px 32px; }
   .gallery { position: static; }
+  .heroImg { flex-basis: 90%; }
+  .thumbs { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-right: -16px; padding-right: 16px; }
+  .thumbs::-webkit-scrollbar { display: none; }
+  .thumb, .thumbOn { flex: none; width: 72px; height: 72px; }
   .navLink { display: none; }
   .navIn { justify-content: space-between; }
   .title { font-size: 24px; }

@@ -1,11 +1,10 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { FZ_PLANS_CONTENT_V2 } from "@/lib/quiz/fridayzoomiesOfferV2";
 import { OIL_RECUR, type OilPlan } from "@/lib/quiz/fzPlans";
 import { RATING } from "@/lib/products/dog-itch";
-import { useSwipe } from "./useSwipe";
 import { CartDrawer } from "./CartDrawer";
 import styles from "./itch-pdp-v1.module.css";
 
@@ -91,7 +90,28 @@ export function ItchPdpV1() {
     const t = setInterval(() => setRi((n) => (n + 1) % carousel.length), 6000);
     return () => clearInterval(t);
   }, [hold, ri, carousel.length]);
-  const swipe = useSwipe((d) => setSlide((n) => Math.min(GALLERY.length - 1, Math.max(0, n + d))));
+  const track = useRef<HTMLDivElement>(null);
+  const thumbs = useRef<HTMLDivElement>(null);
+  /* Hero is a scroll-snap strip (next image peeks on mobile). Scrolling sets the active slide; thumbs scroll the strip. */
+  const onTrackScroll = () => {
+    const t = track.current;
+    if (!t || !t.children[1]) return;
+    const step = (t.children[1] as HTMLElement).offsetLeft - (t.children[0] as HTMLElement).offsetLeft;
+    const i = Math.min(GALLERY.length - 1, Math.max(0, Math.round(t.scrollLeft / step)));
+    if (i !== slide) setSlide(i);
+  };
+  const goTo = (i: number) => {
+    const t = track.current;
+    if (!t) return;
+    setSlide(i);
+    t.scrollTo({ left: (t.children[i] as HTMLElement).offsetLeft - (t.children[0] as HTMLElement).offsetLeft, behavior: "smooth" });
+  };
+  /* Keep the active thumbnail in view in the one-line thumbnail strip. */
+  useEffect(() => {
+    const t = thumbs.current;
+    const el = t?.children[slide] as HTMLElement | undefined;
+    if (t && el) t.scrollTo({ left: el.offsetLeft - (t.clientWidth - el.offsetWidth) / 2, behavior: "smooth" });
+  }, [slide]);
   const r = reviews[rev % reviews.length];
 
   return (
@@ -109,13 +129,17 @@ export function ItchPdpV1() {
 
       <main className={styles.main}>
         <section className={styles.gallery}>
-          <div className={styles.heroImg} {...swipe}>
-            <img src={GALLERY[slide].src} alt={GALLERY[slide].alt} />
-            {slide === 0 && <span className={styles.deal}>Christmas Deal</span>}
-          </div>
-          <div className={styles.thumbs}>
+          <div className={styles.heroTrack} ref={track} onScroll={onTrackScroll}>
             {GALLERY.map((g, i) => (
-              <button key={g.src} className={i === slide ? styles.thumbOn : styles.thumb} onClick={() => setSlide(i)} aria-label={`Show image ${i + 1}`}>
+              <div key={g.src} className={styles.heroImg}>
+                <img src={g.src} alt={g.alt} loading={i === 0 ? "eager" : "lazy"} />
+                {i === 0 && <span className={styles.deal}>Christmas Deal</span>}
+              </div>
+            ))}
+          </div>
+          <div className={styles.thumbs} ref={thumbs}>
+            {GALLERY.map((g, i) => (
+              <button key={g.src} className={i === slide ? styles.thumbOn : styles.thumb} onClick={() => goTo(i)} aria-label={`Show image ${i + 1}`}>
                 <img src={g.src} alt="" />
               </button>
             ))}
