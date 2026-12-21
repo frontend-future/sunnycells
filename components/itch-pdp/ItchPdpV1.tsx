@@ -5,6 +5,8 @@ import { useRouter } from "next/navigation";
 import { FZ_PLANS_CONTENT_V2 } from "@/lib/quiz/fridayzoomiesOfferV2";
 import { OIL_RECUR, type OilPlan } from "@/lib/quiz/fzPlans";
 import { RATING } from "@/lib/products/dog-itch";
+import { OIL_NAME } from "@/lib/quiz/fzOrder";
+import { trackMetaEvent } from "@/lib/meta";
 import { CartDrawer, type CartCard } from "./CartDrawer";
 import styles from "./itch-pdp-v1.module.css";
 
@@ -90,6 +92,9 @@ export function ItchPdpV1() {
     const t = setInterval(() => setRi((n) => (n + 1) % carousel.length), 6000);
     return () => clearInterval(t);
   }, [hold, ri, carousel.length]);
+  /* Meta: AddToCart on the add button, InitiateCheckout on the drawer's Secure checkout. Value is what the plan charges today. */
+  const trackCart = (event: "AddToCart" | "InitiateCheckout") =>
+    trackMetaEvent(event, { currency: "USD", value: CARDS.find((c) => c.plan === plan)!.total, content_ids: ["pure-omega-salmon-oil"], content_type: "product", content_name: OIL_NAME });
   const track = useRef<HTMLDivElement>(null);
   const thumbs = useRef<HTMLDivElement>(null);
   /* Hero is a scroll-snap strip (next image peeks on mobile). Scrolling sets the active slide; thumbs scroll the strip. */
@@ -205,7 +210,7 @@ export function ItchPdpV1() {
             ))}
           </div>
 
-          <button className={`${styles.cta} ${styles.ctaGap}`} onClick={() => { setInCart(true); setCartOpen(true); }}>ADD TO CART</button>
+          <button className={`${styles.cta} ${styles.ctaGap}`} onClick={() => { trackCart("AddToCart"); setInCart(true); setCartOpen(true); }}>ADD TO CART</button>
 
           <div className={styles.quote}>
             <button onClick={() => setRev(rev + reviews.length - 1)} aria-label="Previous review">‹</button>
@@ -293,7 +298,7 @@ export function ItchPdpV1() {
         onSwitch={setPlan}
         minPlan="p1"
         maxPlan="p3"
-        onCheckout={() => router.push(`${CHECKOUT}?plan=${plan}`)}
+        onCheckout={() => { trackCart("InitiateCheckout"); router.push(`${CHECKOUT}?plan=${plan}`); }}
       />
     </div>
   );
