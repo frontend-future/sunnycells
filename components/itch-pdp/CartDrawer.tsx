@@ -141,7 +141,6 @@ export function CartDrawer({ open, inCart, card, upgrade, image, name, onClose, 
                   <s>${card.was}</s> <b>${card.total}</b>
                 </span>
               </div>
-              <p className={styles.renew}>Then ${card.recur} every {card.weeks} weeks, shipping included.</p>
               <button type="button" className={styles.checkout} onClick={onCheckout}>
                 Secure Checkout
                 <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2" /><path d="M8 11V8a4 4 0 0 1 8 0v3" /></svg>
