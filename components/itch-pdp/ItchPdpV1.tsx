@@ -6,6 +6,7 @@ import { FZ_PLANS_CONTENT_V2 } from "@/lib/quiz/fridayzoomiesOfferV2";
 import { OIL_RECUR, type OilPlan } from "@/lib/quiz/fzPlans";
 import { RATING } from "@/lib/products/dog-itch";
 import { useSwipe } from "./useSwipe";
+import { CartDrawer } from "./CartDrawer";
 import styles from "./itch-pdp-v1.module.css";
 
 const DIR = "/quiz/fridayzoomies";
@@ -80,6 +81,8 @@ export function ItchPdpV1() {
   const [rev, setRev] = useState(0);
   const [ri, setRi] = useState(0);
   const [hold, setHold] = useState(false);
+  const [cartOpen, setCartOpen] = useState(false);
+  const [inCart, setInCart] = useState(false);
   const reviews = FZ_PLANS_CONTENT_V2.reviews;
   const carousel = [...reviews, ...MORE_REVIEWS];
   /* Review carousel: moves on every 6 seconds, stops while the pointer is on it or the visitor prefers reduced motion. */
@@ -97,7 +100,10 @@ export function ItchPdpV1() {
       <header className={styles.nav}>
         <div className={styles.navIn}>
           <img className={styles.logo} src="/brand/fridayzoomies/logo-oneline.png" alt="Friday Zoomies" />
-          <svg className={styles.cart} viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" strokeWidth="2" aria-label="Cart"><path d="M3 4h3l2 11h10l2-8H7" /><circle cx="9" cy="20" r="1.5" /><circle cx="17" cy="20" r="1.5" /></svg>
+          <button type="button" className={styles.cart} onClick={() => setCartOpen(true)} aria-label={`Open cart, ${inCart ? 1 : 0} item`}>
+            <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="M3 4h3l2 11h10l2-8H7" /><circle cx="9" cy="20" r="1.5" /><circle cx="17" cy="20" r="1.5" /></svg>
+            {inCart && <span className={styles.cartCount}>1</span>}
+          </button>
         </div>
       </header>
 
@@ -139,7 +145,7 @@ export function ItchPdpV1() {
             ))}
           </div>
 
-          <button className={`${styles.cta} ${styles.ctaGap}`} onClick={() => router.push(`${CHECKOUT}?plan=${plan}`)}>ADD TO CART</button>
+          <button className={`${styles.cta} ${styles.ctaGap}`} onClick={() => { setInCart(true); setCartOpen(true); }}>ADD TO CART</button>
 
           <div className={styles.quote}>
             <button onClick={() => setRev(rev + reviews.length - 1)} aria-label="Previous review">‹</button>
@@ -215,6 +221,18 @@ export function ItchPdpV1() {
         </div>
         <img className={styles.footLogo} src="/brand/fridayzoomies/logo-oneline.png" alt="Friday Zoomies" />
       </footer>
+      <CartDrawer
+        open={cartOpen}
+        inCart={inCart}
+        card={CARDS.find((c) => c.plan === plan)!}
+        upgrade={plan === "1" ? CARDS.find((c) => c.plan === "3")! : null}
+        image={`${DIR}/oil-bottle-cutout-tripure.webp`}
+        name={NAME}
+        onClose={() => setCartOpen(false)}
+        onRemove={() => setInCart(false)}
+        onSwitch={setPlan}
+        onCheckout={() => router.push(`${CHECKOUT}?plan=${plan}`)}
+      />
     </div>
   );
 }
