@@ -77,7 +77,7 @@ function Stars({ size = 28 }: { size?: number }) {
 
 export function ItchPdpV1() {
   const router = useRouter();
-  const [plan, setPlan] = useState<OilPlan>("p1");
+  const [plan, setPlan] = useState<OilPlan>("p3");
   const [slide, setSlide] = useState(0);
   const [rev, setRev] = useState(0);
   const [ri, setRi] = useState(0);
