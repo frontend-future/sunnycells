@@ -196,7 +196,7 @@ export function ItchPdpV1() {
           <div className={styles.cards}>
             {CARDS.map((c) => (
               <button key={c.plan} className={plan === c.plan ? styles.cardOn : styles.card} onClick={() => setPlan(c.plan)}>
-                <span className={styles.cardHead}>{c.bottles === 3 ? "About " : ""}${c.perBottle} per bottle</span>
+                <span className={styles.cardHead}>${c.perBottle} per bottle</span>
                 <span className={styles.radio}>{plan === c.plan ? <i /> : null}</span>
                 <b className={styles.cardLabel}>{c.label}</b>
                 <b className={styles.cardPrice}>${c.total}</b>
