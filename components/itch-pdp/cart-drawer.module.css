@@ -23,7 +23,7 @@
 .bar { height: 10px; border-radius: 12px; background: #fff; overflow: hidden; }
 .bar i { display: block; height: 100%; width: 100%; background: #4a9be0; border-radius: 12px; }
 .auto { background: #14213D; color: #fff; text-align: center; font-weight: 700; font-size: 17px; padding: 5px 20px; }
-.cadence { display: flex; align-items: center; gap: 14px; padding: 8px 20px 0; font-size: 15px; font-weight: 600; letter-spacing: .04em; color: #555; }
+.cadence { display: flex; align-items: center; gap: 14px; padding: 8px 20px 0; font-size: 13px; font-weight: 600; letter-spacing: .04em; color: #555; }
 .cadence::after { content: ""; flex: 1; border-top: 1px solid #d6d6dc; }
 .item { display: flex; gap: 14px; padding: 6px 20px 8px; }
 .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding: 0 20px 10px; }
