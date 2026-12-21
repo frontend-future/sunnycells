@@ -100,6 +100,30 @@ export function ItchPdpV1() {
     const i = Math.min(GALLERY.length - 1, Math.max(0, Math.round(t.scrollLeft / step)));
     if (i !== slide) setSlide(i);
   };
+  /* Mouse drag on the strip (touch already scrolls natively). Snap is off while dragging, then settles on the nearest slide. */
+  const drag = useRef<{ x: number; left: number } | null>(null);
+  const onDown = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (e.pointerType === "touch" || e.button !== 0) return;
+    const t = track.current!;
+    drag.current = { x: e.clientX, left: t.scrollLeft };
+    t.style.scrollSnapType = "none";
+    t.setPointerCapture(e.pointerId);
+  };
+  const onMove = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (drag.current) track.current!.scrollLeft = drag.current.left - (e.clientX - drag.current.x);
+  };
+  const onUp = () => {
+    const t = track.current;
+    if (!drag.current || !t) return;
+    const moved = Math.abs(t.scrollLeft - drag.current.left) > 4;
+    const start = drag.current.left;
+    drag.current = null;
+    const step = (t.children[1] as HTMLElement).offsetLeft - (t.children[0] as HTMLElement).offsetLeft;
+    const from = Math.round(start / step);
+    const i = Math.min(GALLERY.length - 1, Math.max(0, from - 1, Math.min(from + 1, Math.round(t.scrollLeft / step))));
+    t.scrollTo({ left: i * step, behavior: moved ? "smooth" : "auto" });
+    setTimeout(() => { t.style.scrollSnapType = ""; }, 400);
+  };
   const goTo = (i: number) => {
     const t = track.current;
     if (!t) return;
@@ -129,7 +153,7 @@ export function ItchPdpV1() {
 
       <main className={styles.main}>
         <section className={styles.gallery}>
-          <div className={styles.heroTrack} ref={track} onScroll={onTrackScroll}>
+          <div className={styles.heroTrack} ref={track} onScroll={onTrackScroll} onPointerDown={onDown} onPointerMove={onMove} onPointerUp={onUp} onPointerCancel={onUp}>
             {GALLERY.map((g, i) => (
               <div key={g.src} className={styles.heroImg}>
                 <img src={g.src} alt={g.alt} loading={i === 0 ? "eager" : "lazy"} />

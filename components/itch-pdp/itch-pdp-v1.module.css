@@ -15,7 +15,10 @@
 .gallery { position: sticky; top: 12px; }
 .heroTrack { display: flex; gap: 10px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; }
 .heroTrack::-webkit-scrollbar { display: none; }
-.heroImg { flex: 0 0 100%; scroll-snap-align: start; position: relative; border-radius: 14px; overflow: hidden; background: var(--tint); aspect-ratio: 1; }
+.heroTrack { cursor: grab; }
+.heroTrack:active { cursor: grabbing; }
+.heroTrack img { -webkit-user-drag: none; user-select: none; }
+.heroImg { flex: 0 0 100%; scroll-snap-align: start; scroll-snap-stop: always; position: relative; border-radius: 14px; overflow: hidden; background: var(--tint); aspect-ratio: 1; }
 .heroImg img { width: 100%; height: 100%; object-fit: cover; }
 .deal { position: absolute; left: 0; bottom: 0; background: #000; color: #fff; font-size: 20px; font-weight: 700; padding: 10px 18px; }
 .thumbs { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 12px; }
