@@ -20,10 +20,10 @@ type Props = {
   onCheckout: () => void;
 };
 
-const ICON = { width: 26, height: 26, viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: 1.8, strokeLinecap: "round", strokeLinejoin: "round", "aria-hidden": true } as const;
+const ICON = { width: 22, height: 22, viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: 1.8, strokeLinecap: "round", strokeLinejoin: "round", "aria-hidden": true } as const;
 const SH = 26 / 1.9 / 13; // stripe height on a 26 wide flag
 const FLAG = () => (
-  <svg width={26} height={26} viewBox="0 0 26 26" aria-hidden>
+  <svg width={22} height={22} viewBox="0 0 26 26" aria-hidden>
     <g transform={`translate(0 ${(26 - SH * 13) / 2})`}>
       <rect width={26} height={SH * 13} fill="#fff" />
       {[0, 2, 4, 6, 8, 10, 12].map(i => <rect key={i} y={i * SH} width={26} height={SH} fill="#B22234" />)}
@@ -116,8 +116,6 @@ export function CartDrawer({ open, inCart, card, upgrade, image, name, onClose, 
               )}
 
               <dl className={styles.sum}>
-                <div><dt>Subtotal</dt><dd>${card.was}</dd></div>
-                <div><dt>You save</dt><dd className={styles.save}>${card.was - card.total}</dd></div>
                 <div><dt>Shipping</dt><dd className={styles.save}>Free</dd></div>
                 <div><dt>Taxes</dt><dd>Calculated at checkout</dd></div>
               </dl>

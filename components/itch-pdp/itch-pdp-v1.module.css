@@ -129,7 +129,8 @@
 .footLogo { height: 36px; width: auto; margin: 28px auto 0; filter: brightness(0) invert(1); }
 
 @media (max-width: 800px) {
-  .main { grid-template-columns: 1fr; gap: 16px; padding: 0 16px 32px; }
+  .main { grid-template-columns: minmax(0, 1fr); gap: 16px; padding: 0 16px 32px; }
+  .main > * { min-width: 0; }
   .gallery { position: static; }
   .heroImg { flex-basis: 90%; }
   .thumbs { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-right: -16px; padding-right: 16px; }
