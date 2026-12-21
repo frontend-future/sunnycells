@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import Image from "next/image";
+import Zoomable from "./Zoomable";
+import b from "./bottle.module.css";
 import s from "../../rfq/rfq.module.css";
 
 export const metadata: Metadata = {
@@ -22,7 +23,7 @@ const SPEC: [string, string][] = [
 
 const ADVISE = [
   "MOQ",
-  "Price per filled unit (EXW) at 2,000 / 5,000 / 10,000 pcs",
+  "Price per filled unit (EXW) at 2,000 / 5,000 / 10,000 pcs, with and without a retail box",
   "Sample cost",
   "Lead time",
 ];
@@ -30,31 +31,25 @@ const ADVISE = [
 export default function BottleRfqPage() {
   return (
     <main className={s.page}>
-      <header className={s.head}>
-        <p className={s.eyebrow}>Request for quote</p>
-        <h1 className={s.h1}>Filled Pump Bottles, Omega Oil for Dogs</h1>
-        <div className={s.contact}>
-          <span><strong>Jake Lundkovsky</strong>, Friday Zoomies</span>
-          <a href="mailto:jake@fridayzoomies.com">jake@fridayzoomies.com</a>
-          <a href="https://wa.me/16787358452">WhatsApp +1 678-735-8452</a>
-          <a href="https://www.linkedin.com/in/jakelundkovsky/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      <header className={`${s.head} ${b.top}`}>
+        <div>
+          <p className={s.eyebrow}>Request for quote</p>
+          <h1 className={s.h1}>Filled Pump Bottles, Omega Oil for Dogs</h1>
+          <div className={s.contact}>
+            <span><strong>Jake Lundkovsky</strong>, Friday Zoomies</span>
+            <a href="mailto:jake@fridayzoomies.com">jake@fridayzoomies.com</a>
+            <a href="https://wa.me/16787358452">WhatsApp +1 678-735-8452</a>
+            <a href="https://www.linkedin.com/in/jakelundkovsky/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          </div>
+          <p className={s.lede}>
+            We&apos;re looking for a manufacturer to fill and package omega-3 oil for dogs.
+          </p>
         </div>
-        <p className={s.lede}>
-          We&apos;re looking for a manufacturer to fill and package omega-3 oil for dogs.
-        </p>
+        <div className={b.thumbs}>
+          <Zoomable src="/bottle-rfq/amber-empty.jpg" alt="Reference: blank amber glass pump bottle with black pump" caption="Reference bottle, unbranded" />
+          <Zoomable src="/bottle-rfq/amber-friday-zoomies.jpg" alt="Mockup: amber glass pump bottle with the Friday Zoomies TriPure Omega-3 Oil label" caption="Finished product mockup" />
+        </div>
       </header>
-
-      <section className={s.pics}>
-        <figure>
-          <Image src="/bottle-rfq/amber-empty.jpg" alt="Reference: blank amber glass pump bottle with black pump" width={1055} height={1024} className={s.img} priority />
-          <figcaption>Reference bottle, unbranded</figcaption>
-        </figure>
-        <figure>
-          <Image src="/bottle-rfq/amber-friday-zoomies.jpg" alt="Mockup: amber glass pump bottle with the Friday Zoomies TriPure Omega-3 Oil label" width={1055} height={1024} className={s.img} />
-          <figcaption>Finished product mockup</figcaption>
-        </figure>
-      </section>
-      <p className={s.note}>Renders for reference. Final artwork will follow once we choose a partner.</p>
 
       <section className={s.block}>
         <h2 className={s.h2}>Specification</h2>

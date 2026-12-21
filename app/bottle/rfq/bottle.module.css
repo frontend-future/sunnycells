@@ -1,0 +1,16 @@
+.top { display: flex; gap: 32px; align-items: flex-start; justify-content: space-between; }
+.thumbs { display: flex; gap: 12px; flex: none; }
+.fig { margin: 0; width: 180px; }
+.fig figcaption { margin-top: 6px; font-size: 14px; color: #4a5a70; }
+.thumb { position: relative; display: block; width: 100%; padding: 0; border: 1px solid #d6deea; border-radius: 12px; overflow: hidden; background: none; cursor: zoom-in; }
+.img { width: 100%; height: auto; display: block; }
+.lens { position: absolute; right: 8px; bottom: 8px; display: grid; place-items: center; width: 48px; height: 48px; border-radius: 12px; background: rgba(255, 255, 255, 0.92); }
+.dialog { padding: 0; border: 0; border-radius: 12px; max-width: min(92vw, 900px); background: #fff; }
+.dialog::backdrop { background: rgba(11, 31, 58, 0.7); }
+.big { width: 100%; height: auto; display: block; }
+.close { position: absolute; top: 12px; right: 12px; min-height: 48px; padding: 0 18px; border: 0; border-radius: 12px; background: #fff; font: inherit; font-weight: 700; font-size: 16px; cursor: pointer; }
+@media (max-width: 720px) {
+  .top { flex-direction: column; gap: 20px; }
+  .thumbs { width: 100%; }
+  .fig { width: calc(50% - 6px); }
+}
