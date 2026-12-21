@@ -2,7 +2,7 @@
    checkout, the subscribe route and the webhook, so a price is never typed in two places.
    Stripe holds the real prices under these lookup keys (scripts/fz-oil-plans.mjs creates them);
    the server checks the amounts it finds against these numbers before charging anyone. */
-export type OilPlan = "1" | "3" | "once";
+export type OilPlan = "1" | "3" | "once" | "p1" | "p3";
 
 /** Every rebill, 28 days apart. */
 export const OIL_RECUR = 49.99;
@@ -29,6 +29,10 @@ export const OIL_PLANS: Record<OilPlan, Plan> = {
   "1": { label: "1 Month Trial", bottles: 1, entry: 29.99, key: "fz_oil_1m_entry", days: 28, ...V3 },
   "3": { label: "3 Month Supply", bottles: 3, entry: 74.99, key: "fz_oil_3m_entry", days: 84, ...V3 },
   once: { label: "One Time Purchase", bottles: 1, entry: 59.99, key: "fz_oil_once", days: 0, ...V3 },
+  /* /products/itch/v1 and /checkout/itch/v1. One bottle SKU in Shopify: the plan only sets the Stripe prices and how many
+     bottles ship. Rebills are the $49 product price plus shipping ($58 / $159), so no free shipping after the first order. */
+  p1: { label: "1 Bottle", bottles: 1, entry: 34, key: "fz_oil_entry_1", days: 28, recur: 58, recurKey: "fz_oil_recur_1", weeks: 4 },
+  p3: { label: "3 Bottles", bottles: 3, entry: 68, key: "fz_oil_entry_3", days: 84, recur: 159, recurKey: "fz_oil_recur_3", weeks: 12 },
 };
 
 export const isOilPlan = (v: unknown): v is OilPlan => typeof v === "string" && v in OIL_PLANS;

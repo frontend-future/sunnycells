@@ -5,11 +5,11 @@ import { useRouter } from "next/navigation";
 import { FZ_PLANS_CONTENT_V2 } from "@/lib/quiz/fridayzoomiesOfferV2";
 import { OIL_RECUR, type OilPlan } from "@/lib/quiz/fzPlans";
 import { RATING } from "@/lib/products/dog-itch";
-import { CartDrawer } from "./CartDrawer";
+import { CartDrawer, type CartCard } from "./CartDrawer";
 import styles from "./itch-pdp-v1.module.css";
 
 const DIR = "/quiz/fridayzoomies";
-const CHECKOUT = "/quiz/itch/v3/checkout";
+const CHECKOUT = "/checkout/itch/v1";
 const NAME = "TriPure™ Omega-3 Oil";
 const usd = (n: number) => `$${n.toFixed(2)}`;
 
@@ -36,11 +36,11 @@ const BULLETS: [string, string][] = [
   ["Most owners see a change within 2 to 3 weeks.", " Not months, not after endless vet visits. Just consistent daily omega-3s with dinner and a dog that finally gets relief."],
 ];
 
-/* Two cards, whole dollars. Big price is what the order costs: $35 for 1 bottle, $75 for 3 ($25 a bottle). Strikethrough is $58 a bottle.
-   ponytail: display prices only. Checkout still charges OIL_PLANS entry ($29.99 / $74.99) until Stripe has $35 and $75 entry prices. */
-const CARDS: { plan: OilPlan; label: string; total: number; perBottle: number; was: number }[] = [
-  { plan: "1", label: "1 Month Supply", total: 35, perBottle: 35, was: 58 },
-  { plan: "3", label: "3 Month Supply", total: 75, perBottle: 25, was: 174 },
+/* Two cards, whole dollars. Plan ids p1 and p3 are the Stripe prices in fzPlans: today $34 / $68, then $58 every 4 weeks /
+   $159 every 12 weeks (the $49 product price plus shipping). Strikethrough is $49 a bottle. perBottle for 3 is 67.67 rounded. */
+const CARDS: CartCard[] = [
+  { plan: "p1", label: "1 Month Supply", total: 34, perBottle: 34, was: 49, bottles: 1, recur: 58, weeks: 4 },
+  { plan: "p3", label: "3 Month Supply", total: 68, perBottle: 23, was: 147, bottles: 3, recur: 159, weeks: 12 },
 ];
 
 const FAQS: [string, string][] = [
@@ -75,7 +75,7 @@ function Stars({ size = 28 }: { size?: number }) {
 
 export function ItchPdpV1() {
   const router = useRouter();
-  const [plan, setPlan] = useState<OilPlan>("1");
+  const [plan, setPlan] = useState<OilPlan>("p1");
   const [slide, setSlide] = useState(0);
   const [rev, setRev] = useState(0);
   const [ri, setRi] = useState(0);
@@ -196,7 +196,7 @@ export function ItchPdpV1() {
           <div className={styles.cards}>
             {CARDS.map((c) => (
               <button key={c.plan} className={plan === c.plan ? styles.cardOn : styles.card} onClick={() => setPlan(c.plan)}>
-                <span className={styles.cardHead}>${c.perBottle} per bottle</span>
+                <span className={styles.cardHead}>{c.bottles === 3 ? "About " : ""}${c.perBottle} per bottle</span>
                 <span className={styles.radio}>{plan === c.plan ? <i /> : null}</span>
                 <b className={styles.cardLabel}>{c.label}</b>
                 <b className={styles.cardPrice}>${c.total}</b>
@@ -285,13 +285,14 @@ export function ItchPdpV1() {
         open={cartOpen}
         inCart={inCart}
         card={CARDS.find((c) => c.plan === plan)!}
-        upgrade={plan === "1" ? CARDS.find((c) => c.plan === "3")! : null}
+        upgrade={plan === "p1" ? CARDS.find((c) => c.plan === "p3")! : null}
         image={`${DIR}/oil-bottle-cutout-tripure.webp`}
         name={NAME}
         onClose={() => setCartOpen(false)}
         onRemove={() => setInCart(false)}
         onSwitch={setPlan}
-        maxPlan="3"
+        minPlan="p1"
+        maxPlan="p3"
         onCheckout={() => router.push(`${CHECKOUT}?plan=${plan}`)}
       />
     </div>

@@ -4,7 +4,7 @@ import { useEffect, useRef } from "react";
 import type { OilPlan } from "@/lib/quiz/fzPlans";
 import styles from "./cart-drawer.module.css";
 
-export type CartCard = { plan: OilPlan; label: string; total: number; perBottle: number; was: number };
+export type CartCard = { plan: OilPlan; label: string; total: number; perBottle: number; was: number; bottles: number; recur: number; weeks: number };
 
 type Props = {
   open: boolean;
@@ -16,6 +16,7 @@ type Props = {
   onClose: () => void;
   onRemove: () => void;
   onSwitch: (plan: OilPlan) => void;
+  minPlan: OilPlan; // smaller plan, reached with the - button
   maxPlan: OilPlan; // bigger plan, reached with the + button
   onCheckout: () => void;
 };
@@ -39,7 +40,7 @@ const TRUST: [string, React.ReactNode][] = [
   ["90-day guarantee", <svg key="c" {...ICON}><path d="M12 3 5 6v5c0 4.5 3 8 7 10 4-2 7-5.5 7-10V6z" /><path d="m9 12 2.2 2.2L15.5 10" /></svg>],
 ];
 
-export function CartDrawer({ open, inCart, card, upgrade, image, name, onClose, onRemove, onSwitch, maxPlan, onCheckout }: Props) {
+export function CartDrawer({ open, inCart, card, upgrade, image, name, onClose, onRemove, onSwitch, minPlan, maxPlan, onCheckout }: Props) {
   const closeRef = useRef<HTMLButtonElement>(null);
 
   /* Esc closes, the page behind stops scrolling while the drawer is open, focus lands on Close. */
@@ -76,7 +77,7 @@ export function CartDrawer({ open, inCart, card, upgrade, image, name, onClose, 
               </div>
               <div className={styles.auto}>Limited Time Discount Auto-Applied</div>
 
-              <div className={styles.cadence}><span>Every Four Weeks</span></div>
+              <div className={styles.cadence}><span>Every {card.weeks === 4 ? "Four" : card.weeks} Weeks</span></div>
               <div className={styles.item}>
                 <img src={image} alt="" />
                 <div className={styles.info}>
@@ -92,10 +93,10 @@ export function CartDrawer({ open, inCart, card, upgrade, image, name, onClose, 
               </div>
               <div className={styles.controls}>
                 <div className={styles.qty}>
-                  <button type="button" onClick={() => onSwitch("1")} disabled={card.plan === "1"} aria-label="Fewer bottles">
+                  <button type="button" onClick={() => onSwitch(minPlan)} disabled={card.plan === minPlan} aria-label="Fewer bottles">
                     <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round"><path d="M5 12h14" /></svg>
                   </button>
-                  <span aria-live="polite">{card.plan === "3" ? 3 : 1}</span>
+                  <span aria-live="polite">{card.bottles}</span>
                   <button type="button" onClick={() => onSwitch(maxPlan)} disabled={card.plan === maxPlan} aria-label="More bottles">
                     <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round"><path d="M12 5v14M5 12h14" /></svg>
                   </button>
@@ -110,7 +111,7 @@ export function CartDrawer({ open, inCart, card, upgrade, image, name, onClose, 
                 <div className={styles.boost}>
                   <span className={styles.boostTag}>Save ${upgrade.was - upgrade.total}</span>
                   <h3>Get more for less</h3>
-                  <p>The 3 month supply is <b>${upgrade.perBottle} a bottle</b>, <b>${upgrade.total}</b> <s>${upgrade.was}</s> in total.</p>
+                  <p>Get <b>3 bottles for ${upgrade.total}</b> <s>${upgrade.was}</s>, about ${upgrade.perBottle} a bottle.</p>
                   <button type="button" className={styles.switch} onClick={() => onSwitch(upgrade.plan)}>Switch to 3 month supply</button>
                 </div>
               )}
@@ -123,7 +124,7 @@ export function CartDrawer({ open, inCart, card, upgrade, image, name, onClose, 
                   <div className={styles.tagRow}>
                     <span className={styles.coupon2}>
                       <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M3 12V4h8l10 10-8 8z" /><circle cx="7.5" cy="8.5" r="1.4" fill="#E3F0FB" /></svg>
-                      Saving with monthly delivery
+                      Saving with auto-delivery
                     </span>
                   </div>
                   <div><dt>Shipping</dt><dd className={styles.save}>Free</dd></div>
@@ -140,6 +141,7 @@ export function CartDrawer({ open, inCart, card, upgrade, image, name, onClose, 
                   <s>${card.was}</s> <b>${card.total}</b>
                 </span>
               </div>
+              <p className={styles.renew}>Then ${card.recur} every {card.weeks} weeks, shipping included.</p>
               <button type="button" className={styles.checkout} onClick={onCheckout}>
                 Secure Checkout
                 <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2" /><path d="M8 11V8a4 4 0 0 1 8 0v3" /></svg>
