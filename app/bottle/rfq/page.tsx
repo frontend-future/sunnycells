@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import s from "../../rfq/rfq.module.css";
 
 export const metadata: Metadata = {
@@ -12,9 +13,11 @@ const SPEC: [string, string][] = [
   ["COA required", "For the bulk oil used and for the finished product, with actual results and matching lot numbers"],
   ["Bottles", "150 mL with a 2.5 mL/stroke pump, and 300 mL with a 5 mL/stroke pump"],
   ["Pump", "Airless preferred. If airless isn't available, please quote a standard pump (leak-proof, no dripping), ideally with the bottle nitrogen-flushed before sealing"],
+  ["Materials", "Bottle, pump, and seals must be compatible with omega oil (e.g., PP, PET, HDPE; oil-resistant seals). No PS or AS"],
   ["Leak-proof, no dripping", "Tested with omega oil"],
   ["Bottle material", "Opaque or UV-blocking"],
   ["Label", "Custom label, with lot number and expiration date on each unit"],
+  ["Target price", "For Cong, our sourcing agent: our target landed price with box is $5 USD or below, ideally"],
 ];
 
 const ADVISE = [
@@ -40,6 +43,18 @@ export default function BottleRfqPage() {
           We&apos;re looking for a manufacturer to fill and package omega-3 oil for dogs.
         </p>
       </header>
+
+      <section className={s.pics}>
+        <figure>
+          <Image src="/bottle-rfq/amber-empty.jpg" alt="Reference: blank amber glass pump bottle with black pump" width={1055} height={1024} className={s.img} priority />
+          <figcaption>Reference bottle, unbranded</figcaption>
+        </figure>
+        <figure>
+          <Image src="/bottle-rfq/amber-friday-zoomies.jpg" alt="Mockup: amber glass pump bottle with the Friday Zoomies TriPure Omega-3 Oil label" width={1055} height={1024} className={s.img} />
+          <figcaption>Finished product mockup</figcaption>
+        </figure>
+      </section>
+      <p className={s.note}>Renders for reference. Final artwork will follow once we choose a partner.</p>
 
       <section className={s.block}>
         <h2 className={s.h2}>Specification</h2>
