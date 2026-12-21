@@ -16,7 +16,7 @@
 .head h2 { margin: 0; font-family: var(--font-outfit), var(--font-figtree), sans-serif; font-size: 24px; font-weight: 700; letter-spacing: -0.02em; }
 .close, .remove { display: grid; place-items: center; width: 48px; height: 48px; border: 0; background: none; border-radius: 12px; color: #111; cursor: pointer; }
 
-.body { flex: 1; overflow-y: auto; }
+.body { flex: 1; overflow-y: auto; display: flex; flex-direction: column; }
 .ship { background: #E3F0FB; text-align: center; padding: 8px 20px 10px; }
 .ship p { margin: 0 0 6px; }
 .ship b { font-weight: 800; color: #1f5fa6; }
@@ -48,9 +48,13 @@
 .boost p { margin: 0 0 8px; }
 .switch { width: 100%; min-height: 48px; padding: 0 16px; background: #8EC5F2; color: #000; border: 2px solid #000; border-radius: 12px; box-shadow: 0 3px 0 #000; font: inherit; font-weight: 700; cursor: pointer; }
 
-.sum { margin: 0; padding: 0 20px 10px; display: grid; gap: 2px; font-size: 16px; }
+.sumWrap { margin-top: auto; padding: 10px 20px 10px; }
+.sumWrap h3 { margin: 0 0 4px; font-family: var(--font-outfit), var(--font-figtree), sans-serif; font-size: 20px; font-weight: 700; }
+.sum { margin: 0; display: grid; gap: 2px; font-size: 16px; }
 .sum div { display: flex; justify-content: space-between; gap: 16px; }
 .sum dt, .sum dd { margin: 0; }
+.tagRow { justify-content: flex-start !important; padding: 2px 0; }
+.coupon2 { display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px; background: #E3F0FB; border-radius: 12px; font-size: 15px; font-weight: 600; letter-spacing: .04em; }
 .save { font-weight: 700; }
 
 .foot { padding: 8px 20px 10px; border-top: 1px solid #e4e4e8; background: #fff; }

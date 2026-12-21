@@ -36,11 +36,11 @@ const BULLETS: [string, string][] = [
   ["Most owners see a change within 2 to 3 weeks.", " Not months, not after endless vet visits. Just consistent daily omega-3s with dinner and a dog that finally gets relief."],
 ];
 
-/* Two cards, whole dollars. Big price is what the order costs: $35 for 1 bottle, $75 for 3 ($25 a bottle). Strikethrough is $53 a bottle.
+/* Two cards, whole dollars. Big price is what the order costs: $35 for 1 bottle, $75 for 3 ($25 a bottle). Strikethrough is $58 a bottle.
    ponytail: display prices only. Checkout still charges OIL_PLANS entry ($29.99 / $74.99) until Stripe has $35 and $75 entry prices. */
 const CARDS: { plan: OilPlan; label: string; total: number; perBottle: number; was: number }[] = [
-  { plan: "1", label: "1 Month Supply", total: 35, perBottle: 35, was: 53 },
-  { plan: "3", label: "3 Month Supply", total: 75, perBottle: 25, was: 159 },
+  { plan: "1", label: "1 Month Supply", total: 35, perBottle: 35, was: 58 },
+  { plan: "3", label: "3 Month Supply", total: 75, perBottle: 25, was: 174 },
 ];
 
 const FAQS: [string, string][] = [
@@ -93,9 +93,10 @@ export function ItchPdpV1() {
   const track = useRef<HTMLDivElement>(null);
   const thumbs = useRef<HTMLDivElement>(null);
   /* Hero is a scroll-snap strip (next image peeks on mobile). Scrolling sets the active slide; thumbs scroll the strip. */
+  const jumping = useRef(false); // true while a thumbnail click is scrolling the strip, so the in-between slides don't flash
   const onTrackScroll = () => {
     const t = track.current;
-    if (!t || !t.children[1]) return;
+    if (jumping.current || !t || !t.children[1]) return;
     const step = (t.children[1] as HTMLElement).offsetLeft - (t.children[0] as HTMLElement).offsetLeft;
     const i = Math.min(GALLERY.length - 1, Math.max(0, Math.round(t.scrollLeft / step)));
     if (i !== slide) setSlide(i);
@@ -128,6 +129,10 @@ export function ItchPdpV1() {
     const t = track.current;
     if (!t) return;
     setSlide(i);
+    jumping.current = true;
+    const done = () => { jumping.current = false; t.removeEventListener("scrollend", done); };
+    t.addEventListener("scrollend", done);
+    setTimeout(done, 800); // fallback for browsers without scrollend
     t.scrollTo({ left: (t.children[i] as HTMLElement).offsetLeft - (t.children[0] as HTMLElement).offsetLeft, behavior: "smooth" });
   };
   /* Keep the active thumbnail in view in the one-line thumbnail strip. */
