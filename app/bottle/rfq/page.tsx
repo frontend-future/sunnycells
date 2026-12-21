@@ -18,7 +18,6 @@ const SPEC: [string, string][] = [
   ["Leak-proof, no dripping", "Tested with omega oil"],
   ["Bottle material", "Opaque or UV-blocking"],
   ["Label", "Custom label, with lot number and expiration date on each unit"],
-  ["Target price", "For Cong, our sourcing agent: our target landed price with box is $5 USD or below, ideally"],
 ];
 
 const ADVISE = [
