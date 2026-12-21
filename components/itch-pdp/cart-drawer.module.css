@@ -12,54 +12,54 @@
   .overlay, .panel, .root, .rootOpen { transition: none; }
 }
 
-.head { display: flex; align-items: center; justify-content: space-between; padding: 16px 20px; border-bottom: 1px solid #e4e4e8; }
+.head { display: flex; align-items: center; justify-content: space-between; padding: 6px 20px; border-bottom: 1px solid #e4e4e8; }
 .head h2 { margin: 0; font-family: var(--font-outfit), var(--font-figtree), sans-serif; font-size: 28px; font-weight: 700; letter-spacing: -0.02em; }
 .close, .remove { display: grid; place-items: center; width: 48px; height: 48px; border: 0; background: none; border-radius: 12px; color: #111; cursor: pointer; }
 
 .body { flex: 1; overflow-y: auto; }
-.ship { background: #E3F0FB; text-align: center; padding: 16px 20px 18px; }
-.ship p { margin: 0 0 12px; }
+.ship { background: #E3F0FB; text-align: center; padding: 10px 20px 14px; }
+.ship p { margin: 0 0 8px; }
 .ship b { font-weight: 800; color: #1f5fa6; }
 .bar { height: 12px; border-radius: 12px; background: #fff; overflow: hidden; }
 .bar i { display: block; height: 100%; width: 100%; background: #4a9be0; border-radius: 12px; }
-.auto { background: #14213D; color: #fff; text-align: center; font-weight: 700; padding: 12px 20px; }
-.cadence { display: flex; align-items: center; gap: 14px; padding: 18px 20px 0; font-size: 16px; font-weight: 600; letter-spacing: .04em; color: #555; }
+.auto { background: #14213D; color: #fff; text-align: center; font-weight: 700; padding: 6px 20px; }
+.cadence { display: flex; align-items: center; gap: 14px; padding: 12px 20px 0; font-size: 16px; font-weight: 600; letter-spacing: .04em; color: #555; }
 .cadence::after { content: ""; flex: 1; border-top: 1px solid #d6d6dc; }
-.item { display: flex; gap: 16px; padding: 12px 20px 16px; }
-.controls { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding: 0 20px 20px; }
+.item { display: flex; gap: 16px; padding: 8px 20px 10px; }
+.controls { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding: 0 20px 12px; }
 .qty { display: inline-flex; align-items: center; border: 1.5px solid #cfcfd6; border-radius: 12px; }
 .qty button { display: grid; place-items: center; width: 48px; height: 48px; border: 0; background: none; color: #111; cursor: pointer; border-radius: 12px; }
 .qty button:disabled { color: #bbb; cursor: default; }
 .qty span { min-width: 32px; text-align: center; font-weight: 700; }
 .coupon { display: inline-flex; align-items: center; gap: 8px; min-height: 48px; padding: 0 16px; border: 1.5px dashed #555; border-radius: 12px; font-size: 16px; font-weight: 700; letter-spacing: .04em; }
-.item img { flex: none; width: 104px; height: 124px; object-fit: contain; background: #E3F0FB; border-radius: 12px; }
+.item img { flex: none; width: 96px; height: 108px; object-fit: contain; background: #E3F0FB; border-radius: 12px; }
 .info { flex: 1; min-width: 0; }
 .itemTop { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
 .itemTop h3 { margin: 4px 0 0; font-family: var(--font-outfit), var(--font-figtree), sans-serif; font-size: 22px; line-height: 1.2; font-weight: 700; }
 .remove { flex: none; margin: -4px -8px 0 0; }
-.plan { margin: 6px 0; color: #555; }
+.plan { margin: 2px 0; color: #555; }
 .price { margin: 0; font-size: 22px; }
 .price s { margin-left: 6px; color: #666; font-size: 20px; }
 
-.boost { position: relative; margin: 4px 20px 20px; padding: 20px 18px 18px; background: #E3F0FB; border: 1.5px solid #8EC5F2; border-radius: 12px; }
+.boost { position: relative; margin: 12px 20px 12px; padding: 16px 18px 14px; background: #E3F0FB; border: 1.5px solid #8EC5F2; border-radius: 12px; }
 .boostTag { position: absolute; top: -14px; left: 16px; padding: 4px 12px; background: #F2C56C; color: #000; border-radius: 12px; font-size: 16px; font-weight: 800; letter-spacing: .04em; }
 .boost s { color: #666; }
-.boost h3 { margin: 0 0 6px; font-family: var(--font-outfit), var(--font-figtree), sans-serif; font-size: 22px; font-weight: 700; }
-.boost p { margin: 0 0 14px; }
+.boost h3 { margin: 0 0 2px; font-family: var(--font-outfit), var(--font-figtree), sans-serif; font-size: 22px; font-weight: 700; }
+.boost p { margin: 0 0 10px; }
 .switch { width: 100%; min-height: 52px; padding: 0 18px; background: #8EC5F2; color: #000; border: 2px solid #000; border-radius: 12px; box-shadow: 0 4px 0 #000; font: inherit; font-weight: 700; cursor: pointer; }
 
-.sum { margin: 0; padding: 4px 20px 20px; display: grid; gap: 8px; }
+.sum { margin: 0; padding: 0 20px 12px; display: grid; gap: 4px; }
 .sum div { display: flex; justify-content: space-between; gap: 16px; }
 .sum dt, .sum dd { margin: 0; }
 .save { font-weight: 700; }
 
-.foot { padding: 16px 20px 20px; border-top: 1px solid #e4e4e8; background: #fff; }
-.total { display: flex; justify-content: space-between; align-items: center; font-family: var(--font-outfit), var(--font-figtree), sans-serif; font-size: 26px; font-weight: 700; margin-bottom: 14px; }
+.foot { padding: 10px 20px 12px; border-top: 1px solid #e4e4e8; background: #fff; }
+.total { display: flex; justify-content: space-between; align-items: center; font-family: var(--font-outfit), var(--font-figtree), sans-serif; font-size: 26px; font-weight: 700; margin-bottom: 8px; }
 .total s { font-size: 20px; font-weight: 500; color: #666; margin-right: 6px; }
 .totalR { display: inline-flex; align-items: center; gap: 8px; }
 .pill { padding: 4px 14px; background: #F2C56C; color: #000; border-radius: 999px; font-size: 18px; font-weight: 800; }
-.checkout { display: flex; align-items: center; justify-content: center; gap: 12px; width: 100%; min-height: 64px; padding: 0 24px; background: #000; color: #fff; border: 0; border-radius: 12px; box-shadow: 3px 5px 0 #8EC5F2; font: inherit; font-size: 22px; font-weight: 800; letter-spacing: .02em; cursor: pointer; }
-.trust { list-style: none; margin: 18px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; font-size: 16px; font-weight: 600; letter-spacing: .04em; color: #333; }
+.checkout { display: flex; align-items: center; justify-content: center; gap: 12px; width: 100%; min-height: 56px; padding: 0 24px; background: #000; color: #fff; border: 0; border-radius: 12px; box-shadow: 3px 5px 0 #8EC5F2; font: inherit; font-size: 22px; font-weight: 800; letter-spacing: .02em; cursor: pointer; }
+.trust { list-style: none; margin: 12px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; font-size: 16px; font-weight: 600; letter-spacing: .04em; color: #333; }
 .trust li { display: flex; align-items: center; gap: 8px; line-height: 1.2; }
 .trust svg { flex: none; }
 

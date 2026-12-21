@@ -21,8 +21,20 @@ type Props = {
 };
 
 const ICON = { width: 26, height: 26, viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: 1.8, strokeLinecap: "round", strokeLinejoin: "round", "aria-hidden": true } as const;
+const SH = 26 / 1.9 / 13; // stripe height on a 26 wide flag
+const FLAG = () => (
+  <svg width={26} height={26} viewBox="0 0 26 26" aria-hidden>
+    <g transform={`translate(0 ${(26 - SH * 13) / 2})`}>
+      <rect width={26} height={SH * 13} fill="#fff" />
+      {[0, 2, 4, 6, 8, 10, 12].map(i => <rect key={i} y={i * SH} width={26} height={SH} fill="#B22234" />)}
+      <rect width={10.4} height={SH * 7} fill="#3C3B6E" />
+      {[0, 1, 2].flatMap(r => [0, 1, 2, 3].map(c => <circle key={`${r}${c}`} cx={1.9 + c * 2.2 + (r % 2) * 0} cy={1.2 + r * 2.2} r={0.55} fill="#fff" />))}
+      <rect width={26} height={SH * 13} fill="none" stroke="rgba(0,0,0,.25)" strokeWidth={0.5} />
+    </g>
+  </svg>
+);
 const TRUST: [string, React.ReactNode][] = [
-  ["American Owned", <svg key="a" {...ICON}><path d="m12 3 2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.4 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z" /></svg>],
+  ["American Owned", <FLAG key="a" />],
   ["Batch tested", <svg key="b" {...ICON}><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.8 3h10.4a2 2 0 0 0 1.8-3l-5-9V3M7.5 14h9" /></svg>],
   ["90-day guarantee", <svg key="c" {...ICON}><path d="M12 3 5 6v5c0 4.5 3 8 7 10 4-2 7-5.5 7-10V6z" /><path d="m9 12 2.2 2.2L15.5 10" /></svg>],
 ];
@@ -59,10 +71,10 @@ export function CartDrawer({ open, inCart, card, upgrade, image, name, onClose, 
           <>
             <div className={styles.body}>
               <div className={styles.ship}>
-                <p>You&apos;ve unlocked <b>free shipping</b></p>
+                <p>Congrats! You&apos;ve unlocked <b>FREE SHIPPING!</b></p>
                 <div className={styles.bar}><i /></div>
               </div>
-              <div className={styles.auto}>Discount auto-applied</div>
+              <div className={styles.auto}>Limited Time Discount Auto-Applied</div>
 
               <div className={styles.cadence}><span>Delivered every 4 weeks</span></div>
               <div className={styles.item}>
@@ -120,7 +132,7 @@ export function CartDrawer({ open, inCart, card, upgrade, image, name, onClose, 
                 </span>
               </div>
               <button type="button" className={styles.checkout} onClick={onCheckout}>
-                Secure checkout
+                Secure Checkout
                 <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2" /><path d="M8 11V8a4 4 0 0 1 8 0v3" /></svg>
               </button>
               <ul className={styles.trust}>
