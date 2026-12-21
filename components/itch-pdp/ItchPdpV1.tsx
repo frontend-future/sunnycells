@@ -15,7 +15,7 @@ const CHECKOUT = "/checkout/itch/v1";
 const NAME = "TriPure™ Omega-3 Oil";
 const usd = (n: number) => `$${n.toFixed(2)}`;
 
-const GALLERY = [
+const GALLERY_REST = [
   { src: `${DIR}/pdp-v2/guarantee-save57-tripure.webp`, alt: `Save 57% plus free shipping on the Friday Zoomies TriPure Omega-3 Oil, backed by a 90-day Friday Zoomies Guarantee` },
   { src: `${DIR}/pdp-v2/say-goodbye-itch.webp`, alt: "Say goodbye to obsessive paw licking, head shaking, 3AM scratching, raw red patches and stiff slow mornings" },
   { src: `${DIR}/pdp-v2/targeted-relief-tripure.webp`, alt: "Gentle, targeted relief in every pump: salmon oil, DHA and EPA, and mixed tocopherols" },
@@ -155,6 +155,11 @@ export function ItchPdpV1() {
   }, [slide]);
   const r = reviews[rev % reviews.length];
 
+  const GALLERY = [
+    { src: `${DIR}/itch-v1/hero-${plan === "p3" ? 3 : 1}.webp`, alt: plan === "p3" ? "Buy 2 and get 1 free: three bottles of Friday Zoomies TriPure Omega-3 Oil for $68, save $79, 4.8 out of 5 from 662 reviews" : "One bottle of Friday Zoomies TriPure Omega-3 Oil for $34, 4.8 out of 5 from 662 reviews" },
+    ...GALLERY_REST,
+  ];
+
   return (
     <div className={styles.page}>
       <div className={styles.top}>90-Day Money-Back Guarantee</div>
@@ -174,7 +179,6 @@ export function ItchPdpV1() {
             {GALLERY.map((g, i) => (
               <div key={g.src} className={styles.heroImg}>
                 <img src={g.src} alt={g.alt} loading={i === 0 ? "eager" : "lazy"} />
-                {i === 0 && <span className={styles.deal}>Christmas Deal</span>}
               </div>
             ))}
           </div>
