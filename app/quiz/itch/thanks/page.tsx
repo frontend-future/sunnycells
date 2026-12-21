@@ -28,11 +28,12 @@ export default async function ThanksPage({ searchParams }: { searchParams: Promi
   const joint = sp.concern === "joint";
   const plan = oil && isOilPlan(sp.plan) ? sp.plan : null;
   const P = plan ? OIL_PLANS[plan] : null;
-  const was = OIL_PLANS.once.entry;
+  /* The itch v1 plans strike $49 a bottle, the same as their buy box; the older plans strike the one time price. */
+  const was = plan === "p1" || plan === "p3" ? 49 : OIL_PLANS.once.entry;
   const lines: typeof LINES = P
     ? [
         {
-          name: plan === "once" ? "Pure Omega Salmon Oil (1 Bottle)" : `Pure Omega Salmon Oil (${P.label}, ${P.bottles} ${P.bottles === 1 ? "Bottle" : "Bottles"})`,
+          name: plan === "once" ? "Pure Omega Salmon Oil (1 Bottle)" : `Pure Omega Salmon Oil (${plan === "p1" || plan === "p3" ? "" : `${P.label}, `}${P.bottles} ${P.bottles === 1 ? "Bottle" : "Bottles"})`,
           image: `${IMG}/oil-bottle.webp`,
           ...(plan === "once" ? { now: money(P.entry) } : { price: money(P.bottles * was), now: money(P.entry) }),
         },
