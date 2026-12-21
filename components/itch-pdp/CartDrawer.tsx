@@ -76,7 +76,7 @@ export function CartDrawer({ open, inCart, card, upgrade, image, name, onClose, 
               </div>
               <div className={styles.auto}>Limited Time Discount Auto-Applied</div>
 
-              <div className={styles.cadence}><span>Delivered every 4 weeks</span></div>
+              <div className={styles.cadence}><span>Every Four Weeks</span></div>
               <div className={styles.item}>
                 <img src={image} alt="" />
                 <div className={styles.info}>
