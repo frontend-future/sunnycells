@@ -126,13 +126,6 @@ export function ItchPdpV1() {
             ))}
           </ul>
 
-          <div className={styles.batch}>
-            <p>We handcraft Friday Zoomies in small batches to ensure maximum potency. Next batch ships:</p>
-            <div className={styles.row}><span>December 1st</span><div className={styles.barFull}>(1,500 units) SOLD OUT</div></div>
-            <div className={styles.row}><span>December 20th</span><div className={styles.bar}><i style={{ width: "81%" }} />(1,217 of 1,500) Reserved</div></div>
-            <div className={styles.row}><span>January 1st</span><div className={styles.barOff}>Now Formulating</div></div>
-          </div>
-
           <div className={styles.rule}><span>FINAL SUPERSAVINGS</span></div>
           <div className={styles.cards}>
             {CARDS.map((c) => (
