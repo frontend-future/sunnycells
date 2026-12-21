@@ -94,8 +94,8 @@ export async function POST(req: Request) {
       address: { line1: ship.line1 ?? "", line2: ship.line2 ?? undefined, city: ship.city ?? "", state: ship.state ?? "", postal_code: ship.postal_code ?? "", country: ship.country ?? "US" },
       price: once ? OIL_PLANS.once.entry : (invoice!.subtotal ?? 0) / 100,
       shipping: once ? OIL_SHIPPING : 0,
-      /* The v3 3 month supply ships 3 bottles on its first order; every rebill, and every other v3 plan, is 1. */
-      bottles: isFirst && meta.plan === "3" ? OIL_PLANS["3"].bottles : 1,
+      /* The v3 3 month supply ships 3 bottles on its first order only. The p3 plan (itch v1) ships 3 on every order, renewals too. */
+      bottles: meta.plan === "p3" ? OIL_PLANS.p3.bottles : isFirst && meta.plan === "3" ? OIL_PLANS["3"].bottles : 1,
       paid: paidDollars,
       discount,
       discountLabel: label,

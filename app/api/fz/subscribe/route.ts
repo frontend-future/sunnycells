@@ -92,6 +92,11 @@ export async function POST(req: Request) {
         if (!p || p.unit_amount !== Math.round(dollars * 100)) throw new Error(`Stripe price ${key} is missing or not $${dollars}`);
         return p.id;
       };
+      /* The p1 and p3 rebills run on different cadences, so the price's interval is checked too, not just its amount. */
+      if (plan === "p1" || plan === "p3") {
+        const r = found.find((x) => x.lookup_key === P.recurKey)?.recurring;
+        if (r && (r.interval !== "week" || r.interval_count !== P.weeks)) throw new Error(`Stripe price ${P.recurKey} must renew every ${P.weeks} weeks`);
+      }
       /* The test code, and only it, is allowed on a plan. */
       if (text(b.promoCode) && !isTestCode(b.promoCode)) return NextResponse.json({ error: "That discount code is not valid." }, { status: 400 });
       const testing = !!text(b.promoCode);
