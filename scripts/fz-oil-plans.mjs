@@ -20,6 +20,11 @@ const PRICES = [
   { key: "fz_oil_m3_entry", cents: 8000, nickname: "Oil v4 3 month supply, entry" },
   { key: "fz_oil_recur_8w", cents: 9900, nickname: "Oil v4 2 month rebill, every 8 weeks", recurring: true, weeks: 8 },
   { key: "fz_oil_recur_12w", cents: 14900, nickname: "Oil v4 3 month rebill, every 12 weeks", recurring: true, weeks: 12 },
+  /* itch v1 (/products/itch/v1, /checkout/itch/v1): 1 bottle $34 then $58 every 4 weeks, 3 bottles $68 then $159 every 12 weeks. */
+  { key: "fz_oil_entry_1", cents: 3400, nickname: "Oil itch v1 1 bottle, entry" },
+  { key: "fz_oil_entry_3", cents: 6800, nickname: "Oil itch v1 3 bottles, entry" },
+  { key: "fz_oil_recur_1", cents: 5800, nickname: "Oil itch v1 1 bottle rebill, every 4 weeks", recurring: true, weeks: 4 },
+  { key: "fz_oil_recur_3", cents: 15900, nickname: "Oil itch v1 3 bottles rebill, every 12 weeks", recurring: true, weeks: 12 },
 ];
 
 const call = async (path, body) => {
