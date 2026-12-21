@@ -255,6 +255,7 @@ export function ItchPdpV1() {
         onClose={() => setCartOpen(false)}
         onRemove={() => setInCart(false)}
         onSwitch={setPlan}
+        maxPlan="3"
         onCheckout={() => router.push(`${CHECKOUT}?plan=${plan}`)}
       />
     </div>

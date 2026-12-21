@@ -16,12 +16,18 @@ type Props = {
   onClose: () => void;
   onRemove: () => void;
   onSwitch: (plan: OilPlan) => void;
+  maxPlan: OilPlan; // bigger plan, reached with the + button
   onCheckout: () => void;
 };
 
-const TRUST = ["American Owned", "Batch tested", "90-day guarantee"];
+const ICON = { width: 26, height: 26, viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: 1.8, strokeLinecap: "round", strokeLinejoin: "round", "aria-hidden": true } as const;
+const TRUST: [string, React.ReactNode][] = [
+  ["American Owned", <svg key="a" {...ICON}><path d="m12 3 2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.4 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z" /></svg>],
+  ["Batch tested", <svg key="b" {...ICON}><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.8 3h10.4a2 2 0 0 0 1.8-3l-5-9V3M7.5 14h9" /></svg>],
+  ["90-day guarantee", <svg key="c" {...ICON}><path d="M12 3 5 6v5c0 4.5 3 8 7 10 4-2 7-5.5 7-10V6z" /><path d="m9 12 2.2 2.2L15.5 10" /></svg>],
+];
 
-export function CartDrawer({ open, inCart, card, upgrade, image, name, onClose, onRemove, onSwitch, onCheckout }: Props) {
+export function CartDrawer({ open, inCart, card, upgrade, image, name, onClose, onRemove, onSwitch, maxPlan, onCheckout }: Props) {
   const closeRef = useRef<HTMLButtonElement>(null);
 
   /* Esc closes, the page behind stops scrolling while the drawer is open, focus lands on Close. */
@@ -52,7 +58,11 @@ export function CartDrawer({ open, inCart, card, upgrade, image, name, onClose, 
         {inCart ? (
           <>
             <div className={styles.body}>
-              <div className={styles.ship}>Free shipping on your order</div>
+              <div className={styles.ship}>
+                <p>You&apos;ve unlocked <b>free shipping</b></p>
+                <div className={styles.bar}><i /></div>
+              </div>
+              <div className={styles.auto}>Discount auto-applied</div>
 
               <div className={styles.cadence}><span>Delivered every 4 weeks</span></div>
               <div className={styles.item}>
@@ -68,11 +78,27 @@ export function CartDrawer({ open, inCart, card, upgrade, image, name, onClose, 
                   <p className={styles.price}><b>${card.total}</b> <s>${card.was}</s></p>
                 </div>
               </div>
+              <div className={styles.controls}>
+                <div className={styles.qty}>
+                  <button type="button" onClick={() => onSwitch("1")} disabled={card.plan === "1"} aria-label="Fewer bottles">
+                    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round"><path d="M5 12h14" /></svg>
+                  </button>
+                  <span aria-live="polite">{card.plan === "3" ? 3 : 1}</span>
+                  <button type="button" onClick={() => onSwitch(maxPlan)} disabled={card.plan === maxPlan} aria-label="More bottles">
+                    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round"><path d="M12 5v14M5 12h14" /></svg>
+                  </button>
+                </div>
+                <span className={styles.coupon}>
+                  <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M3 12V4h8l10 10-8 8z" /><circle cx="7.5" cy="8.5" r="1.4" fill="#fff" /></svg>
+                  Christmas deal applied
+                </span>
+              </div>
 
               {upgrade && (
                 <div className={styles.boost}>
+                  <span className={styles.boostTag}>Save ${upgrade.was - upgrade.total}</span>
                   <h3>Get more for less</h3>
-                  <p>The 3 month supply is ${upgrade.perBottle} a bottle, ${upgrade.total} in total.</p>
+                  <p>The 3 month supply is <b>${upgrade.perBottle} a bottle</b>, <b>${upgrade.total}</b> <s>${upgrade.was}</s> in total.</p>
                   <button type="button" className={styles.switch} onClick={() => onSwitch(upgrade.plan)}>Switch to 3 month supply</button>
                 </div>
               )}
@@ -88,11 +114,17 @@ export function CartDrawer({ open, inCart, card, upgrade, image, name, onClose, 
             <div className={styles.foot}>
               <div className={styles.total}>
                 <span>Total</span>
-                <span><s>${card.was}</s> <b>${card.total}</b></span>
+                <span className={styles.totalR}>
+                  <span className={styles.pill}>Save ${card.was - card.total}</span>
+                  <s>${card.was}</s> <b>${card.total}</b>
+                </span>
               </div>
-              <button type="button" className={styles.checkout} onClick={onCheckout}>Secure checkout</button>
+              <button type="button" className={styles.checkout} onClick={onCheckout}>
+                Secure checkout
+                <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2" /><path d="M8 11V8a4 4 0 0 1 8 0v3" /></svg>
+              </button>
               <ul className={styles.trust}>
-                {TRUST.map((t) => <li key={t}>{t}</li>)}
+                {TRUST.map(([t, icon]) => <li key={t}>{icon}<span>{t}</span></li>)}
               </ul>
             </div>
           </>
