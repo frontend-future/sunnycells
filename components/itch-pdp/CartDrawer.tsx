@@ -4,7 +4,7 @@ import { useEffect, useRef } from "react";
 import type { OilPlan } from "@/lib/quiz/fzPlans";
 import styles from "./cart-drawer.module.css";
 
-export type CartCard = { plan: OilPlan; label: string; total: number; perBottle: number; was: number; bottles: number; recur: number; weeks: number };
+export type CartCard = { plan: OilPlan; label: string; total: number; perDay: string; was: number; bottles: number; recur: number; weeks: number };
 
 type Props = {
   open: boolean;
@@ -111,7 +111,7 @@ export function CartDrawer({ open, inCart, card, upgrade, image, name, onClose, 
                 <div className={styles.boost}>
                   <span className={styles.boostTag}>Save ${upgrade.was - upgrade.total}</span>
                   <h3>Get more for less</h3>
-                  <p>Get <b>3 bottles for ${upgrade.total}</b> <s>${upgrade.was}</s>, about ${upgrade.perBottle} a bottle.</p>
+                  <p>Get <b>3 bottles for ${upgrade.total}</b> <s>${upgrade.was}</s>, just {upgrade.perDay} / day.</p>
                   <button type="button" className={styles.switch} onClick={() => onSwitch(upgrade.plan)}>Switch to 3 month supply</button>
                 </div>
               )}
