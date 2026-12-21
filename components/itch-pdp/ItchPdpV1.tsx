@@ -41,7 +41,7 @@ const BULLETS: [string, string][] = [
    $159 every 12 weeks (the $49 product price plus shipping). Strikethrough is $49 a bottle. perDay is the card header price (set by hand, not computed). */
 const CARDS: CartCard[] = [
   { plan: "p1", label: "Buy 1", total: 34, perDay: "$1.13", was: 49, bottles: 1, recur: 58, weeks: 4 },
-  { plan: "p3", label: "Buy 2 + Get 1 FREE", total: 68, perDay: "$0.75", was: 147, bottles: 3, recur: 159, weeks: 12 },
+  { plan: "p3", label: "Buy 2 + Get 1 FREE", total: 68, perDay: "$0.76", was: 147, bottles: 3, recur: 159, weeks: 12 },
 ];
 
 const FAQS: [string, string][] = [
