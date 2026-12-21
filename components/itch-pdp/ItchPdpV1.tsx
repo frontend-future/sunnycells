@@ -204,6 +204,9 @@ export function ItchPdpV1() {
                 {c.bottles === 3 && <span className={styles.popular}>Most popular</span>}
                 <button className={plan === c.plan ? styles.cardOn : styles.card} onClick={() => setPlan(c.plan)}>
                   <span className={styles.cardHead}>{c.perDay} / day</span>
+                  <span className={styles.cardImgs} aria-hidden="true">
+                    {Array.from({ length: c.bottles }, (_, i) => <img key={i} src={`${DIR}/oil-bottle-cutout-tripure.webp`} alt="" />)}
+                  </span>
                   <span className={styles.radio}>{plan === c.plan ? <i /> : null}</span>
                   <b className={styles.cardLabel}>{c.label}</b>
                   <b className={styles.cardPrice}>${c.total}</b>

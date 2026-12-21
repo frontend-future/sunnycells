@@ -50,6 +50,7 @@
 .rule span { position: relative; background: #fff; padding: 0 10px; }
 .cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; padding-top: 22px; }
 .cardWrap { position: relative; display: flex; }
+.cardImgs { display: none; }
 .cardWrap > button { flex: 1; }
 .popular { position: absolute; top: -21px; right: 12px; z-index: 1; white-space: nowrap; padding: 5px 14px; background: #F2C56C; color: #000; border: 2px solid #111; border-radius: 12px; font-size: 14px; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; line-height: 1.2; }
 .card, .cardOn { border: 1.5px solid #ccc; border-radius: 10px; background: #fff; padding: 0 0 12px; display: flex; flex-direction: column; align-items: center; gap: 4px; cursor: pointer; font: inherit; color: inherit; overflow: hidden; }
@@ -135,6 +136,19 @@
 .footLogo { height: 36px; width: auto; margin: 28px auto 0; filter: brightness(0) invert(1); }
 
 @media (max-width: 800px) {
+  /* Plan cards stack as full-width rows on mobile: bottles, name and per day price, then the price. */
+  .cards { grid-template-columns: 1fr; gap: 26px; padding-top: 24px; }
+  .card, .cardOn { display: grid; grid-template-columns: 88px 1fr auto; grid-template-areas: "img label price" "img head was"; align-items: center; column-gap: 14px; row-gap: 2px; padding: 14px 16px; text-align: left; overflow: visible; border-width: 2px; }
+  .cardOn { border-color: #111; }
+  .cardHead, .cardOn .cardHead { grid-area: head; align-self: start; background: none; padding: 0; text-align: left; font-size: 16px; font-weight: 600; color: #555; }
+  .radio { display: none; }
+  .cardImgs { grid-area: img; display: flex; justify-content: center; align-items: flex-end; height: 76px; }
+  .cardImgs img { height: 76px; width: auto; max-width: none; }
+  .cardImgs img:not(:first-child) { margin-left: -2px; }
+  .cardImgs img:only-child { height: 84px; }
+  .cardLabel { grid-area: label; align-self: end; font-size: 18px; white-space: normal; line-height: 1.2; color: #111; }
+  .cardPrice { grid-area: price; align-self: end; justify-self: end; font-size: 22px; }
+  .was { grid-area: was; align-self: start; justify-self: end; margin-top: 0; }
   .main { grid-template-columns: minmax(0, 1fr); gap: 16px; padding: 0 16px 32px; }
   .main > * { min-width: 0; }
   .gallery { position: static; }
