@@ -101,29 +101,36 @@ export function ItchPdpV1() {
     const i = Math.min(GALLERY.length - 1, Math.max(0, Math.round(t.scrollLeft / step)));
     if (i !== slide) setSlide(i);
   };
-  /* Mouse drag on the strip (touch already scrolls natively). Snap is off while dragging, then settles on the nearest slide. */
-  const drag = useRef<{ x: number; left: number } | null>(null);
+  /* Mouse drag on the strip (touch already scrolls natively). Snap is off while dragging. On release a short drag
+     (15% of a slide) or a quick flick moves exactly one slide; otherwise it springs back. */
+  const drag = useRef<{ x: number; left: number; v: number; lx: number; lt: number } | null>(null);
   const onDown = (e: React.PointerEvent<HTMLDivElement>) => {
     if (e.pointerType === "touch" || e.button !== 0) return;
     const t = track.current!;
-    drag.current = { x: e.clientX, left: t.scrollLeft };
+    drag.current = { x: e.clientX, left: t.scrollLeft, v: 0, lx: e.clientX, lt: e.timeStamp };
     t.style.scrollSnapType = "none";
     t.setPointerCapture(e.pointerId);
   };
   const onMove = (e: React.PointerEvent<HTMLDivElement>) => {
-    if (drag.current) track.current!.scrollLeft = drag.current.left - (e.clientX - drag.current.x);
+    const d = drag.current;
+    if (!d) return;
+    track.current!.scrollLeft = d.left - (e.clientX - d.x);
+    const dt = e.timeStamp - d.lt;
+    if (dt > 0) d.v = 0.6 * ((e.clientX - d.lx) / dt) + 0.4 * d.v; // px per ms, smoothed
+    d.lx = e.clientX; d.lt = e.timeStamp;
   };
   const onUp = () => {
     const t = track.current;
-    if (!drag.current || !t) return;
-    const moved = Math.abs(t.scrollLeft - drag.current.left) > 4;
-    const start = drag.current.left;
+    const d = drag.current;
+    if (!d || !t) return;
     drag.current = null;
     const step = (t.children[1] as HTMLElement).offsetLeft - (t.children[0] as HTMLElement).offsetLeft;
-    const from = Math.round(start / step);
-    const i = Math.min(GALLERY.length - 1, Math.max(0, from - 1, Math.min(from + 1, Math.round(t.scrollLeft / step))));
-    t.scrollTo({ left: i * step, behavior: moved ? "smooth" : "auto" });
-    setTimeout(() => { t.style.scrollSnapType = ""; }, 400);
+    const from = Math.round(d.left / step);
+    const dx = t.scrollLeft - d.left; // positive = dragged toward the next slide
+    const flick = Math.abs(d.v) > 0.35;
+    const dir = flick ? (d.v < 0 ? 1 : -1) : Math.abs(dx) > step * 0.15 ? (dx > 0 ? 1 : -1) : 0;
+    goTo(Math.min(GALLERY.length - 1, Math.max(0, from + dir)));
+    setTimeout(() => { t.style.scrollSnapType = ""; }, 500);
   };
   const goTo = (i: number) => {
     const t = track.current;
