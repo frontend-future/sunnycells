@@ -4,7 +4,8 @@ import { stripe } from "@/lib/stripe/server";
 import { createOrder, findOrder } from "@/lib/shopify/order";
 import { sendAlert } from "@/lib/alert";
 import { recordOrderInSheet, sheetDates } from "@/lib/leads-sheet";
-import { tagPurchaser, notifyUpcomingShipment } from "@/lib/loops";
+import { tagPurchaser } from "@/lib/loops";
+import { notifyUpcomingShipment } from "@/lib/klaviyo";
 import { OIL_PLANS, OIL_SHIPPING } from "@/lib/quiz/fzPlans";
 
 export const maxDuration = 30;
@@ -27,7 +28,7 @@ export async function POST(req: Request) {
   } catch {
     return NextResponse.json({ error: "bad signature" }, { status: 400 });
   }
-  /* A renewal charge is coming up: the Stripe setting sets how many days ahead. Loops sends the
+  /* A renewal charge is coming up: the Stripe setting sets how many days ahead. Klaviyo sends the
      pre-shipping email. Live Friday Zoomies renewals only. */
   if (event.type === "invoice.upcoming") {
     const up = event.data.object as Stripe.Invoice;
