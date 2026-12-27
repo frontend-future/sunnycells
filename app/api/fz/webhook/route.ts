@@ -36,7 +36,7 @@ export async function POST(req: Request) {
       return NextResponse.json({ ignored: "not a live friday zoomies renewal" });
     }
     const when = up.next_payment_attempt ?? up.period_end;
-    const sent = await notifyUpcomingShipment({ email: up.customer_email, eventId: event.id, chargeDate: new Date(when * 1000) });
+    const sent = await notifyUpcomingShipment({ email: up.customer_email, eventId: event.id, chargeDate: new Date(when * 1000), product: up.parent?.subscription_details?.metadata?.product });
     return NextResponse.json({ upcoming: sent });
   }
   if (event.type !== "invoice.paid" && event.type !== "payment_intent.succeeded") return NextResponse.json({ ignored: event.type });

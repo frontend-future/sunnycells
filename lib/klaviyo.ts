@@ -34,7 +34,7 @@ export async function klaviyoEvent(p: { email: string; metric: string; propertie
 /** Stripe's `invoice.upcoming` fires a set number of days before a renewal charge (Stripe Dashboard,
     Billing settings). The Klaviyo billing reminder flow triggers on this event. The Stripe event id
     is the unique id, so a retry does not email twice. */
-export function notifyUpcomingShipment(p: { email: string; eventId: string; chargeDate: Date }): Promise<boolean> {
+export function notifyUpcomingShipment(p: { email: string; eventId: string; chargeDate: Date; product?: string }): Promise<boolean> {
   const chargeDate = p.chargeDate.toLocaleDateString("en-US", { month: "long", day: "numeric", timeZone: "America/Chicago" });
-  return klaviyoEvent({ email: p.email, metric: "Upcoming Shipment", properties: { chargeDate }, uniqueId: p.eventId });
+  return klaviyoEvent({ email: p.email, metric: "Upcoming Shipment", properties: { chargeDate, product: p.product ?? "" }, uniqueId: p.eventId });
 }
