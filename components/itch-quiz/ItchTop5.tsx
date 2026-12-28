@@ -1,146 +1,99 @@
 import Image from "next/image";
-import Link from "next/link";
-import { Icon } from "@/components/core/Icon";
 import { ANSWER, DISCLAIMER, GUIDE, HERO, LIST, OFFER, RANKING, TOP } from "@/lib/content/itch-top-5";
-import base from "./itch-5-reasons-w.module.css";
 import s from "./itch-top-5.module.css";
 
-function Points({ title, points, kind }: { title: string; points: string[][]; kind: "good" | "bad" }) {
-  return (
-    <div className={`${s.guide} ${kind === "good" ? s.good : s.bad}`}>
-      <h3 className={s.guideTitle}>{title}</h3>
-      {points.map(([lead, body]) => (
-        <p key={lead} className={base.body}><strong>{lead}.</strong> {body}</p>
-      ))}
-    </div>
-  );
-}
+const Check = () => (
+  <svg className={s.ico} viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#14C649" /><path d="M7 12.5l3.2 3.2L17 8.8" fill="none" stroke="#fff" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" /></svg>
+);
+const Cross = () => (
+  <svg className={s.ico} viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#D0021B" /><path d="M8 8l8 8M16 8l-8 8" fill="none" stroke="#fff" strokeWidth="2.6" strokeLinecap="round" /></svg>
+);
 
 export function ItchTop5() {
-  const [first, ...rest] = LIST.items;
-  const card = (it: (typeof LIST.items)[number]) => (
-    <article key={it.rank} className={s.card} aria-labelledby={`o${it.rank}`}>
-      <h3 id={`o${it.rank}`} className={s.cardTitle}>
-        <span className={base.num}>{it.rank}</span>
-        <span>{it.name}</span>
-      </h3>
-      <p className={s.tagline}>{it.tagline}</p>
-      <p className={base.body}>{it.body}</p>
-      <div className={s.lists}>
-        <ul className={s.pros} aria-label="Pros">
-          {it.pros.map((p) => <li key={p}><Icon name="check" size={18} strokeWidth={3} /><span>{p}</span></li>)}
-        </ul>
-        <ul className={s.cons} aria-label="Cons">
-          {it.cons.map((p) => <li key={p}><Icon name="x" size={18} strokeWidth={3} /><span>{p}</span></li>)}
-        </ul>
-      </div>
-      <p className={base.body}><strong>Our take:</strong> {it.verdict}</p>
-      {it.rank === 1 ? <Link href={OFFER.href} className={base.cta}>{OFFER.cta}</Link> : null}
-    </article>
-  );
-
   return (
-    <div className={base.page}>
+    <main className={s.page}>
       <header className={s.top}>
-        <p className={s.brand}>Friday Zoomies</p>
-        <a href="#disclaimer" className={s.disclaimerLink}>{TOP.disclaimerLink}</a>
+        <Image src="/quiz/fridayzoomies/oil-bottle.webp" alt="Friday Zoomies" width={44} height={44} className={s.logo} />
+        <a href="#disclaimer" className={s.discl}>{TOP.disclaimerLink}</a>
       </header>
 
-      <section className={base.band}>
-        <div className={`${base.wrap} ${s.head}`}>
-          <p className={s.label}>{TOP.label}</p>
-          <h1 className={base.h1}>{HERO.title}</h1>
-          <p className={s.intro}>{HERO.intro}</p>
-          <div className={base.byline}>
-            <span className={base.authorRing}>
-              <Image src={HERO.authorImage} alt={HERO.author} width={86} height={86} className={base.authorImg} />
-            </span>
-            <div className={base.authorText}>
-              <p className={base.authorName}>By <strong>{HERO.author}</strong></p>
-              <p className={base.updated}>{HERO.updated}</p>
-            </div>
-          </div>
-          <Image src={HERO.image} alt={HERO.alt} width={1000} height={1000} priority className={s.heroImg} />
-          {HERO.paragraphs.map((p) => <p key={p} className={base.body}>{p}</p>)}
-        </div>
-      </section>
+      <div className={s.col}>
+        <h1 className={s.h1}>{HERO.title}</h1>
+        <p className={s.intro}><em>{HERO.intro}</em></p>
 
-      <section className={`${base.band} ${base.alt}`} aria-labelledby="how">
-        <div className={`${base.wrap} ${s.stack}`}>
-          <h2 id="how" className={base.h2}>{RANKING.title}</h2>
-          <p className={base.body}>{RANKING.lead}</p>
-          <ol className={s.criteria}>
-            {RANKING.criteria.map(([q, a]) => (
-              <li key={q}><strong>{q}</strong> <span>{a}</span></li>
-            ))}
-          </ol>
+        <div className={s.by}>
+          <Image src={HERO.authorImage} alt={HERO.author} width={60} height={60} className={s.avatar} />
+          <p className={s.byText}>Written by <strong>{HERO.author}</strong> on {HERO.updated.replace("Updated ", "")}<br /><em>{TOP.label}</em></p>
         </div>
-      </section>
 
-      <section className={base.band} aria-labelledby="top5">
-        <div className={`${base.wrap} ${s.stack}`}>
-          <h2 id="top5" className={base.h2}>{LIST.title}</h2>
-          {card(first)}
-          {rest.map(card)}
-        </div>
-      </section>
+        <Image src={HERO.image} alt={HERO.alt} width={850} height={850} priority className={s.hero} />
+        {HERO.paragraphs.map((p) => <p key={p} className={s.p}>{p}</p>)}
 
-      <section className={`${base.band} ${base.alt}`} aria-labelledby="guide">
-        <div className={`${base.wrap} ${s.stack}`}>
-          <h2 id="guide" className={base.h2}>{GUIDE.title}</h2>
-          <Points kind="good" title={GUIDE.look.title} points={GUIDE.look.points} />
-          <Points kind="bad" title={GUIDE.avoid.title} points={GUIDE.avoid.points} />
-        </div>
-      </section>
+        <hr className={s.rule} />
+        <h2 className={s.h2}>{RANKING.title}</h2>
+        <p className={s.p}><strong>{RANKING.lead}</strong></p>
+        {RANKING.criteria.map(([q, a]) => (
+          <p key={q} className={s.p}><strong>{q}</strong><br />{a}</p>
+        ))}
 
-      <section className={base.band} aria-labelledby="answer">
-        <div className={`${base.wrap} ${s.stack}`}>
-          <h2 id="answer" className={base.h2}>{ANSWER.title}</h2>
-          {ANSWER.body.map((p) => <p key={p} className={base.body}>{p}</p>)}
-        </div>
-      </section>
+        <hr className={s.rule} />
+        <h2 className={`${s.h2} ${s.big}`}>{LIST.title}</h2>
 
-      <section className={`${base.band} ${base.dark}`} aria-labelledby="offer-title" id="offer">
-        <div className={base.wrap}>
-          <article className={base.offer}>
-            <p className={base.offerTag}>{OFFER.tag}</p>
-            <div className={base.offerBody}>
-              <Image src={OFFER.image} alt={OFFER.alt} width={600} height={600} className={base.offerImg} />
-              <div className={base.offerCopy}>
-                <h2 id="offer-title" className={base.offerTitle}>{OFFER.title}</h2>
-                <ul className={base.bullets}>
-                  {OFFER.bullets.map((b) => (
-                    <li key={b}>
-                      <span className={base.tick} aria-hidden="true"><Icon name="check" size={13} strokeWidth={3.5} /></span>
-                      <span>{b}</span>
-                    </li>
-                  ))}
-                </ul>
-                <Link href={OFFER.href} className={base.cta}>{OFFER.cta}</Link>
-                <ul className={base.trust}>
-                  {OFFER.trust.map((t) => (
-                    <li key={t}><Icon name="check" size={18} strokeWidth={2.5} /><span>{t}</span></li>
-                  ))}
-                </ul>
+        {LIST.items.map((it) => (
+          <section key={it.rank} className={s.grey}>
+            <div className={s.head}>
+              <div>
+                <p className={s.rank}>#{it.rank}: {it.name}</p>
+                <p className={s.sub}>({it.tagline})</p>
               </div>
             </div>
-          </article>
-        </div>
-      </section>
 
-      <footer id="disclaimer" className={`${base.band} ${base.dark} ${base.foot}`}>
-        <div className={base.wrap}>
-          <p className={base.legal}>{DISCLAIMER}</p>
-        </div>
-      </footer>
+            <div className={s.white}>
+              <p className={s.p}>{it.body}</p>
+              {it.rank === 1 ? (
+                <>
+                  <p className={s.offerLine}><strong><em>{OFFER.tag} for our readers</em></strong></p>
+                  <a className={s.btn} href={OFFER.href}>VISIT SITE</a>
+                </>
+              ) : null}
 
-      <div className={base.sticky}>
-        <p className={base.stickyCopy}>
-          <span className={base.stickyHead}>{OFFER.stickyHead}</span>
-          <span className={base.stickySub}>{OFFER.stickySub}</span>
-        </p>
-        <Link href={OFFER.href} className={base.stickyCta}>{OFFER.stickyCta}</Link>
+              <p className={s.pc} style={{ color: "#14C649" }}>PROS</p>
+              {it.pros.map((x) => <p key={x} className={s.row}><Check /><span>{x}</span></p>)}
+              <p className={s.pc} style={{ color: "#D0021B" }}>CONS</p>
+              {it.cons.map((x) => <p key={x} className={s.row}><Cross /><span>{x}</span></p>)}
+
+              <p className={s.p} style={{ marginTop: 30 }}><strong>Verdict:</strong> {it.verdict}</p>
+              {it.rank === 1 ? <a className={s.btn} href={OFFER.href}>VISIT SITE</a> : null}
+            </div>
+          </section>
+        ))}
+
+        <h2 className={s.h2} style={{ marginTop: 30 }}>{GUIDE.title}</h2>
+        <div className={s.green}>
+          <h3 className={s.h3}>{GUIDE.look.title}</h3>
+          {GUIDE.look.points.map(([a, b]) => <p key={a} className={s.p}><strong>{a}</strong><br />{b}</p>)}
+        </div>
+        <div className={s.red}>
+          <h3 className={s.h3}>{GUIDE.avoid.title}</h3>
+          {GUIDE.avoid.points.map(([a, b]) => <p key={a} className={s.p}><strong>{a}</strong><br />{b}</p>)}
+        </div>
+
+        <h2 className={s.h2b}>{ANSWER.title}</h2>
+        {ANSWER.body.map((p) => <p key={p} className={s.p}>{p}</p>)}
+
+        <div className={s.dash}>
+          <Image src={OFFER.image} alt={OFFER.alt} width={240} height={240} className={s.dashImg} />
+          <div>
+            <p className={s.dashTitle}>Our top pick: {OFFER.title}</p>
+            {OFFER.bullets.map((x) => <p key={x} className={s.row}><Check /><span>{x}</span></p>)}
+            <a className={s.btn2} href={OFFER.href}>{OFFER.cta}</a>
+          </div>
+        </div>
       </div>
-    </div>
+
+      <footer id="disclaimer" className={s.foot}>
+        <p>{DISCLAIMER}</p>
+      </footer>
+    </main>
   );
 }
