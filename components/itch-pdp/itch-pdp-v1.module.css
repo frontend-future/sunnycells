@@ -69,6 +69,13 @@
 .check::after { content: ""; position: absolute; left: 6px; top: 2px; width: 5px; height: 10px; border: solid #000; border-width: 0 2px 2px 0; transform: rotate(40deg); }
 .cta { width: 100%; min-height: 68px; padding: 18px 24px; background: #000; color: #fff; border: 0; border-radius: 12px; box-shadow: 3px 5px 0 #8EC5F2; font: inherit; font-size: 22px; font-weight: 800; letter-spacing: 0.04em; cursor: pointer; }
 .cta:hover { background: #222; }
+.ctaMain { display: block; font-size: 22px; font-weight: 800; letter-spacing: 0; }
+.ctaSub { display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 4px; font-size: 16px; font-weight: 600; letter-spacing: 0; }
+.ships { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 28px; width: fit-content; max-width: 100%; margin: 18px auto 0; padding: 12px 22px; border-radius: 999px; background: #f2f3f5; font-size: 16px; color: #333; }
+.ships span { display: inline-flex; align-items: center; gap: 6px; }
+.dot { width: 9px; height: 9px; border-radius: 50%; background: #5cb85c; display: inline-block; }
+.notes { list-style: none; margin: 22px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; text-align: center; font-size: 15px; font-weight: 600; line-height: 1.25; }
+.notes li { display: grid; justify-items: center; gap: 10px; align-content: start; }
 
 .quote { display: flex; gap: 10px; align-items: center; border: 1px solid #ddd; border-radius: 12px; background: #f6f6f8; padding: 10px 12px; margin: 14px 0 26px; font-size: 13px; }
 .quote img { width: 52px; height: 52px; border-radius: 50%; object-fit: cover; flex: none; }

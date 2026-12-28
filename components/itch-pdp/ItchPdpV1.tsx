@@ -78,6 +78,14 @@ export function ItchPdpV1() {
   const router = useRouter();
   const [plan, setPlan] = useState<OilPlan>("p3");
   const [slide, setSlide] = useState(0);
+  /* Next day, skipping Sunday. Set after mount so the server and client markup match. */
+  const [shipBy, setShipBy] = useState<string | null>(null);
+  useEffect(() => {
+    const d = new Date();
+    d.setDate(d.getDate() + 1);
+    if (d.getDay() === 0) d.setDate(d.getDate() + 1);
+    setShipBy(d.toLocaleDateString("en-US", { weekday: "short", day: "numeric", month: "short" }).replace(",", ""));
+  }, []);
   const [rev, setRev] = useState(0);
   const [ri, setRi] = useState(0);
   const [hold, setHold] = useState(false);
@@ -219,7 +227,20 @@ export function ItchPdpV1() {
             ))}
           </div>
 
-          <button className={`${styles.cta} ${styles.ctaGap}`} onClick={() => { trackCart("AddToCart"); setInCart(true); setCartOpen(true); }}>ADD TO CART</button>
+          <button className={`${styles.cta} ${styles.ctaGap}`} onClick={() => { trackCart("AddToCart"); setInCart(true); setCartOpen(true); }}>
+            <span className={styles.ctaMain}>${CARDS.find((c) => c.plan === plan)!.total} · Add to cart</span>
+            <span className={styles.ctaSub}><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6l8-3z" /><path d="M8.5 12l2.5 2.5 4.5-5" /></svg>90 day money-back guarantee</span>
+          </button>
+
+          <p className={styles.ships}>
+            <span><i className={styles.dot} />Ships by <b>{shipBy ?? "tomorrow"}</b></span>
+            <span><svg width="22" height="15" viewBox="0 0 22 15" aria-hidden="true"><rect width="22" height="15" rx="2" fill="#fff" stroke="#ccc" /><path d="M1 2h20M1 6h20M1 10h20" stroke="#C8102E" strokeWidth="1.6" /><rect x="0.5" y="0.5" width="9" height="7.5" fill="#1D3F8C" /></svg>Tracked <b>US</b> Shipping</span>
+          </p>
+          <ul className={styles.notes}>
+            <li><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 0 0-14-5.3L4 9" /><path d="M4 4v5h5" /><path d="M4 12a8 8 0 0 0 14 5.3L20 15" /><path d="M20 20v-5h-5" /></svg>Refill Ships Every 4 Weeks</li>
+            <li><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6l8-3z" /><path d="M8.5 12l2.5 2.5 4.5-5" /></svg>Try Risk-Free for 90 Days or 100% Money Back</li>
+            <li><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.8 3h10.4A2 2 0 0 0 19 18l-5-9V3" /><path d="M7.5 15h9" /></svg>3rd Party Lab Tested</li>
+          </ul>
 
           <div className={styles.quote}>
             <button onClick={() => setRev(rev + reviews.length - 1)} aria-label="Previous review">‹</button>
