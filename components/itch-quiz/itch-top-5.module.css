@@ -2,7 +2,7 @@
    green and red pros and cons, yellow buttons, dashed offer box). Self-contained; no site theme. */
 .page { font-family: var(--font-raleway), Raleway, sans-serif; color: #303030; background: #fff; font-size: 14px; }
 .page * { box-sizing: border-box; }
-.top { display: flex; align-items: center; justify-content: space-between; padding: 14px 10px; border-bottom: 1px solid #dfdfdf; background: #fcfdfd; }
+.top { display: flex; align-items: center; justify-content: space-between; padding: 14px 10px; border-bottom: 1px solid #dfdfdf; background: #F3EBDD; }
 .logo { width: auto; height: 44px; }
 .discl { color: #4368e0; font-size: 12px; text-decoration: none; }
 .col { max-width: 850px; margin: 0 auto; padding: 20px 15px 40px; }
