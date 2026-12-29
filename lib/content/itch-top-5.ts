@@ -151,4 +151,10 @@ export const OFFER = {
 };
 
 export const DISCLAIMER =
-  "This page is an advertisement from Friday Zoomies, which makes the product ranked number one. The other options are described as product types so you can check them on any label. These statements have not been evaluated by the Food and Drug Administration. This product is not intended to diagnose, treat, cure, or prevent any disease. Results vary from dog to dog. Check with your veterinarian before starting any new supplement.";
+  "*Dog Wellness Reviews does not provide medical advice, diagnosis, or treatment. In some cases we may own or have a direct financial interest in the products featured.";
+
+export const DISCLAIMERS_MODAL = [
+  "Dog Wellness Reviews may receive compensation, commissions, or other financial benefits from the brands or products mentioned across this website. In some cases, we may own or have a direct financial interest in the products featured. Ingredient information, graphics, quotes, product claims, or information sourced from each product's website is for informational purposes only. Please do your diligence and carefully read any information offered by a manufacturer about their product, either on the product's label or packaging or made available on the manufacturer's respective website.",
+  "The Food and Drug Administration has not reviewed the information contained on this site. The content and products referenced on this site are in no way intended to diagnose, treat, cure, mitigate, or prevent any disease and are not a substitute for medical advice from a physician or health care provider. You should consult with your healthcare provider prior to consuming any dietary supplement, as they know your health history best.",
+  "All brand and product names, as well as images, logos, and registered trademarks appearing on Dog Wellness Reviews, are the property of their respective holders. While this website is updated regularly with new articles, products, and information, we can't guarantee the accuracy of all the information shown.",
+];

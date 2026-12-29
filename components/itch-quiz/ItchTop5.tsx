@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { ANSWER, DISCLAIMER, GUIDE, HERO, LIST, OFFER, RANKING, TOP } from "@/lib/content/itch-top-5";
+import { ANSWER, DISCLAIMER, DISCLAIMERS_MODAL, GUIDE, HERO, LIST, OFFER, RANKING, TOP } from "@/lib/content/itch-top-5";
 import s from "./itch-top-5.module.css";
 
 const Check = () => (
@@ -18,7 +18,14 @@ export function ItchTop5() {
     <main className={s.page}>
       <header className={s.top}>
         <Image src="/quiz/fridayzoomies/dwr-logo.png" alt="Dog Wellness Reviews" width={1210} height={150} className={s.logo} priority />
-        <a href="#disclaimer" className={s.discl}>{TOP.disclaimerLink}</a>
+        <button type="button" popoverTarget="disclaimers" className={s.discl}>{TOP.disclaimerLink}</button>
+        <div id="disclaimers" popover="auto" className={s.modal}>
+          <button type="button" popoverTarget="disclaimers" popoverTargetAction="hide" className={s.close} aria-label="Close">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#000" stroke="#fff" strokeWidth="1.5" /><path d="M8 8l8 8M16 8l-8 8" fill="none" stroke="#fff" strokeWidth="2.6" strokeLinecap="round" /></svg>
+          </button>
+          <h2 className={s.modalH}>Disclaimers</h2>
+          <div className={s.modalBody}>{DISCLAIMERS_MODAL.map((t) => <p key={t}>{t}</p>)}</div>
+        </div>
       </header>
 
       <div className={s.col}>
@@ -96,8 +103,10 @@ export function ItchTop5() {
         </div>
       </div>
 
-      <footer id="disclaimer" className={s.foot}>
+      <footer className={s.foot}>
+        <Image src="/quiz/fridayzoomies/dwr-logo.png" alt="Dog Wellness Reviews" width={1210} height={150} className={s.footLogo} />
         <p>{DISCLAIMER}</p>
+        <button type="button" popoverTarget="disclaimers" className={s.footLink}>See Additional Information</button>
       </footer>
     </main>
   );
