@@ -45,7 +45,7 @@ export const RANKING = {
 };
 
 export const LIST = {
-  title: "Our Top 5 for Itchy Dogs",
+  title: "Our Top 5 Allergy & Immune Chews",
   items: [
     {
       rank: 1,
