@@ -73,3 +73,4 @@
 .rateFill { display: block; height: 100%; background: #78a85a; }
 .rateVal { font-size: 16px; font-weight: 700; color: #333; text-align: right; }
 @media (max-width: 600px) { .rateRow { grid-template-columns: 1fr 58px; } .rateTrack { grid-column: 1 / -1; grid-row: 2; height: 16px; } }
+.rankLink { color: inherit; text-decoration: underline; }

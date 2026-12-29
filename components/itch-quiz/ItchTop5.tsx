@@ -54,7 +54,9 @@ export function ItchTop5() {
           <section key={it.rank} className={s.grey}>
             <div className={s.head}>
               <div>
-                <p className={s.rank}>#{it.rank}: {it.name}</p>
+                <p className={s.rank}>
+                  {it.rank === 1 ? <>#1: <a href={OFFER.visitHref} className={s.rankLink}>{it.name}</a></> : <>#{it.rank}: {it.name}</>}
+                </p>
                 <p className={s.sub}>({it.tagline})</p>
               </div>
             </div>
@@ -69,7 +71,7 @@ export function ItchTop5() {
               {it.rank === 1 ? (
                 <>
                   <p className={s.offerLine}><strong><em>{OFFER.tag} for our readers</em></strong></p>
-                  <a className={s.btn} href={OFFER.href}>VISIT SITE</a>
+                  <a className={s.btn} href={OFFER.visitHref}>VISIT SITE</a>
                 </>
               ) : null}
 
@@ -91,7 +93,7 @@ export function ItchTop5() {
               {it.cons.map((x) => <p key={x} className={s.row}><Cross /><span>{x}</span></p>)}
 
               <p className={s.p} style={{ marginTop: 30 }}><strong>Verdict:</strong> {it.verdict}</p>
-              {it.rank === 1 ? <a className={s.btn} href={OFFER.href}>VISIT SITE</a> : null}
+              {it.rank === 1 ? <a className={s.btn} href={OFFER.visitHref}>VISIT SITE</a> : null}
             </div>
           </section>
         ))}

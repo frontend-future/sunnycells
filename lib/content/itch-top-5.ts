@@ -157,6 +157,7 @@ export const OFFER = {
   cta: "Get 50% Off Your First Order",
   trust: ["Free shipping on your first order", "90 day money back guarantee"],
   href: "/quiz/itch/v2/results/plans",
+  visitHref: "https://offers.fridayzoomies.com/products/itch/v1",
   stickyCta: "Get 50% Off",
   stickyHead: "50% off your first order",
   stickySub: "90 day money back guarantee",
