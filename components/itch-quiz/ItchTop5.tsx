@@ -73,6 +73,19 @@ export function ItchTop5() {
                 </>
               ) : null}
 
+              {"ratings" in it && it.ratings ? (
+                <div className={s.rate}>
+                  <p className={s.rateBy}>Rating by {it.ratedBy}</p>
+                  {it.ratings.map(([label, v]) => (
+                    <div key={label} className={s.rateRow}>
+                      <span className={s.rateLabel}>{label}</span>
+                      <span className={s.rateTrack}><span className={s.rateFill} style={{ width: `${(v as number) * 10}%` }} /></span>
+                      <span className={s.rateVal}>{(v as number).toFixed(1)}/10</span>
+                    </div>
+                  ))}
+                </div>
+              ) : null}
+
               <p className={s.pc} style={{ color: "#14C649" }}>PROS</p>
               {it.pros.map((x) => <p key={x} className={s.row}><Check /><span>{x}</span></p>)}
               <p className={s.pc} style={{ color: "#D0021B" }}>CONS</p>
