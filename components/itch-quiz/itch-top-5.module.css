@@ -46,3 +46,9 @@
   .sub { font-size: 22px; }
   .col { padding: 20px 15px 40px; }
 }
+
+.ph { display: grid; place-items: center; background: #e4e6ea; border: 2px dashed #9aa0a8; color: #5a6068; font-weight: 700; font-size: 16px; text-align: center; }
+.phLogo { width: 140px; height: 44px; }
+.phAvatar { width: 60px; height: 60px; border-radius: 50%; flex: none; font-size: 11px; }
+.phProduct { width: 100%; max-width: 240px; aspect-ratio: 1; margin: 0 auto; }
+.phDash { width: 100%; max-width: 241px; aspect-ratio: 1; margin: 0 auto; }

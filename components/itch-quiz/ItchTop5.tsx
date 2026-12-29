@@ -9,11 +9,15 @@ const Cross = () => (
   <svg className={s.ico} viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#D0021B" /><path d="M8 8l8 8M16 8l-8 8" fill="none" stroke="#fff" strokeWidth="2.6" strokeLinecap="round" /></svg>
 );
 
+function Ph({ label, className }: { label: string; className?: string }) {
+  return <div className={`${s.ph} ${className ?? ""}`} role="img" aria-label={label}>{label}</div>;
+}
+
 export function ItchTop5() {
   return (
     <main className={s.page}>
       <header className={s.top}>
-        <Image src="/quiz/fridayzoomies/oil-bottle.webp" alt="Friday Zoomies" width={44} height={44} className={s.logo} />
+        <Ph label="Logo" className={s.phLogo} />
         <a href="#disclaimer" className={s.discl}>{TOP.disclaimerLink}</a>
       </header>
 
@@ -22,7 +26,7 @@ export function ItchTop5() {
         <p className={s.intro}><em>{HERO.intro}</em></p>
 
         <div className={s.by}>
-          <Image src={HERO.authorImage} alt={HERO.author} width={60} height={60} className={s.avatar} />
+          <Ph label="Author" className={s.phAvatar} />
           <p className={s.byText}>Written by <strong>{HERO.author}</strong> on {HERO.updated.replace("Updated ", "")}<br /><em>{TOP.label}</em></p>
         </div>
 
@@ -49,6 +53,7 @@ export function ItchTop5() {
             </div>
 
             <div className={s.white}>
+              <Ph label={`Product image ${it.rank}`} className={s.phProduct} />
               <p className={s.p}>{it.body}</p>
               {it.rank === 1 ? (
                 <>
@@ -82,7 +87,7 @@ export function ItchTop5() {
         {ANSWER.body.map((p) => <p key={p} className={s.p}>{p}</p>)}
 
         <div className={s.dash}>
-          <Image src={OFFER.image} alt={OFFER.alt} width={240} height={240} className={s.dashImg} />
+          <Ph label="Product image" className={s.phDash} />
           <div>
             <p className={s.dashTitle}>Our top pick: {OFFER.title}</p>
             {OFFER.bullets.map((x) => <p key={x} className={s.row}><Check /><span>{x}</span></p>)}
