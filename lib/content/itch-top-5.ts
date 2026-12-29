@@ -23,7 +23,7 @@ export const HERO = {
     "Itchy skin sends more dog parents to the supplement aisle than almost anything else. We compared the five most common options on what is actually in them and how easy they are to give every day.",
   author: "Dr. Marcus Reed, DVM",
   authorImage: "/quiz/fridayzoomies/author-marcus-reed.webp",
-  updated: "Updated 12/2026",
+  updated: "Updated May 20, 2026",
   image: "/quiz/fridayzoomies/hero-oil.webp",
   alt: "A white dog lying on grass beside a bottle of Friday Zoomies Salmon Oil",
   paragraphs: [
