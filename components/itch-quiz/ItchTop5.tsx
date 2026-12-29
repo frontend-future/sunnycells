@@ -67,7 +67,7 @@ export function ItchTop5() {
               ) : (
                 <Ph label={`Product image ${it.rank}`} className={s.phProduct} />
               )}
-              <p className={s.p}>{it.body}</p>
+              <p className={s.p} style={{ whiteSpace: "pre-line" }}>{it.body}</p>
               {it.rank === 1 ? (
                 <>
                   <p className={s.offerLine}><strong><em>{OFFER.tag} for our readers</em></strong></p>
