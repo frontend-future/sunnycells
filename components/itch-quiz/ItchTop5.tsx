@@ -26,7 +26,7 @@ export function ItchTop5() {
           <p className={s.byText}>Written by <strong>{HERO.author}</strong> on {HERO.updated.replace("Updated ", "")}<br /><em>{TOP.label}</em></p>
         </div>
 
-        <Image src={HERO.image} alt={HERO.alt} width={850} height={850} priority className={s.hero} />
+        <Image src={HERO.image} alt={HERO.alt} width={1021} height={397} priority className={s.hero} />
         {HERO.paragraphs.map((p) => <p key={p} className={s.p}>{p}</p>)}
 
         <hr className={s.rule} />

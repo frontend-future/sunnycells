@@ -24,8 +24,8 @@ export const HERO = {
   author: "Dr. Marcus Reed, DVM",
   authorImage: "/quiz/fridayzoomies/author-marcus-reed.webp",
   updated: "Updated May 20, 2026",
-  image: "/quiz/fridayzoomies/hero-oil.webp",
-  alt: "A white dog lying on grass beside a bottle of Friday Zoomies Salmon Oil",
+  image: "/quiz/fridayzoomies/top5-hero.webp",
+  alt: "Placeholder hero image",
   paragraphs: [
     "Scratching, paw licking and night time chewing rarely have one cause, and no supplement replaces a vet visit when the skin is raw or infected. What a supplement can do is give the skin what it runs short on.",
     "For most dogs on a typical diet, that is the omega-3 fats EPA and DHA. They help the skin hold on to moisture and keep the inflammatory response in check. So that is the first thing we looked for.",
