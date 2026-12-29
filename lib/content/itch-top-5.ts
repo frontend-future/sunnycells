@@ -50,6 +50,8 @@ export const LIST = {
   items: [
     {
       rank: 1,
+      image: "/quiz/fridayzoomies/oil-bottle-tripure.webp",
+      imageAlt: "Friday Zoomies TriPure Omega-3 Oil bottle",
       name: "Friday Zoomies Pure Omega Salmon Oil",
       tagline: "Best for daily omega-3 support for itchy skin",
       body: "Two ingredients: 100% natural salmon oil and mixed tocopherols, a natural vitamin E. One pump over your dog's regular food each day, dosed to their weight. It supplies EPA and DHA directly, with nothing else in the bottle.",

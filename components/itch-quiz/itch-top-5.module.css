@@ -65,4 +65,4 @@
 .phDash { width: 100%; max-width: 241px; aspect-ratio: 1; margin: 0 auto; }
 
 .prodImg { display: block; width: 100%; max-width: 240px; height: auto; margin: 0 auto; }
-.dashImg { display: block; width: 100%; max-width: 241px; height: auto; aspect-ratio: 1; margin: 0 auto; object-fit: cover; border-radius: 8px; }
+.dashImg { display: block; width: 100%; max-width: 241px; height: auto; aspect-ratio: 1; margin: 0 auto; object-fit: contain; mix-blend-mode: multiply; }
