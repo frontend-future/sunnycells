@@ -21,8 +21,9 @@ export const HERO = {
   title: "The Top 5 Ways to Help an Itchy Dog — And The One That Passed All Our Tests",
   intro:
     "Itchy skin sends more dog parents to the supplement aisle than almost anything else. We compared the five most common options on what is actually in them and how easy they are to give every day.",
-  author: "Dr. Marcus Reed, DVM",
-  authorImage: "/quiz/fridayzoomies/author-marcus-reed.webp",
+  author: "Stephie Rogers",
+  authorTitle: "Senior Pet Health Editor and Certified Animal Nutrition Advocate",
+  authorImage: "/quiz/fridayzoomies/author-stephie-rogers.jpg",
   updated: "Updated May 20, 2026",
   image: "/quiz/fridayzoomies/top5-hero.webp",
   alt: "Placeholder hero image",

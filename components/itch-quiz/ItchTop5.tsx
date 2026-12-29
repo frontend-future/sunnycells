@@ -33,8 +33,8 @@ export function ItchTop5() {
         <p className={s.intro}><em>{HERO.intro}</em></p>
 
         <div className={s.by}>
-          <Ph label="Author" className={s.phAvatar} />
-          <p className={s.byText}>Written by <strong>{HERO.author}</strong> on {HERO.updated.replace("Updated ", "")}<br /><em>{TOP.label}</em></p>
+          <Image src={HERO.authorImage} alt={HERO.author} width={60} height={60} className={s.avatar} />
+          <p className={s.byText}>Written by <strong>{HERO.author}</strong> on {HERO.updated.replace("Updated ", "")}<br /><em>{HERO.authorTitle}</em><br /><small>{TOP.label}</small></p>
         </div>
 
         <Image src={HERO.image} alt={HERO.alt} width={1021} height={397} priority className={s.hero} />
