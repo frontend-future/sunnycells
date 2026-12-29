@@ -98,6 +98,8 @@ export const LIST = {
     },
     {
       rank: 5,
+      image: "/quiz/fridayzoomies/top5-5.jpg",
+      imageAlt: "Pawfy Allergy & Immune chews",
       name: "Coconut oil and food toppers",
       tagline: "Cheap and in the pantry",
       body: "Coconut oil is easy to find and many dogs like it. It is mostly saturated fat and is not a source of EPA or DHA.",
