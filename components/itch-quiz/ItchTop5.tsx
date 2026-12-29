@@ -98,7 +98,7 @@ export function ItchTop5() {
         {ANSWER.body.map((p) => <p key={p} className={s.p}>{p}</p>)}
 
         <div className={s.dash}>
-          <Ph label="Product image" className={s.phDash} />
+          <Image src="/quiz/fridayzoomies/hero-oil.webp" alt="A white dog lying in the grass next to a bottle of Pure Omega Salmon Oil" width={241} height={241} sizes="241px" className={s.dashImg} />
           <div>
             <p className={s.dashTitle}>Our top pick: {OFFER.title}</p>
             {OFFER.bullets.map((x) => <p key={x} className={s.row}><Check /><span>{x}</span></p>)}
