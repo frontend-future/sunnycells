@@ -75,7 +75,6 @@ export function ItchTop5() {
 
               {"ratings" in it && it.ratings ? (
                 <div className={s.rate}>
-                  <p className={s.rateBy}>Rating by {it.ratedBy}</p>
                   {it.ratings.map(([label, v]) => (
                     <div key={label} className={s.rateRow}>
                       <span className={s.rateLabel}>{label}</span>

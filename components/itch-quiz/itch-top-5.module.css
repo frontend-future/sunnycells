@@ -67,7 +67,6 @@
 .prodImg { display: block; width: 100%; max-width: 240px; height: auto; margin: 0 auto; }
 .dashImg { display: block; width: 100%; max-width: 241px; height: auto; aspect-ratio: 1; margin: 0 auto; object-fit: contain; mix-blend-mode: multiply; }
 .rate { margin: 20px 0 6px; padding: 14px 0; border-top: 1px solid #ddd; border-bottom: 1px solid #ddd; }
-.rateBy { margin: 0 0 10px; font-size: 14px; font-style: italic; color: #555; }
 .rateRow { display: grid; grid-template-columns: 1.1fr 1.6fr 58px; align-items: center; gap: 12px; margin: 8px 0; }
 .rateLabel { font-size: 16px; font-weight: 700; color: #333; }
 .rateTrack { display: block; height: 22px; background: #eee; }

@@ -102,7 +102,6 @@ export const LIST = {
       rank: 5,
       image: "/quiz/fridayzoomies/top5-5.jpg",
       imageAlt: "Pawfy Allergy & Immune chews",
-      ratedBy: "Stephie Rogers",
       ratings: [["Overall Effectiveness", 6.3], ["Formula Quality", 6.5], ["Itch & Skin Relief", 6.2], ["Customer Satisfaction", 6.1]],
       name: "Pawfy",
       tagline: "Allergy & Immune",
