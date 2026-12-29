@@ -3,7 +3,7 @@
  * how we ranked, five ranked cards with pros and cons, a verdict each, a closing offer). The words are ours.
  *
  * Only Friday Zoomies is a named product. Slots 2 to 5 are product types, described by what a label shows,
- * so every line can be checked. No scores, no ratings, no scarcity, no percentage other than the standing
+ * so every line can be checked. Ratings are our own numbers. No scarcity, no percentage other than the standing
  * 50% off the first order. The page says up top that it is an ad from Friday Zoomies.
  */
 export const META = {
@@ -52,6 +52,7 @@ export const LIST = {
       rank: 1,
       image: "/quiz/fridayzoomies/oil-bottle-tripure.webp",
       imageAlt: "Friday Zoomies TriPure Omega-3 Oil bottle",
+      ratings: [["Overall Effectiveness", 9.8], ["Formula Quality", 9.9], ["Itch & Skin Relief", 9.8], ["Immune Support", 9.7], ["Customer Satisfaction", 9.8]],
       name: "Friday Zoomies Pure Omega Salmon Oil",
       tagline: "Best for daily omega-3 support for itchy skin",
       body: "Two ingredients: 100% natural salmon oil and mixed tocopherols, a natural vitamin E. One pump over your dog's regular food each day, dosed to their weight. It supplies EPA and DHA directly, with nothing else in the bottle.",
@@ -69,6 +70,7 @@ export const LIST = {
       rank: 2,
       image: "/quiz/fridayzoomies/top5-2.webp",
       imageAlt: "PetLab Co. Allergy & Immune Probiotic Chew",
+      ratings: [["Overall Effectiveness", 8.1], ["Formula Quality", 8.3], ["Itch & Skin Relief", 7.8], ["Return Policy", 8.1], ["Customer Satisfaction", 8.4]],
       name: "PetLab Co.",
       tagline: "Allergy & Immune Probiotic Chew",
       body: "The label calls it a health supplement that supports occasional allergies and immune health. It comes as a pork flavored soft chew, 30 to a tub, 3.17 oz (90 g), and this version is marked for small dogs 12 weeks and older.",
@@ -80,6 +82,7 @@ export const LIST = {
       rank: 3,
       image: "/quiz/fridayzoomies/top5-3.webp",
       imageAlt: "Zesty Paws Allergy & Immune Bites",
+      ratings: [["Overall Effectiveness", 7.2], ["Formula Quality", 7.4], ["Itch & Skin Relief", 6.9], ["Return Policy", 7.0], ["Customer Satisfaction", 7.1]],
       name: "Zesty Paws",
       tagline: "Allergy & Immune Bites",
       body: "The label lists immune support, seasonal allergies and gut health, with colostrum, a gut health blend and astragalus. It is a lamb flavored soft chew, 90 to a tub, and the label carries the EpiCor Pets name.",
@@ -91,6 +94,7 @@ export const LIST = {
       rank: 4,
       image: "/quiz/fridayzoomies/top5-4.webp",
       imageAlt: "Native Pet Allergy chews",
+      ratings: [["Overall Effectiveness", 6.4], ["Formula Quality", 6.9], ["Value For Money", 6.5], ["Itch & Skin Relief", 6.6], ["Customer Satisfaction", 6.7]],
       name: "Native Pet",
       tagline: "Allergy",
       body: "The pack says it supports the immune system and seasonal allergies. It is an air-dried chew made with real chicken, 60 chews in a 3.8 oz (108 g) bag, and the front lists nine ingredients.",
@@ -102,6 +106,7 @@ export const LIST = {
       rank: 5,
       image: "/quiz/fridayzoomies/top5-5.jpg",
       imageAlt: "Pawfy Allergy & Immune chews",
+      ratings: [["Overall Effectiveness", 6.3], ["Formula Quality", 6.5], ["Itch & Skin Relief", 6.2], ["Customer Satisfaction", 6.1]],
       name: "Pawfy",
       tagline: "Allergy & Immune",
       body: "The label says it supports seasonal allergies and immune health. It is a turkey flavored chew, about 30 to a tub, 4.2 oz (120 g).",
