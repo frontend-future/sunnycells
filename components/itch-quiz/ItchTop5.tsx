@@ -17,7 +17,7 @@ export function ItchTop5() {
   return (
     <main className={s.page}>
       <header className={s.top}>
-        <Image src="/quiz/fridayzoomies/dwr-logo.png" alt="Dog Wellness Reviews" width={1190} height={240} className={s.logo} priority />
+        <Image src="/quiz/fridayzoomies/dwr-logo.png" alt="Dog Wellness Reviews" width={1210} height={150} className={s.logo} priority />
         <a href="#disclaimer" className={s.discl}>{TOP.disclaimerLink}</a>
       </header>
 
