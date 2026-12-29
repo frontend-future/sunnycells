@@ -65,6 +65,8 @@ export const LIST = {
     },
     {
       rank: 2,
+      image: "/quiz/fridayzoomies/top5-2.webp",
+      imageAlt: "PetLab Co. Allergy & Immune Probiotic Chew",
       name: "Store-bought fish oil capsules",
       tagline: "A familiar option, with a few catches",
       body: "Human or pet fish oil capsules do supply omega-3s. The amount of EPA and DHA per capsule varies a lot between brands, and the capsule has to be hidden in food or pushed down.",
@@ -74,6 +76,8 @@ export const LIST = {
     },
     {
       rank: 3,
+      image: "/quiz/fridayzoomies/top5-3.webp",
+      imageAlt: "Zesty Paws Allergy & Immune Bites",
       name: "Multi-ingredient allergy soft chews",
       tagline: "Easy to give, harder to read",
       body: "These chews combine several ingredients in one treat. Dogs usually take them without fuss. The long ingredient list is the thing to check.",
@@ -83,6 +87,8 @@ export const LIST = {
     },
     {
       rank: 4,
+      image: "/quiz/fridayzoomies/top5-4.webp",
+      imageAlt: "Native Pet Allergy chews",
       name: "Probiotic-only chews",
       tagline: "Good for the gut, not built for skin",
       body: "Probiotics support digestion. A product with probiotics as its only active ingredient does not supply the omega-3s that skin cells use.",

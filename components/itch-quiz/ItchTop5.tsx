@@ -60,7 +60,11 @@ export function ItchTop5() {
             </div>
 
             <div className={s.white}>
-              <Ph label={`Product image ${it.rank}`} className={s.phProduct} />
+              {"image" in it && it.image ? (
+                <Image src={it.image} alt={it.imageAlt} width={240} height={240} className={s.prodImg} />
+              ) : (
+                <Ph label={`Product image ${it.rank}`} className={s.phProduct} />
+              )}
               <p className={s.p}>{it.body}</p>
               {it.rank === 1 ? (
                 <>
