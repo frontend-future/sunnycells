@@ -20,7 +20,7 @@ export const TOP = {
 export const HERO = {
   title: "The Top 5 Ways to Help an Itchy Dog — And The One That Passed All Our Tests",
   intro:
-    "Dog allergy chews are everywhere right now, but most are just glorified treats with a label. We compared formulas, ingredient quality, and real results so you don't waste your money on the wrong one.",
+    "Dog allergy supplements are everywhere right now, but most are just glorified treats with a label. We compared formulas, ingredient quality, and real results so you don't waste your money on the wrong one.",
   author: "Stephie Rogers",
   authorTitle: "Senior Pet Health Editor and Certified Animal Nutrition Advocate",
   authorImage: "/quiz/fridayzoomies/author-stephie-rogers.jpg",
@@ -28,16 +28,16 @@ export const HERO = {
   image: "/quiz/fridayzoomies/top5-hero.webp",
   alt: "Placeholder hero image",
   paragraphs: [
-    "Over the past year, **dog allergy chews** have taken center stage as the go-to **solution for itchy skin, seasonal reactions, paw licking, and immune support.**\nYour dog's immune system is what controls how their body responds to triggers like pollen, grass, and dust. When it's overwhelmed, the reaction shows up on the outside: constant scratching, red inflamed skin, watery eyes, and paws that never stop being licked raw.",
+    "Over the past year, **dog allergy supplements** have taken center stage as the go-to **solution for itchy skin, seasonal reactions, paw licking, and immune support.**\nYour dog's immune system is what controls how their body responds to triggers like pollen, grass, and dust. When it's overwhelmed, the reaction shows up on the outside: constant scratching, red inflamed skin, watery eyes, and paws that never stop being licked raw.",
     "**The right formula can help calm this overactive response from the inside out, supporting gut health, reducing inflammation, and giving your dog's skin the nutrients it needs to stay resilient through every season.**",
-    "But with so many allergy chews flooding the market, which ones actually work? That's exactly what we investigated.",
-    "Our team reviewed dozens of dog allergy and immune chews and narrowed them down to the five most popular options on the market. Then we compared them for ingredient quality, formula completeness, transparency, and most importantly… results.",
+    "But with so many allergy supplements flooding the market, which ones actually work? That's exactly what we investigated.",
+    "Our team reviewed dozens of dog allergy and immune supplements and narrowed them down to the five most popular options on the market. Then we compared them for ingredient quality, formula completeness, transparency, and most importantly… results.",
     "Here’s what we found…",
   ],
 };
 
 export const RANKING = {
-  title: "How We Ranked These Chews",
+  title: "How We Ranked These Supplements",
   lead: "We scored each product based on:",
   criteria: [
     ["Ingredient Synergy", "Do the ingredients work together to support immune health, gut balance, and natural allergy relief?"],
@@ -50,7 +50,7 @@ export const RANKING = {
 };
 
 export const LIST = {
-  title: "Our Top 5 Allergy & Immune Chews",
+  title: "Our Top 5 Allergy & Immune Supplements",
   items: [
     {
       rank: 1,
@@ -151,9 +151,9 @@ export const GUIDE = {
   look: {
     title: "Things to look for",
     points: [
-      ["Synergistic Herbal Formula", "Look for chews that include ingredients shown to calm the histamine response, reduce skin inflammation, support gut-immune health, and ease itching and paw licking, such as Spirulina, Colostrum, Postbiotics, Algae Oil, and Probiotics."],
+      ["Synergistic Herbal Formula", "Look for supplements that include ingredients shown to calm the histamine response, reduce skin inflammation, support gut-immune health, and ease itching and paw licking, such as Spirulina, Colostrum, Postbiotics, Algae Oil, and Probiotics."],
       ["Transparent Ingredients", "Avoid proprietary blends with undisclosed amounts. You want full disclosure and effective dosages so the formula actually targets the root cause of your dog's allergies."],
-      ["Easy to Give & Fast Acting", "Chews should be palatable enough that your dog takes them willingly: no hiding in food, no fighting. One chew a day with a meal ensures consistent daily absorption for lasting results."],
+      ["Easy to Give & Fast Acting", "Supplements should be palatable enough that your dog takes them willingly: no hiding in food, no fighting. One serving a day with a meal ensures consistent daily absorption for lasting results."],
       ["Money-Back Guarantee", "A risk-free guarantee is important in case the product doesn’t deliver noticeable improvements in itching, paw licking, or skin irritation. Friday Zoomies offers a 90 day money back guarantee, giving you confidence to try it risk-free."],
     ],
   },
@@ -162,14 +162,14 @@ export const GUIDE = {
     points: [
       ["Proprietary Blends", "Formulas that don't list exact ingredient amounts make it unclear if you're getting enough active compounds for real allergy and immune relief."],
       ["Missing Key Allergy Immune Ingredients", "Products lacking Spirulina, Postbiotics, or Algae Oil, like several options on this list, are less effective for itching, paw licking, and seasonal skin flare-ups."],
-      ["Heavily Processed Soft Chews", "Starch-based chews with long inactive ingredient lists often produce slower or less noticeable improvements due to reduced absorption."],
+      ["Heavily Processed Soft Supplements", "Starch-based supplements with long inactive ingredient lists often produce slower or less noticeable improvements due to reduced absorption."],
       ["Potential Side Effects", "Certain inactive ingredients like chickpea flour, natural flavors, and artificial binders can cause mild stomach upset or loose stools in sensitive dogs."],
     ],
   },
 };
 
 export const ANSWER = {
-  title: "Are Dog Allergy Chews Really the Answer?",
+  title: "Are Dog Allergy Supplements Really the Answer?",
   body: [
     "There is no such thing as the ultimate solution, but well-formulated, research-backed supplements can make a noticeable difference in itching, skin inflammation, and overall comfort.\nOur research shows that Friday Zoomies Pure Omega Salmon Oil came out on top among the 5 leading dog allergy supplements. Most owners notice less scratching in the first month, and the full effect builds over about 90 days. Consistent daily use is key to maintaining these results over time.",
   ],
