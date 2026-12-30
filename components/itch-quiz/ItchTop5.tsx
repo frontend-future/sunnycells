@@ -82,6 +82,13 @@ export function ItchTop5() {
                 </>
               ) : null}
 
+              {"why" in it && it.why ? (
+                <>
+                  <p className={s.pc}>Why It’s #1</p>
+                  {it.why.map(([a, b]) => <p key={a} className={s.p}><strong>{a}</strong><br />{b}</p>)}
+                </>
+              ) : null}
+
               {"ratings" in it && it.ratings ? (
                 <div className={s.rate}>
                   {it.ratings.map(([label, v]) => (
