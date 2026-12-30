@@ -142,11 +142,10 @@ export const GUIDE = {
   look: {
     title: "Things to look for",
     points: [
-      ["EPA and DHA on the label", "Look for the amounts, not just the words fish oil."],
-      ["A short ingredient list", "Every extra ingredient is one more thing to check."],
-      ["Amounts for everything", "A proprietary blend hides the dose."],
-      ["A form your dog will take", "A pump over food is the easiest to keep up daily."],
-      ["A guarantee in writing", "So trying it costs you nothing if it does not help."],
+      ["Synergistic Herbal Formula", "Look for chews that include ingredients shown to calm the histamine response, reduce skin inflammation, support gut-immune health, and ease itching and paw licking, such as Spirulina, Colostrum, Postbiotics, Algae Oil, and Probiotics."],
+      ["Transparent Ingredients", "Avoid proprietary blends with undisclosed amounts. You want full disclosure and effective dosages so the formula actually targets the root cause of your dog's allergies."],
+      ["Easy to Give & Fast Acting", "Chews should be palatable enough that your dog takes them willingly: no hiding in food, no fighting. One chew a day with a meal ensures consistent daily absorption for lasting results."],
+      ["Money-Back Guarantee", "A risk-free guarantee is important in case the product doesn’t deliver noticeable improvements in itching, paw licking, or skin irritation. Friday Zoomies offers a 90 day money back guarantee, giving you confidence to try it risk-free."],
     ],
   },
   avoid: {
