@@ -170,10 +170,10 @@ export const GUIDE = {
   look: {
     title: "Things to look for",
     points: [
-      ["Synergistic Herbal Formula", "Look for supplements that include ingredients shown to calm the histamine response, reduce skin inflammation, support gut-immune health, and ease itching and paw licking, such as EPA, DHA, and Vitamin E."],
+      ["Synergistic Formula", "Look for supplements that include ingredients shown to calm the histamine response, reduce skin inflammation, support gut-immune health, and ease itching and paw licking, such as Salmon Oil, EPA, DHA, and Vitamin E."],
       ["Transparent Ingredients", "Avoid proprietary blends with undisclosed amounts. You want full disclosure and effective dosages so the formula actually targets the root cause of your dog's allergies."],
-      ["Easy to Give & Fast Acting", "Supplements should be palatable enough that your dog takes them willingly: no hiding in food, no fighting. One serving a day with a meal ensures consistent daily absorption for lasting results."],
-      ["Money-Back Guarantee", "A risk-free guarantee is important in case the product doesn’t deliver noticeable improvements in itching, paw licking, or skin irritation. Friday Zoomies offers a 90 day money back guarantee, giving you confidence to try it risk-free."],
+      ["Easy to Give & Fast Acting", "Supplements should be palatable enough that your dog takes them willingly: no hiding in food, no fighting. One pump a day with a meal (two for dogs over 40 lbs) ensures consistent daily absorption for lasting results."],
+      ["Money-Back Guarantee", "A risk-free guarantee is important in case the product doesn’t deliver noticeable improvements in itching, licking, or shaking. Friday Zoomies offers a full money-back guarantee, giving you confidence to try it risk-free."],
     ],
   },
   avoid: {
@@ -181,7 +181,7 @@ export const GUIDE = {
     points: [
       ["Proprietary Blends", "Formulas that don't list exact ingredient amounts make it unclear if you're getting enough active compounds for real allergy and immune relief."],
       ["Missing Key Allergy Immune Ingredients", "Products lacking EPA, DHA, or Vitamin E, like several options on this list, are less effective for itching, paw licking, and seasonal skin flare-ups."],
-      ["Heavily Processed Soft Supplements", "Starch-based supplements with long inactive ingredient lists often produce slower or less noticeable improvements due to reduced absorption."],
+      ["Heavily Processed Soft Chews", "Starch-based chews with long inactive ingredient lists often produce slower or less noticeable improvements due to reduced absorption."],
       ["Potential Side Effects", "Certain inactive ingredients like chickpea flour, natural flavors, and artificial binders can cause mild stomach upset or loose stools in sensitive dogs."],
     ],
   },
@@ -190,13 +190,13 @@ export const GUIDE = {
 export const ANSWER = {
   title: "Are Dog Allergy Supplements Really the Answer?",
   body: [
-    "There is no such thing as the ultimate solution, but well-formulated, research-backed supplements can make a noticeable difference in itching, skin inflammation, and overall comfort.\nOur research shows that Friday Zoomies TriPure Omega-3 Oil came out on top among the 5 leading dog allergy supplements. Most owners notice less scratching in the first month, and the full effect builds over about 90 days. Consistent daily use is key to maintaining these results over time.",
+    "There is no such thing as the ultimate solution, but well-formulated, research-backed supplements can make a noticeable difference in itching, skin inflammation, and overall comfort.\nOur research shows that Friday Zoomies TriPure Omega Oil came out on top among the 5 leading dog allergy supplements. Most owners notice less scratching and paw licking within 2 to 3 weeks, and improvements in skin redness, seasonal flare-ups, coat health, and overall comfort build over the first 90 days. Consistent daily use is key to maintaining these results over time.",
   ],
 };
 
 export const SPECIAL = {
   title: "Special Offer for Our Readers",
-  lead: "After our evaluation, Friday Zoomies is offering an exclusive deal for our readers:",
+  lead: "After our evaluation, we reached out to Friday Zoomies and they agreed to offer an exclusive deal for our readers:",
   perks: ["FREE shipping on your first order", "57% OFF your first order", "90 day money back guarantee"],
   close: "At this price and with zero risk, it’s the perfect time to give your dog’s system the support it needs to feel better.",
 };
@@ -209,9 +209,10 @@ export const OFFER = {
   image: "/quiz/fridayzoomies/oil-bottle.webp",
   alt: "A bottle of Friday Zoomies TriPure Omega-3 Oil",
   bullets: [
-    "Omega-3s EPA and DHA from 100% natural salmon oil",
-    "Liquid oil for consistent daily support",
-    "Easy daily routine with noticeable results within the first few weeks: one pump a day",
+    "Research-backed, complete allergy support formula",
+    "Fast-absorbing oil for consistent daily support",
+    "Easy daily routine with noticeable results within the first few weeks - one pump a day",
+    "Thousands of dog owners reported less scratching, calmer skin, and fewer seasonal flare-ups",
   ],
   cta: "Claim 57% Discount",
   trust: ["Free shipping on your first order", "90 day money back guarantee"],
