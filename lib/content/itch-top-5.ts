@@ -68,12 +68,13 @@ export const LIST = {
       tagline: "Best for daily omega-3 support for itchy skin",
       body: "TriPure Omega-3 Oil is made for the itch problems most dog owners struggle with: constant scratching, paw licking, inflamed skin, and seasonal flare-ups that never fully go away. Most owners notice less scratching in the first month.\n\nThe formula is short: 99.8% salmon oil and 0.2% mixed tocopherols, a natural vitamin E. About 20% of the oil is EPA and DHA, the omega-3s that support the skin barrier and a healthy inflammatory response.\n\nSoft chews are built on a base of binders and fillers. TriPure is a liquid with neither. Pour it over food once a day: one pump for dogs up to 40 lbs, two pumps over 40 lbs. Coat and skin changes build over the first 90 days.",
       pros: [
-        "Supplies the omega-3s EPA and DHA",
-        "Two ingredients, no fillers, no chicken, beef, corn, wheat or soy",
-        "One pump over food, no pill to hide",
-        "90 day money back guarantee",
+        "Calms itching and paw licking fast",
+        "Reduces skin redness and inflammation",
+        "Supports immune system at the root cause",
+        "Supplies EPA and DHA, the omega-3s for skin",
+        "Transparent formula & testing",
       ],
-      cons: ["Contains fish, so check with your vet if your dog has a known fish allergy", "Builds over weeks, so it needs to be given every day"],
+      cons: ["Only available online", "Can often sell out due to popularity"],
       verdict:
         "If you want one daily supplement for skin comfort and a calmer inflammatory response, this is the one we give our own dogs. Most owners start to notice less scratching in the first month, and the 90 day guarantee covers the rest.",
     },
