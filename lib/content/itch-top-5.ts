@@ -4,7 +4,7 @@
  *
  * Only Friday Zoomies is a named product. Slots 2 to 5 are product types, described by what a label shows,
  * so every line can be checked. Ratings are our own numbers. No scarcity, no percentage other than the standing
- * 50% off the first order. The page says up top that it is an ad from Friday Zoomies.
+ * 57% off the first order. The page says up top that it is an ad from Friday Zoomies.
  */
 export const META = {
   title: "Friday Zoomies | The Top 5 Dog Allergy Supplements",
@@ -66,7 +66,7 @@ export const LIST = {
       ],
       name: "Friday Zoomies TriPure Omega-3 Oil",
       tagline: "Best for daily omega-3 support for itchy skin",
-      body: "TriPure Omega-3 Oil is made for the itch problems most dog owners struggle with: constant scratching, paw licking, inflamed skin, and seasonal flare-ups that never fully go away. Most owners notice less scratching in the first month.\n\nThe formula is short: 99.8% salmon oil and 0.2% mixed tocopherols, a natural vitamin E. About 20% of the oil is EPA and DHA, the omega-3s that support the skin barrier and a healthy inflammatory response.\n\nSoft chews are built on a base of binders and fillers. TriPure is a liquid with neither. Pour it over food once a day: one pump for dogs up to 40 lbs, two pumps over 40 lbs. Coat and skin changes build over the first 90 days.",
+      body: "Friday Zoomies stood out for its ability to tackle the allergy issues most dog owners struggle with: constant scratching, paw licking, inflamed skin, watery eyes, and seasonal flare-ups that never fully go away.\n\nThe secret lies in its research-backed, synergistic formula: triple-purified salmon oil with EPA, DHA, and Vitamin E. Together, these ingredients work to calm the histamine response, modulate the immune system, heal the gut-immune connection, and support skin health from the inside out.\n\nUnlike heavily processed soft chews that bury active ingredients under starch fillers and binders, Friday Zoomies’ minimalist liquid format preserves every ingredient at full potency. With just one pump per day, two for dogs over 40 lbs, most owners notice less scratching and licking within 2 to 3 weeks, making it the most complete allergy support supplement on the market.",
       pros: [
         "Calms itching and paw licking fast",
         "Reduces skin redness and inflammation",
@@ -197,12 +197,12 @@ export const ANSWER = {
 export const SPECIAL = {
   title: "Special Offer for Our Readers",
   lead: "After our evaluation, Friday Zoomies is offering an exclusive deal for our readers:",
-  perks: ["FREE shipping on your first order", "50% OFF your first order", "90 day money back guarantee"],
+  perks: ["FREE shipping on your first order", "57% OFF your first order", "90 day money back guarantee"],
   close: "At this price and with zero risk, it’s the perfect time to give your dog’s system the support it needs to feel better.",
 };
 
 export const OFFER = {
-  tag: "50% off your first order",
+  tag: "57% off your first order",
   closingLine: "Special Offer: Friday Zoomies Is Offering Up to 57% OFF for Our Readers Right Now (Likely to Sell Out Fast)",
   readerLine: "Special Offer: Friday Zoomies Is Offering Up to 57% OFF for Our Readers (Limited Supply)",
   title: "TriPure Omega-3 Oil",
@@ -213,12 +213,12 @@ export const OFFER = {
     "Liquid oil for consistent daily support",
     "Easy daily routine with noticeable results within the first few weeks: one pump a day",
   ],
-  cta: "Claim 50% Discount",
+  cta: "Claim 57% Discount",
   trust: ["Free shipping on your first order", "90 day money back guarantee"],
   href: "/quiz/itch/v2/results/plans",
   visitHref: "https://offers.fridayzoomies.com/products/itch/v1",
-  stickyCta: "Get 50% Off",
-  stickyHead: "50% off your first order",
+  stickyCta: "Get 57% Off",
+  stickyHead: "57% off your first order",
   stickySub: "90 day money back guarantee",
 };
 
