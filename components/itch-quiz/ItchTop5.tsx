@@ -33,7 +33,7 @@ export function ItchTop5() {
           <p className={s.byText}>Written by <strong>{HERO.author}</strong> on {HERO.updated.replace("Updated ", "")}<br /><em>{HERO.authorTitle}</em></p>
         </div>
 
-        <Image src={HERO.image} alt={HERO.alt} width={1021} height={397} priority className={s.hero} />
+        <Image src={HERO.image} alt={HERO.alt} width={1021} height={322} priority className={s.hero} />
         {HERO.paragraphs.map((p) => (
           <p key={p} className={s.p} style={{ whiteSpace: "pre-line" }}>
             {p.split("**").map((part, i) => (i % 2 ? <strong key={i}>{part}</strong> : part))}

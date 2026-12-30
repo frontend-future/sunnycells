@@ -25,8 +25,8 @@ export const HERO = {
   authorTitle: "Senior Pet Health Editor and Certified Animal Nutrition Advocate",
   authorImage: "/quiz/fridayzoomies/author-stephie-rogers.jpg",
   updated: "Updated May 20, 2026",
-  image: "/quiz/fridayzoomies/top5-hero.webp",
-  alt: "Placeholder hero image",
+  image: "/quiz/fridayzoomies/top5-hero-fz.webp",
+  alt: "Friday Zoomies TriPure Omega-3 Oil with four other dog allergy supplements",
   paragraphs: [
     "Over the past year, **dog allergy supplements** have taken center stage as the go-to **solution for itchy skin, seasonal reactions, paw licking, and immune support.**\nYour dog's immune system is what controls how their body responds to triggers like pollen, grass, and dust. When it's overwhelmed, the reaction shows up on the outside: constant scratching, red inflamed skin, watery eyes, and paws that never stop being licked raw.",
     "**The right formula can help calm this overactive response from the inside out, supporting gut health, reducing inflammation, and giving your dog's skin the nutrients it needs to stay resilient through every season.**",
