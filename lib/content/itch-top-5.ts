@@ -7,7 +7,7 @@
  * 50% off the first order. The page says up top that it is an ad from Friday Zoomies.
  */
 export const META = {
-  title: "Friday Zoomies | The Top 5 Ways to Help an Itchy Dog",
+  title: "Friday Zoomies | The Top 5 Dog Allergy Supplements",
   description:
     "Five common options for an itchy dog, compared on what is in the bottle and how easy it is to give every day.",
 };
@@ -18,7 +18,7 @@ export const TOP = {
 };
 
 export const HERO = {
-  title: "The Top 5 Ways to Help an Itchy Dog — And The One That Passed All Our Tests",
+  title: "The Top 5 Dog Allergy Supplements - And The One That Passed All Our Tests",
   intro:
     "Dog allergy supplements are everywhere right now, but most are just glorified treats with a label. We compared formulas, ingredient quality, and real results so you don't waste your money on the wrong one.",
   author: "Stephie Rogers",
