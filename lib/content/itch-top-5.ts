@@ -75,8 +75,8 @@ export const LIST = {
         "Transparent formula & testing",
       ],
       cons: ["Only available online", "Can often sell out due to popularity"],
-      verdict:
-        "If you want one daily supplement for skin comfort and a calmer inflammatory response, this is the one we give our own dogs. Most owners start to notice less scratching in the first month, and the 90 day guarantee covers the rest.",
+      experience: "This is the one we give our own dogs. Most owners notice less scratching and licking within 2 to 3 weeks, and coat and skin changes build over the first 90 days.",
+      verdict: "If you're looking for daily help with scratching, itching and inflamed skin, try TriPure. The 90 day money back guarantee covers you if you don't see a difference.",
     },
     {
       rank: 2,
@@ -203,6 +203,7 @@ export const SPECIAL = {
 
 export const OFFER = {
   tag: "50% off your first order",
+  closingLine: "Special Offer: Friday Zoomies Is Offering Up to 57% OFF for Our Readers Right Now (Likely to Sell Out Fast)",
   readerLine: "Special Offer: Friday Zoomies Is Offering Up to 57% OFF for Our Readers (Limited Supply)",
   title: "TriPure Omega-3 Oil",
   image: "/quiz/fridayzoomies/oil-bottle.webp",

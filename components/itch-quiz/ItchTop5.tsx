@@ -106,8 +106,14 @@ export function ItchTop5() {
               <p className={s.pc} style={{ color: "#D0021B" }}>CONS</p>
               {it.cons.map((x) => <p key={x} className={s.row}><Cross /><span>{x}</span></p>)}
 
-              <p className={s.p} style={{ marginTop: 30 }}><strong>Verdict:</strong> {it.verdict}</p>
-              {it.rank === 1 ? <a className={s.btn} href={OFFER.visitHref}>VISIT SITE</a> : null}
+              {"experience" in it ? <p className={s.p} style={{ marginTop: 30 }}><strong>Our Experience:</strong> {it.experience}</p> : null}
+              <p className={s.p} style={{ marginTop: 30 }}><strong>{"experience" in it ? "Bottom Line:" : "Verdict:"}</strong> {it.verdict}</p>
+              {it.rank === 1 ? (
+                <>
+                  <p className={s.offerLine}><strong><em>{OFFER.closingLine}</em></strong></p>
+                  <a className={s.btn} href={OFFER.visitHref}>VISIT SITE</a>
+                </>
+              ) : null}
             </div>
           </section>
         ))}
