@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { ANSWER, DISCLAIMER, DISCLAIMERS_MODAL, GUIDE, HERO, LIST, OFFER, RANKING, TOP } from "@/lib/content/itch-top-5";
+import { ANSWER, DISCLAIMER, DISCLAIMERS_MODAL, GUIDE, HERO, LIST, OFFER, RANKING, SPECIAL, TOP } from "@/lib/content/itch-top-5";
 import s from "./itch-top-5.module.css";
 
 const Check = () => (
@@ -116,12 +116,17 @@ export function ItchTop5() {
         </div>
 
         <h2 className={s.h2b}>{ANSWER.title}</h2>
-        {ANSWER.body.map((p) => <p key={p} className={s.p}>{p}</p>)}
+        {ANSWER.body.map((p) => <p key={p} className={s.p} style={{ whiteSpace: "pre-line" }}>{p}</p>)}
+
+        <h2 className={s.h2}>{SPECIAL.title}</h2>
+        <p className={s.p}>{SPECIAL.lead}</p>
+        <p className={s.p} style={{ whiteSpace: "pre-line" }}>{SPECIAL.perks.join("\n")}</p>
+        <p className={s.p}>{SPECIAL.close}</p>
 
         <div className={s.dash}>
           <Image src="/quiz/fridayzoomies/oil-bottle-tripure.webp" alt="Friday Zoomies TriPure Omega-3 Oil bottle" width={241} height={241} sizes="241px" className={s.dashImg} />
           <div>
-            <p className={s.dashTitle}>Our top pick: {OFFER.title}</p>
+            <p className={s.dashTitle}>Our Top Pick: {OFFER.title}</p>
             {OFFER.bullets.map((x) => <p key={x} className={s.row}><Check /><span>{x}</span></p>)}
             <a className={s.btn2} href={OFFER.href}>{OFFER.cta}</a>
           </div>

@@ -169,11 +169,17 @@ export const GUIDE = {
 };
 
 export const ANSWER = {
-  title: "Are Supplements the Whole Answer?",
+  title: "Are Dog Allergy Chews Really the Answer?",
   body: [
-    "No. Itchy skin can come from food, the environment, fleas or an infection, and your vet can help you sort out which. A supplement supports the skin while you do that work.",
-    "Give it every day, at mealtime. Skipping days is the most common reason a supplement seems not to work. Most owners notice a difference in the first month, and the full effect builds over about 90 days.",
+    "There is no such thing as the ultimate solution, but well-formulated, research-backed supplements can make a noticeable difference in itching, skin inflammation, and overall comfort.\nOur research shows that Friday Zoomies Pure Omega Salmon Oil came out on top among the 5 leading dog allergy supplements. Most owners notice less scratching in the first month, and the full effect builds over about 90 days. Consistent daily use is key to maintaining these results over time.",
   ],
+};
+
+export const SPECIAL = {
+  title: "Special Offer for Our Readers",
+  lead: "After our evaluation, Friday Zoomies is offering an exclusive deal for our readers:",
+  perks: ["FREE shipping on your first order", "50% OFF your first order", "90 day money back guarantee"],
+  close: "At this price and with zero risk, it’s the perfect time to give your dog’s system the support it needs to feel better.",
 };
 
 export const OFFER = {
@@ -183,10 +189,10 @@ export const OFFER = {
   alt: "A bottle of Friday Zoomies Pure Omega Salmon Oil",
   bullets: [
     "Omega-3s EPA and DHA from 100% natural salmon oil",
-    "Dosed to your dog's weight",
-    "Made for dogs of all ages and sizes",
+    "Liquid oil for consistent daily support",
+    "Easy daily routine with noticeable results within the first few weeks: one pump a day",
   ],
-  cta: "Get 50% Off Your First Order",
+  cta: "Claim 50% Discount",
   trust: ["Free shipping on your first order", "90 day money back guarantee"],
   href: "/quiz/itch/v2/results/plans",
   visitHref: "https://offers.fridayzoomies.com/products/itch/v1",
