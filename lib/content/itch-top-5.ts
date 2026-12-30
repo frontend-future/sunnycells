@@ -20,7 +20,7 @@ export const TOP = {
 export const HERO = {
   title: "The Top 5 Ways to Help an Itchy Dog — And The One That Passed All Our Tests",
   intro:
-    "Itchy skin sends more dog parents to the supplement aisle than almost anything else. We compared the five most common options on what is actually in them and how easy they are to give every day.",
+    "Dog allergy chews are everywhere right now, but most are just glorified treats with a label. We compared formulas, ingredient quality, and real results so you don't waste your money on the wrong one.",
   author: "Stephie Rogers",
   authorTitle: "Senior Pet Health Editor and Certified Animal Nutrition Advocate",
   authorImage: "/quiz/fridayzoomies/author-stephie-rogers.jpg",
