@@ -65,7 +65,7 @@ export const LIST = {
         ["Transparent and high quality", "Fully disclosed ingredients, carefully balanced for effectiveness & results"],
       ],
       name: "Friday Zoomies TriPure Omega-3 Oil",
-      tagline: "Best for daily omega-3 support for itchy skin",
+      tagline: "Best Overall for Itch Relief, Skin Health & Seasonal Allergy Support",
       body: "Friday Zoomies stood out for its ability to tackle the allergy issues most dog owners struggle with: constant scratching, paw licking, inflamed skin, watery eyes, and seasonal flare-ups that never fully go away.\n\nThe secret lies in its research-backed, synergistic formula: tri-purified salmon oil with EPA, DHA, and Vitamin E. Together, these ingredients work to calm the histamine response, modulate the immune system, heal the gut-immune connection, and support skin health from the inside out.\n\nUnlike heavily processed soft chews that bury active ingredients under starch fillers and binders, Friday Zoomies’ minimalist liquid format preserves every ingredient at full potency. With just one pump per day, two for dogs over 40 lbs, most owners notice less scratching and licking within 2 to 3 weeks, making it the most complete allergy support supplement on the market.",
       pros: [
         "Calms itching and paw licking fast",
