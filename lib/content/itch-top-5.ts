@@ -146,6 +146,18 @@ export const LIST = {
   ],
 };
 
+export const WHY = {
+  title: "Why Friday Zoomies Took the #1 Spot",
+  lead: "Here is what put it first:",
+  points: [
+    ["The Right Ingredients", "99.8% salmon oil and 0.2% mixed tocopherols. About 20% of the oil is EPA and DHA, the omega-3s that support the skin barrier and a healthy inflammatory response."],
+    ["The Right Form", "A liquid you pump over food: no starch fillers, no binders, no soft chew base."],
+    ["The Right Standards", "A fully disclosed, zero-filler formula. The oil is molecularly distilled, nitrogen-flushed and batch tested for freshness."],
+    ["The Right Effect", "Most owners notice less scratching in the first month."],
+    ["The Right Results", "Coat and skin changes build over the first 90 days, and daily use keeps them there."],
+  ],
+};
+
 export const GUIDE = {
   title: "The Itchy Dog Supplement Buying Guide",
   look: {

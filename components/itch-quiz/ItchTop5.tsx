@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { ANSWER, DISCLAIMER, DISCLAIMERS_MODAL, GUIDE, HERO, LIST, OFFER, RANKING, SPECIAL, TOP } from "@/lib/content/itch-top-5";
+import { ANSWER, DISCLAIMER, DISCLAIMERS_MODAL, GUIDE, HERO, LIST, OFFER, RANKING, SPECIAL, TOP, WHY } from "@/lib/content/itch-top-5";
 import s from "./itch-top-5.module.css";
 
 const Check = () => (
@@ -104,6 +104,10 @@ export function ItchTop5() {
             </div>
           </section>
         ))}
+
+        <h2 className={s.h2} style={{ marginTop: 30 }}>{WHY.title}</h2>
+        <p className={s.p}>{WHY.lead}</p>
+        {WHY.points.map(([a, b]) => <p key={a} className={s.p}><strong>{a}</strong><br />{b}</p>)}
 
         <h2 className={s.h2} style={{ marginTop: 30 }}>{GUIDE.title}</h2>
         <div className={s.green}>
