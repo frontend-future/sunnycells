@@ -9,10 +9,6 @@ const Cross = () => (
   <svg className={s.ico} viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#D0021B" /><path d="M8 8l8 8M16 8l-8 8" fill="none" stroke="#fff" strokeWidth="2.6" strokeLinecap="round" /></svg>
 );
 
-function Ph({ label, className }: { label: string; className?: string }) {
-  return <div className={`${s.ph} ${className ?? ""}`} role="img" aria-label={label}>{label}</div>;
-}
-
 export function ItchTop5() {
   return (
     <main className={s.page}>
@@ -38,7 +34,11 @@ export function ItchTop5() {
         </div>
 
         <Image src={HERO.image} alt={HERO.alt} width={1021} height={397} priority className={s.hero} />
-        {HERO.paragraphs.map((p) => <p key={p} className={s.p}>{p}</p>)}
+        {HERO.paragraphs.map((p) => (
+          <p key={p} className={s.p} style={{ whiteSpace: "pre-line" }}>
+            {p.split("**").map((part, i) => (i % 2 ? <strong key={i}>{part}</strong> : part))}
+          </p>
+        ))}
 
         <hr className={s.rule} />
         <h2 className={s.h2}>{RANKING.title}</h2>
@@ -61,12 +61,19 @@ export function ItchTop5() {
               </div>
             </div>
 
+                        <div className={`${s.score} ${it.rank === 1 ? s.winner : ""}`}>
+              <div className={s.tile}><Image src={it.image} alt={it.imageAlt} width={240} height={240} className={s.prodImg} /></div>
+              <div className={s.tile}><p className={s.tileLabel}>Overall Grade</p><p className={s.grade}>{it.card.grade}</p></div>
+              <div className={s.tile}>
+                <p className={s.tileLabel}>Rating</p>
+                <p className={s.num}>{it.card.score}/10</p>
+                <p className={s.stars} role="img" aria-label={`${it.card.stars} out of 5 stars`}>
+                  {"★".repeat(it.card.stars)}<span>{"★".repeat(5 - it.card.stars)}</span>
+                </p>
+              </div>
+            </div>
+
             <div className={s.white}>
-              {"image" in it && it.image ? (
-                <Image src={it.image} alt={it.imageAlt} width={240} height={240} className={s.prodImg} />
-              ) : (
-                <Ph label={`Product image ${it.rank}`} className={s.phProduct} />
-              )}
               <p className={s.p} style={{ whiteSpace: "pre-line" }}>{it.body}</p>
               {it.rank === 1 ? (
                 <>
