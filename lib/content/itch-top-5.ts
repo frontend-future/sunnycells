@@ -58,7 +58,7 @@ export const LIST = {
       imageAlt: "Friday Zoomies TriPure Omega-3 Oil bottle",
       ratings: [["Overall Effectiveness", 9.8], ["Formula Quality", 9.9], ["Itch & Skin Relief", 9.8], ["Immune Support", 9.7], ["Customer Satisfaction", 9.8]],
       card: { grade: "A+", score: "9.8", stars: 5 },
-      name: "Friday Zoomies Pure Omega Salmon Oil",
+      name: "Friday Zoomies TriPure Omega-3 Oil",
       tagline: "Best for daily omega-3 support for itchy skin",
       body: "Two ingredients: 100% natural salmon oil and mixed tocopherols, a natural vitamin E. One pump over your dog's regular food each day, dosed to their weight. It supplies EPA and DHA directly, with nothing else in the bottle.",
       pros: [
@@ -183,7 +183,7 @@ export const GUIDE = {
 export const ANSWER = {
   title: "Are Dog Allergy Supplements Really the Answer?",
   body: [
-    "There is no such thing as the ultimate solution, but well-formulated, research-backed supplements can make a noticeable difference in itching, skin inflammation, and overall comfort.\nOur research shows that Friday Zoomies Pure Omega Salmon Oil came out on top among the 5 leading dog allergy supplements. Most owners notice less scratching in the first month, and the full effect builds over about 90 days. Consistent daily use is key to maintaining these results over time.",
+    "There is no such thing as the ultimate solution, but well-formulated, research-backed supplements can make a noticeable difference in itching, skin inflammation, and overall comfort.\nOur research shows that Friday Zoomies TriPure Omega-3 Oil came out on top among the 5 leading dog allergy supplements. Most owners notice less scratching in the first month, and the full effect builds over about 90 days. Consistent daily use is key to maintaining these results over time.",
   ],
 };
 
@@ -196,9 +196,9 @@ export const SPECIAL = {
 
 export const OFFER = {
   tag: "50% off your first order",
-  title: "Pure Omega Salmon Oil",
+  title: "TriPure Omega-3 Oil",
   image: "/quiz/fridayzoomies/oil-bottle.webp",
-  alt: "A bottle of Friday Zoomies Pure Omega Salmon Oil",
+  alt: "A bottle of Friday Zoomies TriPure Omega-3 Oil",
   bullets: [
     "Omega-3s EPA and DHA from 100% natural salmon oil",
     "Liquid oil for consistent daily support",
