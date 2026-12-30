@@ -155,13 +155,13 @@ export const LIST = {
 
 export const WHY = {
   title: "Why Friday Zoomies Took the #1 Spot",
-  lead: "Here is what put it first:",
+  lead: "Friday Zoomies combines every major factor we look for:",
   points: [
-    ["The Right Ingredients", "99.8% salmon oil and 0.2% mixed tocopherols. About 20% of the oil is EPA and DHA, the omega-3s that support the skin barrier and a healthy inflammatory response."],
-    ["The Right Form", "A liquid you pump over food: no starch fillers, no binders, no soft chew base."],
-    ["The Right Standards", "A fully disclosed, zero-filler formula. The oil is molecularly distilled, nitrogen-flushed and batch tested for freshness."],
-    ["The Right Effect", "Most owners notice less scratching in the first month."],
-    ["The Right Results", "Coat and skin changes build over the first 90 days, and daily use keeps them there."],
+    ["The Right Ingredients", "Natural salmon oil, EPA, DHA, and Vitamin E working together to calm the histamine response and support skin health from the inside out."],
+    ["The Right Form", "Tri-Purified and preserved at full potency: no starch fillers, no heavy processing, no lost effectiveness."],
+    ["The Right Standards", "Fully disclosed, zero-filler formula. Expertly balanced for safe, effective daily allergy and immune support."],
+    ["The Right Effect", "Owners report less scratching, calmer skin, and fewer seasonal flare-ups within weeks."],
+    ["The Right Results", "Consistently faster, more noticeable improvements in itching, skin inflammation, and seasonal allergies compared to every other product on this list."],
   ],
 };
 
