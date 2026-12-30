@@ -151,10 +151,10 @@ export const GUIDE = {
   avoid: {
     title: "Red flags",
     points: [
-      ["Proprietary blends", "No amounts means you cannot tell how much you are giving."],
-      ["No omega-3 source", "For skin, this is the ingredient that matters most."],
-      ["Promises of overnight relief", "Skin changes over weeks. Be wary of anyone who says otherwise."],
-      ["Long lists of fillers", "Starches and binders can crowd out the active ingredient."],
+      ["Proprietary Blends", "Formulas that don't list exact ingredient amounts make it unclear if you're getting enough active compounds for real allergy and immune relief."],
+      ["Missing Key Allergy Immune Ingredients", "Products lacking Spirulina, Postbiotics, or Algae Oil, like several options on this list, are less effective for itching, paw licking, and seasonal skin flare-ups."],
+      ["Heavily Processed Soft Chews", "Starch-based chews with long inactive ingredient lists often produce slower or less noticeable improvements due to reduced absorption."],
+      ["Potential Side Effects", "Certain inactive ingredients like chickpea flour, natural flavors, and artificial binders can cause mild stomach upset or loose stools in sensitive dogs."],
     ],
   },
 };
