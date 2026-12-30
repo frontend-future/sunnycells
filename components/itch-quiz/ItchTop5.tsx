@@ -77,7 +77,7 @@ export function ItchTop5() {
               <p className={s.p} style={{ whiteSpace: "pre-line" }}>{it.body}</p>
               {it.rank === 1 ? (
                 <>
-                  <p className={s.offerLine}><strong><em>{OFFER.tag} for our readers</em></strong></p>
+                  <p className={s.offerLine}><strong><em>{OFFER.readerLine}</em></strong></p>
                   <a className={s.btn} href={OFFER.visitHref}>VISIT SITE</a>
                 </>
               ) : null}

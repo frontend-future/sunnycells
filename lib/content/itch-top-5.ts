@@ -60,7 +60,7 @@ export const LIST = {
       card: { grade: "A+", score: "9.8", stars: 5 },
       name: "Friday Zoomies TriPure Omega-3 Oil",
       tagline: "Best for daily omega-3 support for itchy skin",
-      body: "Two ingredients: 100% natural salmon oil and mixed tocopherols, a natural vitamin E. One pump over your dog's regular food each day, dosed to their weight. It supplies EPA and DHA directly, with nothing else in the bottle.",
+      body: "TriPure Omega-3 Oil is made for the itch problems most dog owners struggle with: constant scratching, paw licking, inflamed skin, and seasonal flare-ups that never fully go away. Most owners notice less scratching in the first month.\n\nThe formula is short: 99.8% salmon oil and 0.2% mixed tocopherols, a natural vitamin E. About 20% of the oil is EPA and DHA, the omega-3s that support the skin barrier and a healthy inflammatory response.\n\nSoft chews are built on a base of binders and fillers. TriPure is a liquid with neither. Pour it over food once a day: one pump for dogs up to 40 lbs, two pumps over 40 lbs. Coat and skin changes build over the first 90 days.",
       pros: [
         "Supplies the omega-3s EPA and DHA",
         "Two ingredients, no fillers, no chicken, beef, corn, wheat or soy",
@@ -196,6 +196,7 @@ export const SPECIAL = {
 
 export const OFFER = {
   tag: "50% off your first order",
+  readerLine: "Special Offer: Friday Zoomies Is Offering Up to 57% OFF for Our Readers (Limited Supply)",
   title: "TriPure Omega-3 Oil",
   image: "/quiz/fridayzoomies/oil-bottle.webp",
   alt: "A bottle of Friday Zoomies TriPure Omega-3 Oil",
